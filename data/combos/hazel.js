@@ -54,7 +54,8 @@
     card: {
       hu: ['Mogyoróbarna szem: kb. 5%*', 'Napfényben gyakran zöldebb, meleg fényben aranyabb', 'Kb. 100 000 hajszál – becslések szerint'],
       en: ['Hazel eyes: about 5%*', 'Often greener in daylight, golden in warm light', 'About 100,000 hairs, by estimates']
-    }
+    },
+    cardSources: [['hazelSI'], ['aao', 'hazelSI'], ['healthlineHair']]
   };
 
   S['hazel|brown'] = {
@@ -107,7 +108,8 @@
     card: {
       hu: ['Mogyoróbarna szem: kb. 5%*', 'Barna hajon sokkal jobban látszik a fényesítés', 'Barna, zöld és arany egy íriszben'],
       en: ['Hazel eyes: about 5%*', 'Shine-boosting care shows much more on brown hair', 'Brown, green and gold in one iris']
-    }
+    },
+    cardSources: [['hazelSI'], ['scc62n05p9'], ['hazelAAV']]
   };
 
   S['hazel|blonde'] = {
@@ -158,7 +160,8 @@
     card: {
       hu: ['Mogyoróbarna szem kb. 5%, szőke haj kisebbség*', 'Napfényben gyakran zöldebb, meleg fényben aranyabb', 'A legtöbb hajszál: kb. 150 000, becslések szerint'],
       en: ['Hazel eyes about 5%, blonde hair a minority*', 'Often greener in daylight, golden in warm light', 'The most hairs: about 150,000, by estimates']
-    }
+    },
+    cardSources: [['hazelSI', 'healthlineHair'], ['aao', 'hazelSI'], ['healthlineHair']]
   };
 
   S['hazel|red'] = {
@@ -211,6 +214,7 @@
     card: {
       hu: ['Mogyoróbarna szem kb. 5%, vörös haj kb. 1–2%*', 'Az MC1R gén egy változata okozza', 'Napfényben gyakran zöldebb, meleg fényben aranyabb'],
       en: ['Hazel eyes about 5%, red hair about 1–2%*', 'Caused by a variant of the MC1R gene', 'Often greener in daylight, golden in warm light']
-    }
+    },
+    cardSources: [['hazelSI', 'epfl'], ['medxpress'], ['aao', 'hazelSI']]
   };
 })(window.HUELUMA_STORIES = window.HUELUMA_STORIES || {});

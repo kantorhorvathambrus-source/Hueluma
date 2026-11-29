@@ -54,7 +54,8 @@
     card: {
       hu: ['Nincs benne kék pigment – fényszóródás festi', 'Világos szemen jobban látszik a limbal ring', 'Minden kék szeműnek közös őse van'],
       en: ['No blue pigment – scattered light creates the color', 'The limbal ring shows more on light eyes', 'All blue-eyed people share one ancestor']
-    }
+    },
+    cardSources: [['aao'], ['limbalPT'], ['sciencedaily2008']]
   };
 
   S['blue|brown'] = {
@@ -107,7 +108,8 @@
     card: {
       hu: ['Nincs benne kék pigment – fényszóródás festi', 'Barna hajon sokkal jobban látszik a fényesítés', 'Minden kék szeműnek közös őse van'],
       en: ['No blue pigment – scattered light creates the color', 'Shine-boosting care shows much more on brown hair', 'All blue-eyed people share one ancestor']
-    }
+    },
+    cardSources: [['aao'], ['scc62n05p9'], ['sciencedaily2008']]
   };
 
   S['blue|blonde'] = {
@@ -160,7 +162,8 @@
     card: {
       hu: ['Szőke haj: világszinten kisebbség*', 'Nincs benne kék pigment – fényszóródás festi', 'Minden kék szeműnek közös őse van'],
       en: ['Blonde hair: a global minority*', 'No blue pigment – scattered light creates the color', 'All blue-eyed people share one ancestor']
-    }
+    },
+    cardSources: [['healthlineHair'], ['aao'], ['sciencedaily2008']]
   };
 
   S['blue|red'] = {
@@ -213,6 +216,7 @@
     card: {
       hu: ['Vörös haj: kb. 1–2%*', 'Nincs benne kék pigment – fényszóródás festi', 'MC1R és OCA2: két külön kromoszómán'],
       en: ['Red hair: about 1–2%*', 'No blue pigment – scattered light creates the color', 'MC1R and OCA2 sit on different chromosomes']
-    }
+    },
+    cardSources: [['epfl'], ['aao'], ['thetech']]
   };
 })(window.HUELUMA_STORIES = window.HUELUMA_STORIES || {});

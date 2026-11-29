@@ -57,7 +57,8 @@
     card: {
       hu: ['Borostyán szem: kb. 5%*', 'Sötét hajon a kontraszt adja a csillogást', 'Becenevén: „farkasszem”'],
       en: ['Amber eyes: about 5%*', 'On dark hair, contrast creates the shine', 'Nicknamed “wolf eyes”']
-    }
+    },
+    cardSources: [['amberAAV'], ['scc62n05p8', 'scc60n03p8'], ['ebdAmber']]
   };
 
   S['amber|brown'] = {
@@ -112,7 +113,8 @@
     card: {
       hu: ['Borostyán szem: kb. 5%*', 'Barna hajon sokkal jobban látszik a fényesítés', 'Állatoknál sokkal gyakoribb: farkas, macska, sas'],
       en: ['Amber eyes: about 5%*', 'Shine-boosting care shows much more on brown hair', 'Far more common in animals: wolves, cats, eagles']
-    }
+    },
+    cardSources: [['amberAAV'], ['scc62n05p9'], ['ebdAmber']]
   };
 
   S['amber|blonde'] = {
@@ -167,7 +169,8 @@
     card: {
       hu: ['Borostyán szem kb. 5%, szőke haj kisebbség*', 'Minél szőkébb a haj, annál több fényt ver vissza', 'Becenevén: „farkasszem”'],
       en: ['Amber eyes about 5%, blonde hair a minority*', 'The blonder the hair, the more light it reflects', 'Nicknamed “wolf eyes”']
-    }
+    },
+    cardSources: [['amberAAV', 'healthlineHair'], ['scc62n05p9'], ['ebdAmber']]
   };
 
   S['amber|red'] = {
@@ -222,6 +225,7 @@
     card: {
       hu: ['Borostyán szem kb. 5%, vörös haj kb. 1–2%*', 'Az MC1R gén egy változata okozza', 'Állatoknál sokkal gyakoribb: farkas, macska, sas'],
       en: ['Amber eyes about 5%, red hair about 1–2%*', 'Caused by a variant of the MC1R gene', 'Far more common in animals: wolves, cats, eagles']
-    }
+    },
+    cardSources: [['amberAAV', 'epfl'], ['medxpress'], ['ebdAmber']]
   };
 })(window.HUELUMA_STORIES = window.HUELUMA_STORIES || {});

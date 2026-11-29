@@ -22,6 +22,10 @@
   <script src="data/combos/hazel.js" defer></script>
   <script src="data/combos/gray.js" defer></script>
   <script src="data/combos/amber.js" defer></script>
+  <script src="data/face.js" defer></script>
+  <script src="js/face-config.js" defer></script>
+  <script src="js/face-measure.js" defer></script>
+  <script src="js/facescan.js" defer></script>
   <script src="js/art.js" defer></script>
   <script src="js/card.js" defer></script>
   <script src="js/app.js" defer></script>
@@ -51,7 +55,10 @@
     <section class="view view--pick" id="view-pick" aria-labelledby="pick-title">
       <div class="pick">
         <div class="pick__intro">
-          <p class="eyebrow" data-i18n="eyebrow"></p>
+          <ol class="steps" aria-label="" data-i18n-attr="aria-label:stepsLabel">
+            <li class="steps__item is-current" aria-current="step"><span class="steps__num">1</span><span data-i18n="step1"></span></li>
+            <li class="steps__item"><span class="steps__num">2</span><span data-i18n="step2"></span></li>
+          </ol>
           <h1 class="display" id="pick-title" tabindex="-1">
             <span class="display__line" data-i18n="heroTitleA"></span>
             <em class="display__line display__line--em" data-i18n="heroTitleB"></em>
@@ -93,6 +100,80 @@
       </div>
     </section>
 
+    <!-- ============ SCAN (step 2, optional) ============ -->
+    <section class="view view--scan" id="view-scan" aria-labelledby="scan-title" hidden>
+      <div class="scan">
+        <ol class="steps" aria-label="" data-i18n-attr="aria-label:stepsLabel">
+          <li class="steps__item is-done"><span class="steps__num">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span><span data-i18n="step1"></span></li>
+          <li class="steps__item is-current" aria-current="step"><span class="steps__num">2</span><span data-i18n="step2"></span></li>
+        </ol>
+
+        <!-- intro -->
+        <div class="scan__intro" id="scan-intro">
+          <h1 class="display display--scan" id="scan-title" tabindex="-1">
+            <span class="display__line" data-i18n="scanTitleA"></span>
+            <em class="display__line display__line--em" data-i18n="scanTitleB"></em>
+          </h1>
+          <p class="lede lede--scan" data-i18n="scanLede"></p>
+
+          <div class="privacy" role="note">
+            <svg class="privacy__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div>
+              <p class="privacy__title" data-i18n="privacyTitle"></p>
+              <p class="privacy__text" data-i18n="privacyText"></p>
+            </div>
+          </div>
+
+          <ul class="prep" id="scan-prep"></ul>
+
+          <div class="scan__actions">
+            <button type="button" class="btn btn--primary btn--lg" id="scan-camera">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span data-i18n="startCamera"></span>
+            </button>
+            <label class="btn btn--outline" for="scan-file" id="scan-file-label">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 15l4.5-4.5 4 4 2.5-2.5L20 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.5" cy="9.5" r="1.4" fill="currentColor"/></svg>
+              <span data-i18n="uploadPhoto"></span>
+            </label>
+            <input type="file" id="scan-file" class="visually-hidden" accept="image/*">
+            <button type="button" class="btn btn--ghost" id="scan-skip"><span data-i18n="skip"></span></button>
+          </div>
+          <p class="scan__fine" data-i18n="downloadNote"></p>
+          <p class="scan__fine" data-i18n="styleNote"></p>
+        </div>
+
+        <!-- live camera -->
+        <div class="scan__live" id="scan-live" hidden>
+          <div class="stage">
+            <video class="stage__video" id="scan-video" playsinline muted></video>
+            <svg class="stage__overlay" viewBox="0 0 300 400" aria-hidden="true" focusable="false">
+              <ellipse class="stage__guide" cx="150" cy="190" rx="98" ry="132"/>
+              <ellipse class="stage__ring" id="scan-ring" cx="150" cy="190" rx="108" ry="142" pathLength="100"/>
+            </svg>
+          </div>
+          <p class="scan__prompt" id="scan-prompt" aria-live="polite"></p>
+          <button type="button" class="btn btn--ghost" id="scan-cancel"><span data-i18n="cancel"></span></button>
+        </div>
+
+        <!-- busy (photo / loading) -->
+        <div class="scan__busy" id="scan-busy" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <p id="scan-busy-text" aria-live="polite"></p>
+        </div>
+
+        <!-- message (errors) -->
+        <div class="scan__msg" id="scan-msg" hidden>
+          <p class="scan__msg-text" id="scan-msg-text" role="alert"></p>
+          <div class="scan__actions">
+            <button type="button" class="btn btn--primary" id="scan-retry"><span data-i18n="tryAgain"></span></button>
+            <button type="button" class="btn btn--ghost" id="scan-skip2"><span data-i18n="skip"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ RESULT ============ -->
     <section class="view view--result" id="view-result" aria-labelledby="result-title" hidden>
       <div class="result-hero">
@@ -117,11 +198,11 @@
         </div>
       </div>
 
-      <div class="chapters" id="chapters"></div>
+      <nav class="profile-nav" id="profile-nav" aria-label="" data-i18n-attr="aria-label:navLabel"></nav>
+      <div class="profile" id="profile"></div>
 
-      <section class="share" aria-labelledby="share-title">
+      <section class="share psec" id="sec-card" aria-labelledby="share-title" tabindex="-1">
         <div class="share__text">
-          <p class="chapter__num">08</p>
           <h2 class="chapter__title" id="share-title" data-i18n="shareTitle"></h2>
           <p class="share__sub" data-i18n="shareSub"></p>
           <div class="share__actions">

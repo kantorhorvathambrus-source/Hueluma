@@ -54,7 +54,8 @@
     card: {
       hu: ['Ritka szürke szem*', 'Világos szemen jobban látszik a limbal ring', 'Kéknek vagy zöldnek is látszhat'],
       en: ['Rare gray eyes*', 'The limbal ring shows more on light eyes', 'It can look blue or green too']
-    }
+    },
+    cardSources: [['myvision', 'scicentric'], ['limbalPT'], ['myvision']]
   };
 
   S['gray|brown'] = {
@@ -107,7 +108,8 @@
     card: {
       hu: ['Ritka szürke szem*', 'Barna hajon sokkal jobban látszik a fényesítés', 'Kollagén fényvisszaverése adja az árnyalatot'],
       en: ['Rare gray eyes*', 'Shine-boosting care shows much more on brown hair', 'Light reflected by collagen creates the gray']
-    }
+    },
+    cardSources: [['myvision', 'scicentric'], ['scc62n05p9'], ['myvision']]
   };
 
   S['gray|blonde'] = {
@@ -158,7 +160,8 @@
     card: {
       hu: ['Ritka szürke szem, szőke haj kisebbség*', 'Minél szőkébb a haj, annál több fényt ver vissza', 'Kéknek vagy zöldnek is látszhat'],
       en: ['Rare gray eyes, blonde hair a minority*', 'The blonder the hair, the more light it reflects', 'It can look blue or green too']
-    }
+    },
+    cardSources: [['myvision', 'healthlineHair'], ['scc62n05p9'], ['myvision']]
   };
 
   S['gray|red'] = {
@@ -211,6 +214,7 @@
     card: {
       hu: ['Ritka szürke szem, vörös haj kb. 1–2%*', 'Az MC1R gén egy változata okozza', 'Kéknek vagy zöldnek is látszhat'],
       en: ['Rare gray eyes, red hair about 1–2%*', 'Caused by a variant of the MC1R gene', 'It can look blue or green too']
-    }
+    },
+    cardSources: [['myvision', 'epfl'], ['medxpress'], ['myvision']]
   };
 })(window.HUELUMA_STORIES = window.HUELUMA_STORIES || {});

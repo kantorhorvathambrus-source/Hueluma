@@ -55,7 +55,8 @@
     card: {
       hu: ['Több látszó írisz: kutatásban vonzóbbnak ítélték', 'Sötét hajon a kontraszt adja a csillogást', 'Eredetileg minden ember barna szemű volt'],
       en: ['More visible iris: judged more attractive in research', 'On dark hair, contrast creates the shine', 'Originally, all humans had brown eyes']
-    }
+    },
+    cardSources: [['irisPsypost'], ['scc62n05p8', 'scc60n03p8'], ['sciencedaily2008']]
   };
 
   S['brown|brown'] = {
@@ -108,7 +109,8 @@
     card: {
       hu: ['Barna hajon sokkal jobban látszik a fényesítés', 'Több látszó írisz: kutatásban vonzóbbnak ítélték', 'Kb. 110 000 hajszál – becslések szerint'],
       en: ['Shine-boosting care shows much more on brown hair', 'More visible iris: judged more attractive in research', 'About 110,000 hairs, by estimates']
-    }
+    },
+    cardSources: [['scc62n05p9'], ['irisPsypost'], ['healthlineHair']]
   };
 
   S['brown|blonde'] = {
@@ -159,7 +161,8 @@
     card: {
       hu: ['Szőke haj: világszinten kisebbség*', 'Minél szőkébb a haj, annál több fényt ver vissza', 'A legtöbb hajszál: kb. 150 000, becslések szerint'],
       en: ['Blonde hair: a global minority*', 'The blonder the hair, the more light it reflects', 'The most hairs: about 150,000, by estimates']
-    }
+    },
+    cardSources: [['healthlineHair'], ['scc62n05p9'], ['healthlineHair']]
   };
 
   S['brown|red'] = {
@@ -212,6 +215,7 @@
     card: {
       hu: ['Vörös haj: kb. 1–2%*', 'Az MC1R gén egy változata okozza', 'Eredetileg minden ember barna szemű volt'],
       en: ['Red hair: about 1–2%*', 'Caused by a variant of the MC1R gene', 'Originally, all humans had brown eyes']
-    }
+    },
+    cardSources: [['epfl'], ['medxpress'], ['sciencedaily2008']]
   };
 })(window.HUELUMA_STORIES = window.HUELUMA_STORIES || {});

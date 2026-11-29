@@ -55,7 +55,8 @@
     card: {
       hu: ['Zöld szem: kb. 2%*', 'Fénytől függ, milyennek látszik', 'Kb. 100 000 hajszál – becslések szerint'],
       en: ['Green eyes: about 2%*', 'How it looks shifts with the light', 'About 100,000 hairs, by estimates']
-    }
+    },
+    cardSources: [['aavRarest'], ['aao'], ['healthlineHair']]
   };
 
   S['green|brown'] = {
@@ -106,7 +107,8 @@
     card: {
       hu: ['Zöld szem: kb. 2%*', 'Barna hajon sokkal jobban látszik a fényesítés', 'Kb. 110 000 hajszál – becslések szerint'],
       en: ['Green eyes: about 2%*', 'Shine-boosting care shows much more on brown hair', 'About 110,000 hairs, by estimates']
-    }
+    },
+    cardSources: [['aavRarest'], ['scc62n05p9'], ['healthlineHair']]
   };
 
   S['green|blonde'] = {
@@ -157,7 +159,8 @@
     card: {
       hu: ['Zöld szem kb. 2%, szőke haj kisebbség*', 'Minél szőkébb a haj, annál több fényt ver vissza', 'A legtöbb hajszál: kb. 150 000, becslések szerint'],
       en: ['Green eyes about 2%, blonde hair a minority*', 'The blonder the hair, the more light it reflects', 'The most hairs: about 150,000, by estimates']
-    }
+    },
+    cardSources: [['aavRarest', 'healthlineHair'], ['scc62n05p9'], ['healthlineHair']]
   };
 
   S['green|red'] = {
@@ -210,6 +213,7 @@
     card: {
       hu: ['Zöld szem kb. 2%, vörös haj kb. 1–2%*', 'Az MC1R gén egy változata okozza', 'Írországban kb. minden tizedik ember vörös hajú'],
       en: ['Green eyes about 2%, red hair about 1–2%*', 'Caused by a variant of the MC1R gene', 'In Ireland, about one in ten is a redhead']
-    }
+    },
+    cardSources: [['aavRarest', 'epfl'], ['medxpress'], ['epfl', 'wpr']]
   };
 })(window.HUELUMA_STORIES = window.HUELUMA_STORIES || {});

@@ -55,7 +55,8 @@
     card: {
       hu: ['Minél több melanin, annál sötétebb barna', 'Sötét hajon a kontraszt adja a csillogást', 'Infravörösben a legsötétebb írisz is rostmintás'],
       en: ['More melanin, deeper brown', 'On dark hair, contrast creates the shine', 'Near-infrared reveals fiber patterns in the darkest iris']
-    }
+    },
+    cardSources: [['aaoEyeColor', 'aaoBrownCommon'], ['scc62n05p8', 'scc60n03p8'], ['siBlack']]
   };
 
   S['darkbrown|brown'] = {
@@ -108,7 +109,8 @@
     card: {
       hu: ['Minél több melanin, annál sötétebb barna', 'Barna hajon sokkal jobban látszik a fényesítés', 'Valódi fekete írisz nem létezik'],
       en: ['More melanin, deeper brown', 'Shine-boosting care shows much more on brown hair', 'True black irises don’t exist']
-    }
+    },
+    cardSources: [['aaoEyeColor', 'aaoBrownCommon'], ['scc62n05p9'], ['siBlack']]
   };
 
   S['darkbrown|blonde'] = {
@@ -159,7 +161,8 @@
     card: {
       hu: ['Szőke haj: világszinten kisebbség*', 'Minél szőkébb a haj, annál több fényt ver vissza', 'Valódi fekete írisz nem létezik'],
       en: ['Blonde hair: a global minority*', 'The blonder the hair, the more light it reflects', 'True black irises don’t exist']
-    }
+    },
+    cardSources: [['healthlineHair'], ['scc62n05p9'], ['siBlack']]
   };
 
   S['darkbrown|red'] = {
@@ -212,6 +215,7 @@
     card: {
       hu: ['Vörös haj: kb. 1–2%*', 'Az MC1R gén egy változata okozza', 'Infravörösben a legsötétebb írisz is rostmintás'],
       en: ['Red hair: about 1–2%*', 'Caused by a variant of the MC1R gene', 'Near-infrared reveals fiber patterns in the darkest iris']
-    }
+    },
+    cardSources: [['epfl'], ['medxpress'], ['siBlack']]
   };
 })(window.HUELUMA_STORIES = window.HUELUMA_STORIES || {});

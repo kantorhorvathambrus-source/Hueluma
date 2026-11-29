@@ -69,7 +69,9 @@
 
   /* Lay out (or just measure) the text stack. Returns its height and the
      most lines any highlight needed. */
-  function textStack(ctx, m, y0, s, draw) {
+  /* s = text scale, g = spacing factor (gaps shrink before text does). */
+  function textStack(ctx, m, y0, s, draw, g) {
+    g = g == null ? 1 : g;
     var y = y0, cx = W / 2, maxLines = 0;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
@@ -80,7 +82,7 @@
     y += 27 * s;
     if (draw) { ctx.fillStyle = GOLD; ctx.fillText(m.eyebrow.toUpperCase(), cx, y); }
     setSpacing(ctx, 0);
-    y += 30 * s;
+    y += 30 * s * g;
 
     // Combination name, two lines
     var t1 = fitFont(ctx, m.title[0], SERIF, 'normal', Math.round(108 * s), 940);
@@ -90,7 +92,7 @@
     if (draw) { ctx.font = 'normal ' + ts + 'px ' + SERIF; ctx.fillStyle = BONE; ctx.fillText(m.title[0], cx, y); }
     y += ts * 1.0;
     if (draw) { ctx.font = 'italic ' + ts + 'px ' + SERIF; ctx.fillStyle = BONE; ctx.fillText(m.title[1], cx, y); }
-    y += 24 * s;
+    y += 24 * s * g;
 
     // Combination type line
     if (m.subtitle) {
@@ -103,14 +105,38 @@
       }
     }
 
+    // Face shape & eye profile (categories only – never measurements or scores)
+    if (m.profile && m.profile.length) {
+      var ps = Math.round(27 * s), ph = Math.round(56 * s), pad = 26 * s;
+      ctx.font = '600 ' + ps + 'px ' + SANS;
+      setSpacing(ctx, 1 * s);
+      y += 22 * s * g;
+      m.profile.forEach(function (line, pi) {
+        if (pi > 0) y += 12 * s * g;
+        var pw = Math.min(940, ctx.measureText(line).width + pad * 2);
+        if (draw) {
+          ctx.strokeStyle = 'rgba(226,197,144,0.55)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(cx - pw / 2, y, pw, ph, ph / 2);
+          else ctx.rect(cx - pw / 2, y, pw, ph);
+          ctx.stroke();
+          ctx.fillStyle = BONE;
+          ctx.fillText(line, cx, y + ph / 2 + ps * 0.36);
+        }
+        y += ph;
+      });
+      setSpacing(ctx, 0);
+    }
+
     // Three highlights, separated by small gold diamonds
-    y += 34 * s;
+    y += 34 * s * g;
     var hs = Math.round(40 * s);
     m.highlights.forEach(function (line, idx) {
       if (idx > 0) {
-        y += 26 * s;
+        y += 26 * s * g;
         if (draw) diamond(ctx, cx, y, 9 * s, GOLD);
-        y += 14 * s;
+        y += 14 * s * g;
       }
       ctx.font = '400 ' + hs + 'px ' + SANS;
       var lines = balancedWrap(ctx, line, 880);
@@ -122,7 +148,7 @@
     });
 
     if (m.footnote) {
-      y += 30 * s;
+      y += 30 * s * g;
       ctx.font = '400 ' + Math.round(22 * s) + 'px ' + SANS;
       y += 22 * s;
       if (draw) { ctx.fillStyle = MUTED; ctx.fillText(m.footnote, cx, y); }
@@ -182,15 +208,20 @@
     setSpacing(ctx, 0);
 
     // Text stack: scale to fit the safe zone, then centre the leftover space
-    var s = 1.1, info;
+    // Order: shrink a little extra size (1.1 → 1.0), then tighten the gaps,
+    // and only as a last resort make the text smaller than its design size.
+    var s = 1.1, g = 1, info;
     while (true) {
-      info = textStack(ctx, m, SAFE_TOP, s, false);
-      if (SAFE_TOP + info.height <= SAFE_BOTTOM || s <= 0.72) break;
-      s -= 0.02;
+      info = textStack(ctx, m, SAFE_TOP, s, false, g);
+      if (SAFE_TOP + info.height <= SAFE_BOTTOM) break;
+      if (s > 1.0) s = Math.max(1.0, s - 0.02);
+      else if (g > 0.5) g -= 0.05;
+      else if (s > 0.72) s -= 0.02;
+      else break;
     }
     var fits = SAFE_TOP + info.height <= SAFE_BOTTOM;
     var offset = Math.max(0, (SAFE_BOTTOM - SAFE_TOP - info.height) * 0.42);
-    textStack(ctx, m, SAFE_TOP + offset, s, true);
+    textStack(ctx, m, SAFE_TOP + offset, s, true, g);
 
     // Footer
     ctx.font = '500 25px ' + SANS;
