@@ -42,23 +42,21 @@
     warbyHazel: 'https://www.warbyparker.com/learn/hazel-eyes',
     sciencedaily2008: 'https://www.sciencedaily.com/releases/2008/01/080130170343.htm',
     warbyRarest: 'https://www.warbyparker.com/learn/rarest-eye-color',
-    worldatlas: 'https://www.worldatlas.com/articles/which-eye-color-is-the-most-common-in-the-world.html',
+    worldatlas: 'https://www.worldatlas.com/society/the-world-s-population-by-eye-color.html',
     aao: 'https://aao.org/salud-ocular/consejos/your-blue-eyes-arent-really-blue',
     aavRarest: 'https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/rarest/',
     bond: 'https://bond.edu.au/thinking-steps/health-matters/science-of-eye-colour-explained',
     hazelSI: 'https://scienceinsights.org/what-color-are-hazel-eyes-brown-green-and-gold/',
-    hazelAAV: 'https://www.allaboutvision.com/en-in/conditions/eye-colour-hazel/',
-    myvision: 'https://myvision.org/?p=2701',
+    hazelAAV: 'https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/hazel/',
+    myvision: 'https://myvision.org/eye-health/gray-eyes/',
     scicentric: 'https://scicentric.org/how-rare-gray-eyes-science',
     amberAAV: 'https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/amber/',
     ebdAmber: 'https://www.eyebuydirect.com/blog/amber-eyes-facts-about-this-rare-gold-eye-color',
-    ebdWolf: 'https://www.eyebuydirect.com/blog/?p=12417',
 
     healthlineHair: 'https://healthline.com/health/how-many-hairs-on-a-human-head',
     scc62n05p8: 'https://library.scconline.org/v062n05/8',
     scc60n03p8: 'https://library.scconline.org/v060n03/8',
     scc62n05p9: 'https://library.scconline.org/v062n05/9',
-    scc60n03p7: 'https://library.scconline.org/v060n03/7',
     epfl: 'https://graphsearch.epfl.ch/concept/270381',
     redSI: 'https://scienceinsights.org/how-rare-are-redheads-less-than-2-of-the-world/',
     wpr: 'https://worldpopulationreview.com/country-rankings/percentage-of-redheads-by-country',
@@ -104,10 +102,10 @@
       type: 'research',
       title: { hu: 'Több látszó írisz', en: 'More visible iris' },
       text: {
-        hu: 'Egy 2024-es, közel 3000 résztvevős kutatásban azokat az arcokat ítélték vonzóbbnak, amelyeken szűkebb volt a pupilla, és így több látszott az íriszből – kék és barna szemnél is. A kutatók szerint azért, mert így a szem fényesebbnek hat.',
-        en: 'In a 2024 study with nearly 3,000 participants, faces with smaller pupils – and therefore more visible iris – were judged more attractive, for both blue and brown eyes. According to the researchers, this is because the eye then looks brighter.'
+        hu: 'Egy 2024-es, több mint 3000 résztvevős kutatásban azokat az arcokat ítélték vonzóbbnak, amelyeken szűkebb volt a pupilla, és így több látszott az íriszből – kék és barna szemnél is. A kutatók szerint azért, mert így a szem fényesebbnek hat.',
+        en: 'In a 2024 study with more than 3,000 participants, faces with smaller pupils – and therefore more visible iris – were judged more attractive, for both blue and brown eyes. According to the researchers, this is because the eye then looks brighter.'
       },
-      sources: [S.irisBayes, S.irisPsypost]
+      sources: [S.irisPsypost]
     },
     {
       type: 'tip',
@@ -132,7 +130,7 @@
     brown: {
       name: { hu: 'Barna', en: 'Brown' },
       phrase: { hu: 'Barna szem', en: 'Brown eyes' },
-      rare: false, // world: ~70–80% (or >50%) – common, so rarity is never shown
+      rare: false, // world: ~70–79% (or >50%) – common, so rarity is never shown
       prevalenceSources: [S.brownAAV, S.brownHealthline],
       items: [
         {
@@ -141,7 +139,7 @@
             hu: 'A barna íriszt sok melanin színezi, és a színe az egész íriszen egységes.',
             en: 'A brown iris is colored by a lot of melanin, and its color is even across the whole iris.'
           },
-          sources: [S.healio, S.warbyHazel]
+          sources: [S.aao, S.warbyHazel]
         },
         {
           type: 'fun',
@@ -157,7 +155,7 @@
             hu: 'Technikailag szinte mindenkinek „barna” a szeme, mert még a kék szem hátsó rétegében is van barna pigment.',
             en: 'Technically, almost everyone has “brown” eyes, because even blue eyes have brown pigment in their back layer.'
           },
-          sources: [S.warbyRarest]
+          sources: [S.aao]
         },
         {
           type: 'info',
@@ -365,8 +363,8 @@
         sources: [S.myvision, S.scicentric],
         advantage: {
           text: {
-            hu: 'Ritka, „ezüstös” árnyalat, ami a környezettől függően több színt is mutat.',
-            en: 'A rare, “silvery” shade that shows several colors depending on its surroundings.'
+            hu: 'Ritka árnyalat, ami a környezettől függően több színt is mutat.',
+            en: 'A rare shade that shows several colors depending on its surroundings.'
           },
           sources: [S.myvision]
         }
@@ -391,14 +389,14 @@
         {
           type: 'tip',
           text: {
-            hu: 'Grafit, ezüst és hideg kék tónusok kiemelik az ezüstös hatást.',
-            en: 'Graphite, silver and cool blue tones bring out the silvery effect.'
+            hu: 'A grafit, az ezüst és a hideg kék tónusok kiemelik a szürke szemet.',
+            en: 'Graphite, silver and cool blue tones bring out gray eyes.'
           }
         }
       ],
       card: {
-        hu: 'Ritka, „ezüstös” árnyalat, ami a környezettől függően több színt is mutat.',
-        en: 'A rare, “silvery” shade that shows several colors depending on its surroundings.'
+        hu: 'Ritka árnyalat, ami a környezettől függően több színt is mutat.',
+        en: 'A rare shade that shows several colors depending on its surroundings.'
       },
       cardSources: [S.myvision]
     },
@@ -419,15 +417,15 @@
             hu: 'A „folyékony arany” hatás ritka látvány.',
             en: 'The “liquid gold” effect is a rare sight.'
           },
-          sources: [S.amberAAV]
+          sources: [S.ebdAmber]
         }
       },
       items: [
         {
           type: 'info',
           text: {
-            hu: 'Arany-réz tónusú, mert a sárgás-vöröses pigment – feomelanin, más néven lipokróm – dominál benne.',
-            en: 'It has a gold-copper tone because a yellowish-red pigment – pheomelanin, also called lipochrome – dominates in it.'
+            hu: 'Arany-réz tónusú; feltehetően sok benne a sárgás-vöröses pigment, a feomelanin (más néven lipokróm).',
+            en: 'It has a gold-copper tone; it is thought to contain a lot of the yellowish-red pigment pheomelanin (also called lipochrome).'
           },
           sources: [S.amberAAV]
         },
@@ -445,7 +443,7 @@
             hu: 'Állatoknál – farkasnál, macskánál, baglyoknál, sasoknál – sokkal gyakoribb, ezért „farkasszemnek” is hívják.',
             en: 'It is much more common in animals – wolves, cats, owls, eagles – which is why it is also called “wolf eyes”.'
           },
-          sources: [S.ebdWolf]
+          sources: [S.ebdAmber]
         },
         {
           type: 'tip',
@@ -459,7 +457,7 @@
         hu: '„Folyékony arany” – világszinten, becslések szerint kb. 5%-nál fordul elő.',
         en: '“Liquid gold” – found in about 5% of people worldwide, by estimates.'
       },
-      cardSources: [S.amberAAV]
+      cardSources: [S.amberAAV, S.ebdAmber]
     }
   };
 
@@ -545,7 +543,7 @@
             hu: 'Minél szőkébb a haj, annál jobban veri vissza a ráeső fényt. A kutatók a szőke haj jellegzetességeként írják le a ragyogó csillogást, lágy színtónussal.',
             en: 'The blonder the hair, the more it reflects the light that falls on it. Researchers describe a radiant shine with a soft color tone as characteristic of blonde hair.'
           },
-          sources: [S.scc62n05p9, S.scc60n03p7]
+          sources: [S.scc62n05p9, S.scc60n03p8]
         },
         {
           type: 'fun',
@@ -608,8 +606,11 @@
           sources: [S.medxpress]
         },
         {
-          // [gyenge] – cautious wording required. Never "red hair doesn't go gray".
+          // HIDDEN: the source (wis.it.com) no longer responds and was weak ([gyenge]).
+          // Add a working source URL and set enabled: true to show it again.
+          // Cautious wording required. Never "red hair doesn't go gray".
           type: 'report',
+          enabled: false,
           text: {
             hu: 'Sok vörös hajú arról számol be, hogy a haja nem a megszokott „só-bors” módon őszül, hanem fokozatosan kifakul – réz- és eperszőke árnyalatokon át –, majd kifehéredik.',
             en: 'Many redheads report that their hair does not go “salt and pepper” the usual way, but gradually fades – through copper and strawberry-blonde shades – and then turns white.'

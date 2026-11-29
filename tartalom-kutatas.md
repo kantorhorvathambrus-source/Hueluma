@@ -35,8 +35,7 @@ Megbízhatósági címkék:
   Forrás: https://psychologytoday.com/au/blog/love-sex-and-babies/201104/how-big-is-your-limbal-ring
 
 **Több látszó írisz**
-- Egy 2024-es, közel 3000 résztvevős kutatásban azokat az arcokat ítélték vonzóbbnak, amelyeken szűkebb volt a pupilla, és így több látszott az íriszből. Ez kék és barna szemnél is igaz volt. A kutatók szerint azért, mert így a szem fényesebbnek hat. **[erős]**
-  Forrás: https://www.bayes.citystgeorges.ac.uk/news-and-events/news/2024/june/beauty-is-in-the-iris-bigger-irises-make-people-more-attractive
+- Egy 2024-es, több mint 3000 résztvevős kutatásban azokat az arcokat ítélték vonzóbbnak, amelyeken szűkebb volt a pupilla, és így több látszott az íriszből. Ez kék és barna szemnél is igaz volt. A kutatók szerint azért, mert így a szem fényesebbnek hat. **[erős]**
   Forrás: https://www.psypost.org/surprising-influence-of-pupil-size-on-attractiveness-unveiled-in-new-research
 - **[stílus-tipp]** Erős, természetes fényben a pupilla szűkebb, ezért a nappali fényben készült fotókon több látszik a szemed színéből.
 
@@ -49,18 +48,18 @@ Megbízhatósági címkék:
 
 ## Szemszínek
 
-### Barna — Ritka: nem (világszinten kb. 70–80%, egy másik becslés szerint 50% felett)
+### Barna — Ritka: nem (világszinten kb. 70–79%, egy másik becslés szerint 50% felett)
 Források: https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-color/ és https://www.healthline.com/health/eye-health/eye-color-percentages
 
 - Az íriszt sok melanin színezi, és a barna szem színe az egész íriszen egységes. **[közepes]**
-  Forrás: https://cm.healio.com/news/optometry/20240716/blog-the-surprising-story-of-how-blue-eyes-are-like-motorcycle-smoke
+  Forrás: https://aao.org/salud-ocular/consejos/your-blue-eyes-arent-really-blue
   Forrás: https://www.warbyparker.com/learn/hazel-eyes
 - Fun fact: eredetileg minden ember barna szemű volt, a kék szem csak 6–10 ezer éve jelent meg. **[erős]**
   Forrás: https://www.sciencedaily.com/releases/2008/01/080130170343.htm
 - Fun fact: technikailag szinte mindenkinek „barna” a szeme, mert még a kék szem hátsó rétegében is van barna pigment. **[közepes]**
-  Forrás: https://www.warbyparker.com/learn/rarest-eye-color
+  Forrás: https://aao.org/salud-ocular/consejos/your-blue-eyes-arent-really-blue
 - Sokféle árnyalata van: Afrikában, Kelet- és Délkelet-Ázsiában a sötétbarna, Európában, Nyugat-Ázsiában és az amerikai kontinensen a világosbarna a leggyakoribb. **[közepes]**
-  Forrás: https://www.worldatlas.com/articles/which-eye-color-is-the-most-common-in-the-world.html
+  Forrás: https://www.worldatlas.com/society/the-world-s-population-by-eye-color.html
 - Sötétbarna íriszen nehezebb kivenni, hol ér véget a pupilla, ezért a tekintet egységesen sötétnek és mélynek hat. Ezt csak esztétikai leírásként írd, vonzerő-előnyként ne (lásd „Kerülendő”). **[gyenge]**
 - **[stílus-tipp]** Mély, telített színek (kobaltkék, smaragd, bordó, lila) és meleg fémes tónusok (bronz, arany) emelik ki a barna szem melegségét.
 
@@ -93,7 +92,7 @@ Forrás: https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/rarest/
 Forrás: https://scienceinsights.org/what-color-are-hazel-eyes-brown-green-and-gold/
 
 - Barna, zöld és arany keveréke. Gyakran a pupilla körül barnább, kifelé zöldebb. **[közepes]**
-  Forrás: https://www.allaboutvision.com/en-in/conditions/eye-colour-hazel/
+  Forrás: https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/hazel/
 - A fény és a ruha színe szerint látványosan „változik”. Valójában nem a szem változik, csak az, ahogy látszik. Természetes fényben gyakran a zöld, beltéri meleg fényben a barna és az arany jön elő. **[erős + közepes]**
   Forrás: https://aao.org/salud-ocular/consejos/your-blue-eyes-arent-really-blue
   Forrás: https://scienceinsights.org/what-color-are-hazel-eyes-brown-green-and-gold/
@@ -101,27 +100,28 @@ Forrás: https://scienceinsights.org/what-color-are-hazel-eyes-brown-green-and-g
 - **[stílus-tipp]** Ha a zöldet akarod előhozni: lila és szilva tónusok. Ha a meleg aranyat: bronz, réz, teve-barna.
 
 ### Szürke — Ritka: igen (kb. 3%, de a pontos arány bizonytalan)
-Forrás: https://myvision.org/?p=2701
+Forrás: https://myvision.org/eye-health/gray-eyes/
 
 - A szürke árnyalatot az íriszben lévő kollagén fényvisszaverése adja. **[közepes]**
-  Forrás: https://myvision.org/?p=2701
+  Forrás: https://myvision.org/eye-health/gray-eyes/
 - Fénytől, ruhától és sminktől függően kéknek vagy zöldnek is látszhat. **[közepes]**
-  Forrás: https://myvision.org/?p=2701
+  Forrás: https://myvision.org/eye-health/gray-eyes/
 - A pontos arány azért bizonytalan, mert sok régi felmérés a szürkét a kékkel együtt számolta. Ezt az oldalon is írd oda. **[közepes]**
   Forrás: https://scicentric.org/how-rare-gray-eyes-science
-- Ritkasághoz kapcsolódó előny: ritka, „ezüstös” árnyalat, ami a környezettől függően több színt is mutat.
-- **[stílus-tipp]** Grafit, ezüst és hideg kék tónusok kiemelik az ezüstös hatást.
+- Ritkasághoz kapcsolódó előny: ritka árnyalat, ami a környezettől függően több színt is mutat.
+- **[stílus-tipp]** Grafit, ezüst és hideg kék tónusok kiemelik a szürke szemet.
 
 ### Borostyán (amber) — Ritka: igen (világszinten kb. 5%)
 Forrás: https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/amber/
 
-- Arany-réz tónusú, mert a sárgás-vöröses pigment (feomelanin, más néven lipokróm) dominál benne. **[közepes]**
+- Arany-réz tónusú; feltehetően sok benne a sárgás-vöröses pigment (feomelanin, más néven lipokróm). **[közepes]**
   Forrás: https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/amber/
 - A hazellel szemben a színe egységes az egész íriszen. **[közepes]**
   Forrás: https://www.eyebuydirect.com/blog/amber-eyes-facts-about-this-rare-gold-eye-color
 - Fun fact: állatoknál (farkas, macska, bagoly, sas) sokkal gyakoribb, ezért „farkasszemnek” is hívják. **[közepes]**
-  Forrás: https://www.eyebuydirect.com/blog/?p=12417
+  Forrás: https://www.eyebuydirect.com/blog/amber-eyes-facts-about-this-rare-gold-eye-color
 - Ritkasághoz kapcsolódó előny: az emberek kb. 5%-ánál fordul elő, a „folyékony arany” hatás ritka látvány.
+  Forrás („folyékony arany”): https://www.eyebuydirect.com/blog/amber-eyes-facts-about-this-rare-gold-eye-color
 - **[stílus-tipp]** Lila, mélykék és petróleumzöld tónusok mellett az arany jobban ragyog.
 
 ---
@@ -149,7 +149,7 @@ Forrás: https://healthline.com/health/how-many-hairs-on-a-human-head
 ### Szőke — Ritka: igen (világszinten kisebbség, a pontos arány bizonytalan)
 - Minél szőkébb a haj, annál jobban veri vissza a ráeső fényt. A kutatók a szőke haj jellegzetességeként írják le a ragyogó csillogást lágy színtónussal. **[erős, Journal of Cosmetic Science]**
   Forrás: https://library.scconline.org/v062n05/9
-  Forrás: https://library.scconline.org/v060n03/7
+  Forrás: https://library.scconline.org/v060n03/8
 - Becslések szerint ennél a hajszínnél a legtöbb a hajszál: kb. 150 000. **[közepes]**
 - A szőke és a vörös haj együtt is kisebbség a világon (a barna és a fekete kb. 90%). Pontos szőke-arányt ne írj, mert a források gyengék.
 
@@ -165,6 +165,7 @@ Forrás: https://graphsearch.epfl.ch/concept/270381
   Forrás: https://medicalxpress.com/news/2018-02-redheads-blue-eyes-extinct.pdf
 - Öregedés: sok vörös hajú arról számol be, hogy a haja nem a megszokott „só-bors” módon őszül, hanem fokozatosan kifakul (réz-, eperszőke árnyalatokon át), majd kifehéredik. Csak ilyen óvatos formában írd. A „vörös haj nem őszül” abszolút formában nem igaz: a pigment ugyanúgy elfogy. **[gyenge]**
   Forrás: https://wis.it.com/do-redheads-turn-blonde-when-they-get-old
+  **KIKAPCSOLVA az oldalon:** a forrás 2026-11-29-én nem volt elérhető, és eleve gyenge volt. Csak új, működő forrással kapcsolható vissza.
 - Ritkasághoz kapcsolódó előny: a világon kb. minden 50–100. ember vörös hajú, ezért azonnal feltűnő, emlékezetes megjelenés.
 - **[stílus-tipp]** A zöld a vörös ellentéte a színkörön, ezért a zöld tónusok (smaragd, olíva, petrol) különösen erősen kiemelik.
 

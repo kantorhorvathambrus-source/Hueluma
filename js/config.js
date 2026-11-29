@@ -8,7 +8,7 @@ window.HUELUMA_CONFIG = {
 
   // Public URL of the live site (e.g. 'https://hueluma.netlify.app').
   // Leave empty until the site is deployed; the share card then shows no URL.
-  siteUrl: '',
+  siteUrl: 'https://hueluma.netlify.app',
 
   // Languages offered by the switcher. The first is the fallback.
   languages: ['en', 'hu']
