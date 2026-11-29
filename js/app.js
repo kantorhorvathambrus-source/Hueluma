@@ -256,6 +256,7 @@
     var key = state.eye && state.hair ? 'ctaHelpReady' : state.eye ? 'ctaHelpHair' : state.hair ? 'ctaHelpEye' : 'ctaHelpNone';
     help.textContent = t(key);
     btn.disabled = !(state.eye && state.hair);
+    $('#pick-form').classList.toggle('is-ready', !!(state.eye && state.hair));
   }
 
   /* ---------------- result ---------------- */
@@ -417,8 +418,11 @@
   function cardModel(combo) {
     var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
     var chips = [];
-    if (eye.rare && eye.rarity) chips.push(t('cardRareEye') + ' · ' + L(eye.rarity.figure) + '*');
-    if (hair.rare && hair.rarity) chips.push(t('cardRareHair') + ' · ' + L(hair.rarity.figure) + '*');
+    function chip(label, rarity) {
+      return rarity.cardShowFigure === false ? label + '*' : label + ' · ' + L(rarity.figure) + '*';
+    }
+    if (eye.rare && eye.rarity) chips.push(chip(t('cardRareEye'), eye.rarity));
+    if (hair.rare && hair.rarity) chips.push(chip(t('cardRareHair'), hair.rarity));
     var footer = CONFIG.siteUrl ? domainOf(CONFIG.siteUrl) + '  ·  ' + t('cardSourced') : t('cardSourced');
     return {
       eye: state.eye,

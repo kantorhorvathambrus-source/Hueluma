@@ -347,7 +347,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .swatch:has(.swatch__input:focus-visible) { outline: 2px solid var(--color-ring); outline-offset: 3px; }
 
 .cta {
-  position: sticky; bottom: 0; z-index: var(--z-sticky);
+  position: relative; bottom: 0; z-index: var(--z-sticky);
   margin-inline: calc(var(--gutter) * -1);
   padding: var(--space-6) var(--gutter) max(env(safe-area-inset-bottom), 16px);
   background: linear-gradient(to top, var(--ink-0) 62%, rgb(11 9 12 / 0));
@@ -355,6 +355,22 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 }
 .cta .btn { width: 100%; }
 .cta__help { font-size: var(--text-sm); color: var(--color-fg-faint); text-align: center; min-height: 1.6em; }
+/* Pin the button to the bottom only once both colors are chosen, so it never
+   covers the swatches on the first screen. */
+.pick__form.is-ready .cta { position: sticky; }
+
+/* Phones & tablets: compact hero so the swatches are reachable on the first
+   screen. Headline full width; the lede and the live portrait share a row. */
+@media (max-width: 1023.98px) {
+  .pick { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); row-gap: 0; padding-top: var(--space-4); }
+  .pick__intro { display: contents; }
+  .pick__intro .eyebrow { grid-column: 1 / -1; grid-row: 1; }
+  .pick__intro .display { grid-column: 1 / -1; grid-row: 2; }
+  .pick__intro .lede { grid-column: 1; grid-row: 3; align-self: center; margin-top: var(--space-5); font-size: var(--text-base); line-height: 1.5; }
+  .pick__art { grid-column: 2; grid-row: 3; align-self: center; margin-top: var(--space-5); }
+  .portrait--home { --size: min(40vw, 240px); }
+  .pick__form { grid-column: 1 / -1; grid-row: 4; margin-top: var(--space-8); }
+}
 
 .trust {
   display: flex; flex-wrap: wrap; gap: 6px 18px;
@@ -376,7 +392,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   .pick__form { grid-area: form; }
   .pick__art { grid-area: art; position: sticky; top: var(--space-12); align-self: start; margin: var(--space-12) 0 0; }
   .portrait--home { --size: min(40vw, 540px); }
-  .cta { position: static; margin: 0; padding: 0; background: none; justify-items: start; }
+  .cta, .pick__form.is-ready .cta { position: static; margin: 0; padding: 0; background: none; justify-items: start; }
   .cta .btn { width: auto; }
   .cta__help { text-align: left; }
 }

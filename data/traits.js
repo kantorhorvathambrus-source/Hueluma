@@ -355,6 +355,9 @@
       rare: true,
       rarity: {
         figure: { hu: 'kb. 3%', en: 'about 3%' },
+        // The exact share is uncertain, and the card has no room to say so,
+        // so the share card shows "Rare eyes*" without the number.
+        cardShowFigure: false,
         text: {
           hu: 'Világszinten, becslések szerint az emberek kb. 3%-ának szürke a szeme – de a pontos arány bizonytalan, mert sok régi felmérés a szürkét a kékkel együtt számolta.',
           en: 'Worldwide, by estimates, about 3% of people have gray eyes – but the exact share is uncertain, because many older surveys counted gray together with blue.'
