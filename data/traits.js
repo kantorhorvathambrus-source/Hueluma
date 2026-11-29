@@ -53,6 +53,11 @@
     amberAAV: 'https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/amber/',
     ebdAmber: 'https://www.eyebuydirect.com/blog/amber-eyes-facts-about-this-rare-gold-eye-color',
 
+    siBlack: 'https://scienceinsights.org/is-black-eye-color-rare-or-just-very-dark-brown/',
+    aaoEyeColor: 'https://www.aao.org/eye-health/tips-prevention/eye-color-unique-as-fingerprint', // was /eye-color-list (redirects here)
+    aaoBrownCommon: 'https://aao.org/salud-ocular/consejos/why-are-brown-eyes-most-common',
+    warbyBrown: 'https://www.warbyparker.com/learn/brown-eyes',
+
     healthlineHair: 'https://healthline.com/health/how-many-hairs-on-a-human-head',
     scc62n05p8: 'https://library.scconline.org/v062n05/8',
     scc60n03p8: 'https://library.scconline.org/v060n03/8',
@@ -125,6 +130,24 @@
     }
   ];
 
+  /* Brown facts that apply to every brown shade (brown and dark brown). */
+  var BROWN_MELANIN = {
+    type: 'info',
+    text: {
+      hu: 'A barna íriszt sok melanin színezi, és a színe az egész íriszen egységes.',
+      en: 'A brown iris is colored by a lot of melanin, and its color is even across the whole iris.'
+    },
+    sources: [S.aao, S.warbyHazel]
+  };
+  var ORIGINALLY_BROWN = {
+    type: 'fun',
+    text: {
+      hu: 'Eredetileg minden ember barna szemű volt – a kék szem csak 6–10 ezer éve jelent meg.',
+      en: 'Originally, all humans had brown eyes – blue eyes only appeared 6,000–10,000 years ago.'
+    },
+    sources: [S.sciencedaily2008]
+  };
+
   /* ---------- Eye colors ---------- */
   var eyes = {
     brown: {
@@ -133,22 +156,8 @@
       rare: false, // world: ~70–79% (or >50%) – common, so rarity is never shown
       prevalenceSources: [S.brownAAV, S.brownHealthline],
       items: [
-        {
-          type: 'info',
-          text: {
-            hu: 'A barna íriszt sok melanin színezi, és a színe az egész íriszen egységes.',
-            en: 'A brown iris is colored by a lot of melanin, and its color is even across the whole iris.'
-          },
-          sources: [S.aao, S.warbyHazel]
-        },
-        {
-          type: 'fun',
-          text: {
-            hu: 'Eredetileg minden ember barna szemű volt – a kék szem csak 6–10 ezer éve jelent meg.',
-            en: 'Originally, all humans had brown eyes – blue eyes only appeared 6,000–10,000 years ago.'
-          },
-          sources: [S.sciencedaily2008]
-        },
+        BROWN_MELANIN,
+        ORIGINALLY_BROWN,
         {
           type: 'fun',
           text: {
@@ -166,9 +175,9 @@
           sources: [S.worldatlas]
         },
         {
-          // HIDDEN: the research file gives no source URL for this [gyenge] item.
-          // Add a source URL to `sources` and set enabled: true to show it.
-          // Keep it an aesthetic description only – never an attractiveness claim.
+          // HIDDEN for (regular) brown. It is switched ON for dark brown only
+          // (see `darkbrown`, sourced there). Aesthetic description only –
+          // never an attractiveness claim, never a "big pupil effect".
           type: 'report',
           enabled: false,
           text: {
@@ -184,12 +193,85 @@
             en: 'Deep, saturated colors – cobalt blue, emerald, burgundy, purple – and warm metallic tones like bronze and gold bring out the warmth of brown eyes.'
           }
         }
-      ],
-      card: {
-        hu: 'Eredetileg minden ember barna szemű volt.',
-        en: 'Originally, all humans had brown eyes.'
-      },
-      cardSources: [S.sciencedaily2008]
+      ]
+    },
+
+    darkbrown: {
+      name: { hu: 'Sötétbarna („fekete”)', en: 'Dark brown (“black”)' },
+      phrase: { hu: 'Sötétbarna szem', en: 'Dark brown eyes' },
+      // Part of the brown group (world: ~70–79% together). Never give it its own percentage.
+      rare: false,
+      prevalenceSources: [S.brownAAV],
+      items: [
+        {
+          type: 'info',
+          text: {
+            hu: 'Valódi fekete írisz nem létezik: ami feketének látszik, az nagyon sötét barna, rendkívül sok melaninnal.',
+            en: 'True black irises don’t exist: what looks black is very dark brown with a very high amount of melanin.'
+          },
+          sources: [S.siBlack]
+        },
+        {
+          type: 'research',
+          text: {
+            hu: 'A barna szem néha feketének látszhat – és minél több melanin van az íriszben, annál sötétebb barna.',
+            en: 'Brown eyes can sometimes appear black – and the more melanin in the iris, the darker brown it is.'
+          },
+          sources: [S.aaoEyeColor, S.aaoBrownCommon]
+        },
+        BROWN_MELANIN,
+        {
+          type: 'info',
+          text: {
+            hu: 'Erős fényben általában még látszik, hol ér véget az írisz és hol kezdődik a pupilla; gyenge fényben a nagyon sötét barna szem egységesen feketének látszhat.',
+            en: 'In bright light you can usually still see where the iris ends and the pupil begins; in dim light, very dark brown eyes can look solid black.'
+          },
+          sources: [S.siBlack]
+        },
+        {
+          // The brown "deep gaze" item, switched ON for dark brown only.
+          // Neutral aesthetic description – never an attractiveness claim,
+          // never a "big pupil effect" (Kerülendő list).
+          type: 'report',
+          text: {
+            hu: 'Sötétbarna íriszen nehezebb kivenni, hol ér véget a pupilla, ezért a tekintet egységesen sötétnek és mélynek hat.',
+            en: 'On a dark brown iris it is harder to tell where the pupil ends, so the gaze looks uniformly dark and deep.'
+          },
+          sources: [S.siBlack]
+        },
+        {
+          type: 'info',
+          text: {
+            hu: 'A barna árnyalatai a karamellszerű világosbarnától a szinte feketének látszó sötétbarnáig terjednek, ezért két barna szemű ember nagyon különbözően nézhet ki.',
+            en: 'Brown ranges from a caramel-like light brown to a dark brown that looks nearly black, so two brown-eyed people can look very different.'
+          },
+          sources: [S.warbyBrown]
+        },
+        {
+          type: 'info',
+          text: {
+            hu: 'A sötétbarna Afrikában, Kelet- és Délkelet-Ázsiában gyakori.',
+            en: 'Dark brown is common in Africa and in East and Southeast Asia.'
+          },
+          sources: [S.worldatlas]
+        },
+        {
+          type: 'fun',
+          text: {
+            hu: 'Közeli infravörös fényben még a legsötétebb írisz is részletes rostmintázatot és textúrát mutat, amit szabad szemmel nem látni.',
+            en: 'Under near-infrared light, even the darkest irises show detailed fiber patterns and texture that the naked eye can’t see.'
+          },
+          sources: [S.siBlack]
+        },
+        ORIGINALLY_BROWN,
+        {
+          type: 'tip',
+          text: {
+            hu: 'Mély, telített színek – kobaltkék, smaragd, bordó – és meleg fémes tónusok, mint az arany és a bronz, szépen kiemelik a sötétbarna szem mélységét.',
+            en: 'Deep, saturated colors – cobalt blue, emerald, burgundy – and warm metallic tones like gold and bronze nicely bring out the depth of dark brown eyes.'
+          }
+        }
+      ]
     },
 
     blue: {
@@ -229,12 +311,7 @@
             en: 'Orange, copper and peach tones sit opposite blue on the color wheel, so they make it stand out.'
           }
         }
-      ],
-      card: {
-        hu: 'Nincs benne kék pigment – a színét a fény szóródása adja.',
-        en: 'There is no blue pigment in it – its color comes from scattered light.'
-      },
-      cardSources: [S.aao]
+      ]
     },
 
     green: {
@@ -288,16 +365,11 @@
             en: 'Plum, burgundy and reddish-purple tones – green’s opposites on the color wheel – intensify the green.'
           }
         }
-      ],
-      card: {
-        hu: 'Világszinten, becslések szerint kb. 2% – a „hétköznapi” szemszínek közül a legritkább.',
-        en: 'About 2% worldwide, by estimates – the rarest of the “everyday” eye colors.'
-      },
-      cardSources: [S.aavRarest]
+      ]
     },
 
     hazel: {
-      name: { hu: 'Mogyoróbarna', en: 'Hazel' },
+      name: { hu: 'Mogyoró\u00ADbarna', en: 'Hazel' }, // soft hyphen: breaks as Mogyoró-/barna in narrow swatches
       phrase: { hu: 'Mogyoróbarna szem', en: 'Hazel eyes' },
       rare: true, // borderline (~5%)
       rarity: {
@@ -339,12 +411,7 @@
             en: 'To bring out the green, try purple and plum tones; for the warm gold, try bronze, copper and camel.'
           }
         }
-      ],
-      card: {
-        hu: 'Barna, zöld és arany keveréke – két mogyoróbarna szem ritkán néz ki egyformán.',
-        en: 'A mix of brown, green and gold – two hazel eyes rarely look the same.'
-      },
-      cardSources: [S.hazelAAV, S.hazelSI]
+      ]
     },
 
     gray: {
@@ -393,12 +460,7 @@
             en: 'Graphite, silver and cool blue tones bring out gray eyes.'
           }
         }
-      ],
-      card: {
-        hu: 'Ritka árnyalat, ami a környezettől függően több színt is mutat.',
-        en: 'A rare shade that shows several colors depending on its surroundings.'
-      },
-      cardSources: [S.myvision]
+      ]
     },
 
     amber: {
@@ -452,12 +514,7 @@
             en: 'Next to purple, deep blue and petrol-green tones, the gold glows brighter.'
           }
         }
-      ],
-      card: {
-        hu: '„Folyékony arany” – világszinten, becslések szerint kb. 5%-nál fordul elő.',
-        en: '“Liquid gold” – found in about 5% of people worldwide, by estimates.'
-      },
-      cardSources: [S.amberAAV, S.ebdAmber]
+      ]
     }
   };
 
@@ -477,12 +534,7 @@
           },
           sources: [S.healthlineHair]
         }
-      ],
-      card: {
-        hu: 'A csillogás látványát főleg a fényes csík és a sötét haj kontrasztja adja.',
-        en: 'Its shine comes mainly from the contrast between the shine band and the dark hair around it.'
-      },
-      cardSources: [S.scc62n05p8]
+      ]
     },
 
     brown: {
@@ -514,12 +566,7 @@
             en: 'It works with almost every color, so your clothing colors can follow your eye color instead.'
           }
         }
-      ],
-      card: {
-        hu: '„Hálás” haj: egy vizsgálatban a samponok fényesség-javító hatása sokkal jobban látszott rajta, mint szőkén.',
-        en: '“Rewarding” hair: in a study, the shine-boosting effect of shampoos showed much more on it than on blonde.'
-      },
-      cardSources: [S.scc62n05p9]
+      ]
     },
 
     blonde: {
@@ -553,12 +600,7 @@
           },
           sources: [S.healthlineHair]
         }
-      ],
-      card: {
-        hu: 'Minél szőkébb a haj, annál jobban veri vissza a fényt: ragyogó csillogás, lágy színtónussal.',
-        en: 'The blonder the hair, the more light it reflects: a radiant shine with a soft tone.'
-      },
-      cardSources: [S.scc62n05p9]
+      ]
     },
 
     red: {
@@ -624,12 +666,7 @@
             en: 'Green is red’s opposite on the color wheel, so green tones – emerald, olive, petrol – make it stand out especially strongly.'
           }
         }
-      ],
-      card: {
-        hu: 'Világszinten, becslések szerint kb. minden 50–100. ember vörös hajú.',
-        en: 'Worldwide, by estimates, about 1 in every 50–100 people has red hair.'
-      },
-      cardSources: [S.epfl]
+      ]
     }
   };
 
@@ -669,6 +706,12 @@
    */
   var comboTypeMap = {
     brown: {
+      black: { type: 'harmony', basis: 'file' },
+      brown: { type: 'harmony', basis: 'file' },
+      blonde: { type: 'contrast', basis: 'file' },
+      red: { type: 'harmony', basis: 'mapped' }
+    },
+    darkbrown: { // dark brown follows the brown rules (it is part of the brown group)
       black: { type: 'harmony', basis: 'file' },
       brown: { type: 'harmony', basis: 'file' },
       blonde: { type: 'contrast', basis: 'file' },
@@ -797,7 +840,7 @@
       ]
     },
     {
-      eyes: ['brown'], hair: ['blonde'],
+      eyes: ['brown', 'darkbrown'], hair: ['blonde'],
       items: [
         {
           type: 'tip',
@@ -809,7 +852,7 @@
       ]
     },
     {
-      eyes: ['brown'], hair: ['brown', 'black'],
+      eyes: ['brown', 'darkbrown'], hair: ['brown', 'black'],
       // The most common combination – the text must be just as warm as for rare ones.
       items: [
         {
@@ -862,7 +905,7 @@
     comboTypes: comboTypes,
     comboTypeMap: comboTypeMap,
     combos: combos,
-    eyeOrder: ['brown', 'blue', 'green', 'hazel', 'gray', 'amber'],
+    eyeOrder: ['brown', 'darkbrown', 'blue', 'green', 'hazel', 'gray', 'amber'],
     hairOrder: ['black', 'brown', 'blonde', 'red']
   };
 })();

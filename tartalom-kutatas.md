@@ -61,7 +61,32 @@ Források: https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-c
 - Sokféle árnyalata van: Afrikában, Kelet- és Délkelet-Ázsiában a sötétbarna, Európában, Nyugat-Ázsiában és az amerikai kontinensen a világosbarna a leggyakoribb. **[közepes]**
   Forrás: https://www.worldatlas.com/society/the-world-s-population-by-eye-color.html
 - Sötétbarna íriszen nehezebb kivenni, hol ér véget a pupilla, ezért a tekintet egységesen sötétnek és mélynek hat. Ezt csak esztétikai leírásként írd, vonzerő-előnyként ne (lásd „Kerülendő”). **[gyenge]**
+  **A barnánál KIKAPCSOLVA az oldalon;** a sötétbarnánál bekapcsolva, forrással (lásd „Sötétbarna”).
 - **[stílus-tipp]** Mély, telített színek (kobaltkék, smaragd, bordó, lila) és meleg fémes tónusok (bronz, arany) emelik ki a barna szem melegségét.
+
+### Sötétbarna („fekete”) — Ritka: nem (a barna csoport része; a barna együtt világszinten kb. 70–79%. Külön százalékot ne írj neki.)
+Forrás: https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-color/
+
+Ami a barnára minden árnyalatban igaz (sok melanin, egységes szín az egész íriszen, „eredetileg mindenki barna szemű volt”), az a sötétbarnára is igaz. A „Mindenkire igaz” tények is érvényesek.
+
+- Valódi fekete írisz nem létezik. Ami feketének látszik, az nagyon sötét barna, rendkívül sok melaninnal. **[közepes]**
+  Forrás: https://scienceinsights.org/is-black-eye-color-rare-or-just-very-dark-brown/
+- A barna szem néha feketének látszhat, és minél több melanin van az íriszben, annál sötétebb barna. **[erős]**
+  Forrás: https://www.aao.org/eye-health/tips-prevention/eye-color-unique-as-fingerprint (a megadott /eye-color-list cím ide irányít át)
+  Forrás: https://aao.org/salud-ocular/consejos/why-are-brown-eyes-most-common
+- Erős fényben általában még látszik, hol ér véget az írisz és hol kezdődik a pupilla; gyenge fényben a nagyon sötét barna szem egységesen feketének látszhat. **[közepes]**
+  Forrás: https://scienceinsights.org/is-black-eye-color-rare-or-just-very-dark-brown/
+- Közeli infravörös fényben még a legsötétebb írisz is részletes rostmintázatot és textúrát mutat, amit szabad szemmel nem látni. **[közepes]**
+  Forrás: https://scienceinsights.org/is-black-eye-color-rare-or-just-very-dark-brown/
+- A barna árnyalatai a karamellszerű világosbarnától a szinte feketének látszó sötétbarnáig terjednek, ezért két barna szemű ember nagyon különbözően nézhet ki. **[közepes]**
+  Forrás: https://www.warbyparker.com/learn/brown-eyes
+- A sötétbarna Afrikában, Kelet- és Délkelet-Ázsiában gyakori. **[közepes]**
+  Forrás: https://www.worldatlas.com/society/the-world-s-population-by-eye-color.html
+- Fun fact: eredetileg minden ember barna szemű volt. **[erős]**
+  Forrás: https://www.sciencedaily.com/releases/2008/01/080130170343.htm
+- Sötétbarna íriszen nehezebb kivenni, hol ér véget a pupilla, ezért a tekintet egységesen sötétnek és mélynek hat. (A barnánál kikapcsolt „mély tekintet” elem, itt bekapcsolva.) Csak semleges esztétikai leírásként írd: soha ne állítsd, hogy vonzóbbá tesz, és „nagy pupilla hatást” se állíts (lásd „Kerülendő”). **[gyenge]**
+  Forrás: https://scienceinsights.org/is-black-eye-color-rare-or-just-very-dark-brown/
+- **[stílus-tipp]** Mély, telített színek (kobaltkék, smaragd, bordó) és meleg fémes tónusok (arany, bronz) kiemelik a sötétbarna szem mélységét.
 
 ### Kék — Ritka: nem (világszinten kb. 8–10%, Európában gyakori)
 Forrás: https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-color/
@@ -208,6 +233,10 @@ Egyszerű szabály minden kombinációra (**[stílus-tipp]**):
 
 Minden más kombinációnál a fenti kontraszt- vagy harmónia-szabályt használd, és a szem és a haj saját erősségeit.
 
+A sötétbarna szemre ugyanazok a kombinációs szabályok vonatkoznak, mint a barnára (a barna csoport része).
+
+**A kombinációk hosszú szövegei** (Összhatás, Ami különlegessé teszi, Így hozd ki belőle a legtöbbet, Fun fact) a `data/combos/` fájlokban vannak. Tényt csak ebből a fájlból vesznek át, forráslinkkel; a többlet hossz leírás és stílus-tipp. Új tény oda nem kerülhet.
+
 ---
 
 ## Kerülendő (soha ne kerüljön az oldalra)
@@ -223,4 +252,5 @@ Minden más kombinációnál a fenti kontraszt- vagy harmónia-szabályt haszná
 - **„A hazel szem a hangulattól változik.”** Nincs rá bizonyíték.
   Forrás: https://www.zennioptical.com/blog/?p=74503
 - **Bármilyen egészségügyi előny vagy hátrány** (UV-védelem, melanoma, fájdalomérzet, érzéstelenítés, D-vitamin, fényérzékenység).
+- **Bármilyen egészségügyi állítás a sötét szemről** (pl. szürkehályog-kockázat vagy UV-védelem), se előnyként, se hátrányként.
 - **„A szemszín a személyiségedről árul el valamit.”** Nincs rá forrás.

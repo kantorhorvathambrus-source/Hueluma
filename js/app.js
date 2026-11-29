@@ -8,6 +8,7 @@
 
   var CONFIG = window.HUELUMA_CONFIG;
   var DATA = window.HUELUMA_DATA;
+  var STORIES = window.HUELUMA_STORIES || {};
   var I18N = window.HUELUMA_I18N;
   var ART = window.HuelumaArt;
   var CARD = window.HuelumaCard;
@@ -259,33 +260,81 @@
     $('#pick-form').classList.toggle('is-ready', !!(state.eye && state.hair));
   }
 
-  /* ---------------- result ---------------- */
+  /* ---------------- sources ---------------- */
+  function sourceLink(url, label, text) {
+    var d = text || domainOf(url);
+    return el('a', {
+      href: url,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      'aria-label': label + ': ' + d + ' (' + t('newTab') + ')',
+      text: d
+    });
+  }
+
+  /* Link texts for a group of sources; two pages on the same site are
+     numbered ("aao.org 1", "aao.org 2") so they don't look like duplicates. */
+  function sourceLabels(urls) {
+    var domains = urls.map(domainOf), seen = {};
+    return domains.map(function (d) {
+      var total = domains.filter(function (x) { return x === d; }).length;
+      if (total < 2) return d;
+      seen[d] = (seen[d] || 0) + 1;
+      return d + ' ' + seen[d];
+    });
+  }
+
   function sourceLine(urls) {
     var label = urls.length > 1 ? t('sources') : t('source');
     var p = el('p', { class: 'src' }, [el('span', { class: 'src__label', text: label + ':' })]);
+    var names = sourceLabels(urls);
     urls.forEach(function (u, i) {
       if (i > 0) p.appendChild(document.createTextNode(' · '));
-      var d = domainOf(u);
-      p.appendChild(el('a', {
-        href: u,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        'aria-label': label + ': ' + d + ' (' + t('newTab') + ')',
-        text: d
-      }));
+      p.appendChild(sourceLink(u, label, names[i]));
     });
     return p;
   }
 
+  /* Story text markup: plain description, with sourced facts written as
+     [[fact sentence|sourceKey,sourceKey]]. Each fact gets inline source links. */
+  var FACT_RE = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
+
+  function richText(str) {
+    var frag = document.createDocumentFragment();
+    var last = 0, m;
+    FACT_RE.lastIndex = 0;
+    while ((m = FACT_RE.exec(str))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
+      var urls = m[2].split(',').map(function (k) {
+        var url = DATA.sources[k.trim()];
+        if (!url) console.error('Unknown source key: ' + k);
+        return url;
+      }).filter(Boolean);
+      var label = urls.length > 1 ? t('sources') : t('source');
+      var names = sourceLabels(urls);
+      var cite = el('span', { class: 'cite' }, [el('span', { class: 'cite__label', text: label })]);
+      urls.forEach(function (u, i) { cite.appendChild(sourceLink(u, label, names[i])); });
+      last = FACT_RE.lastIndex;
+      // Keep the sentence's own punctuation before the source pill.
+      var punct = (str.slice(last).match(/^[.,;:!?…]+/) || [''])[0];
+      last += punct.length;
+      frag.appendChild(el('span', { class: 'fact-inline', text: m[1] + punct }));
+      frag.appendChild(document.createTextNode(' '));
+      frag.appendChild(cite);
+    }
+    if (last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+    return frag;
+  }
+
+  /* ---------------- result ---------------- */
   function factItem(item) {
     var tags = t('tags');
-    var li = el('li', { class: 'fact reveal', 'data-type': item.type }, [
+    return el('li', { class: 'fact reveal', 'data-type': item.type }, [
       el('p', { class: 'fact__tag' }, [el('span', { class: 'fact__dot', 'aria-hidden': 'true' }), tags[item.type] || '']),
       item.title ? el('h3', { class: 'fact__title', text: L(item.title) }) : null,
       el('p', { class: 'fact__text', text: L(item.text) }),
       item.sources && item.sources.length ? sourceLine(item.sources) : null
     ]);
-    return li;
   }
 
   function factList(items) {
@@ -314,8 +363,8 @@
     return panel;
   }
 
-  function chapter(num, id, title, kicker, body) {
-    return el('section', { class: 'chapter', 'aria-labelledby': id }, [
+  function chapter(num, id, title, kicker, body, extraClass) {
+    return el('section', { class: 'chapter' + (extraClass ? ' ' + extraClass : ''), 'aria-labelledby': id }, [
       el('header', { class: 'chapter__head' }, [
         el('p', { class: 'chapter__num', 'aria-hidden': 'true', text: num }),
         el('h2', { class: 'chapter__title', id: id, text: title }),
@@ -329,14 +378,61 @@
     var map = (DATA.comboTypeMap[eye] || {})[hair] || { type: null };
     var type = map.type ? DATA.comboTypes[map.type] : null;
     var specific = DATA.combos.filter(function (c) { return c.eyes.indexOf(eye) !== -1 && c.hair.indexOf(hair) !== -1; });
-    var items = [];
     var cardText = null;
-    specific.forEach(function (c) {
-      items = items.concat(c.items);
-      if (!cardText && c.card) cardText = c.card;
-    });
+    specific.forEach(function (c) { if (!cardText && c.card) cardText = c.card; });
     if (!cardText && type) cardText = type.card;
-    return { type: type, items: items, card: cardText };
+    return { type: type, card: cardText };
+  }
+
+  function getStory(eye, hair) {
+    var s = STORIES[eye + '|' + hair];
+    return s ? (s[state.lang] || s.en) : null;
+  }
+
+  function storyChapters(story, combo, eye, hair) {
+    var tags = t('tags');
+    var out = [];
+    var pair = L(eye.name) + ' × ' + L(hair.name);
+
+    // 01 – overall look
+    var overall = [];
+    if (combo.type) {
+      overall.push(el('div', { class: 'combo-type reveal' }, [
+        el('p', { class: 'fact__tag' }, [el('span', { class: 'fact__dot', 'aria-hidden': 'true' }), tags.tip]),
+        el('h3', { class: 'combo-type__name', text: L(combo.type.name) }),
+        el('p', { class: 'combo-type__text', text: L(combo.type.text) })
+      ]));
+    }
+    var prose = el('div', { class: 'story reveal' });
+    story.overall.forEach(function (para) { prose.appendChild(el('p', { class: 'story__p' }, [richText(para)])); });
+    overall.push(prose);
+    out.push(chapter('01', 'ch-overall', t('sectionOverall'), pair, overall, 'chapter--story'));
+
+    // 02 – what makes it special
+    var special = el('ul', { class: 'highlights', role: 'list' });
+    story.special.forEach(function (item) { special.appendChild(el('li', { class: 'highlights__item reveal' }, [richText(item)])); });
+    out.push(chapter('02', 'ch-special', t('sectionSpecial'), null, [special], 'chapter--story'));
+
+    // 03 – how to make the most of it (all style tips)
+    var tips = el('ul', { class: 'facts tips', role: 'list' });
+    story.howto.forEach(function (item) {
+      tips.appendChild(el('li', { class: 'fact reveal', 'data-type': 'tip' }, [
+        el('p', { class: 'fact__tag' }, [el('span', { class: 'fact__dot', 'aria-hidden': 'true' }), tags.tip]),
+        el('p', { class: 'fact__text' }, [richText(item)])
+      ]));
+    });
+    out.push(chapter('03', 'ch-howto', t('sectionHowto'), t('sectionHowtoSub'), [tips], 'chapter--story'));
+
+    // 04 – fun fact
+    var fun = el('ul', { class: 'facts', role: 'list' });
+    story.fun.forEach(function (item) {
+      fun.appendChild(el('li', { class: 'fact reveal', 'data-type': 'fun' }, [
+        el('p', { class: 'fact__tag' }, [el('span', { class: 'fact__dot', 'aria-hidden': 'true' }), tags.fun]),
+        el('p', { class: 'fact__text' }, [richText(item)])
+      ]));
+    });
+    out.push(chapter('04', 'ch-fun', t('sectionFun'), null, [fun], 'chapter--story'));
+    return out;
   }
 
   function renderResult() {
@@ -345,13 +441,12 @@
     setVars(document.body, state.eye, state.hair);
 
     var combo = getCombo(state.eye, state.hair);
-    var line1 = L(eye.phrase) + ',';
-    var line2 = L(hair.phrase) + '.';
+    var story = getStory(state.eye, state.hair);
 
     var h1 = $('#result-title');
     h1.textContent = '';
-    h1.appendChild(el('span', { class: 'display__line', text: line1 }));
-    h1.appendChild(el('em', { class: 'display__line display__line--em', text: line2 }));
+    h1.appendChild(el('span', { class: 'display__line', text: L(eye.phrase) + ',' }));
+    h1.appendChild(el('em', { class: 'display__line display__line--em', text: L(hair.phrase) + '.' }));
 
     $('#result-type').textContent = combo.card ? L(combo.card) : '';
 
@@ -364,35 +459,25 @@
     var chapters = $('#chapters');
     chapters.textContent = '';
 
-    // 01 – eyes
-    chapters.appendChild(chapter('01', 'ch-eyes', t('sectionEyes'), L(eye.name), [
+    // 01–04: the story of this combination
+    if (story) storyChapters(story, combo, eye, hair).forEach(function (c) { chapters.appendChild(c); });
+    else console.error('Missing story for ' + state.eye + '|' + state.hair);
+
+    // 05 – every fact about the eyes
+    chapters.appendChild(chapter('05', 'ch-eyes', t('sectionEyes'), L(eye.name), [
       rarityPanel(eye),
       factList(eye.items.filter(function (it) { return it.type !== 'rarity' || eye.rare; }))
     ]));
 
-    // 02 – hair
-    chapters.appendChild(chapter('02', 'ch-hair', t('sectionHair'), L(hair.name), [
+    // 06 – every fact about the hair
+    chapters.appendChild(chapter('06', 'ch-hair', t('sectionHair'), L(hair.name), [
       rarityPanel(hair),
       factList(hair.items.filter(function (it) { return it.type !== 'rarity' || hair.rare; }))
     ]));
 
-    // 03 – together
-    var togetherBody = [];
-    if (combo.type) {
-      togetherBody.push(el('div', { class: 'combo-type reveal' }, [
-        el('p', { class: 'fact__tag' }, [el('span', { class: 'fact__dot', 'aria-hidden': 'true' }), t('tags').tip]),
-        el('h3', { class: 'combo-type__name', text: L(combo.type.name) }),
-        el('p', { class: 'combo-type__text', text: L(combo.type.text) })
-      ]));
-    }
-    if (combo.items.length) togetherBody.push(factList(combo.items));
-    if (togetherBody.length) {
-      chapters.appendChild(chapter('03', 'ch-together', t('sectionTogether'), L(eye.name) + ' × ' + L(hair.name), togetherBody));
-    }
-
-    // 04 – true for everyone
+    // 07 – true for everyone
     var uni = DATA.universal.filter(function (it) { return !it.onlyEyes || it.onlyEyes.indexOf(state.eye) !== -1; });
-    chapters.appendChild(chapter('04', 'ch-everyone', t('sectionEveryone'), t('sectionEveryoneSub'), [factList(uni)]));
+    chapters.appendChild(chapter('07', 'ch-everyone', t('sectionEveryone'), t('sectionEveryoneSub'), [factList(uni)]));
 
     document.title = fmt(t('titleResult'), { eye: L(eye.phrase), hair: L(hair.phrase), site: CONFIG.siteName });
 
@@ -417,12 +502,9 @@
 
   function cardModel(combo) {
     var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
-    var chips = [];
-    function chip(label, rarity) {
-      return rarity.cardShowFigure === false ? label + '*' : label + ' · ' + L(rarity.figure) + '*';
-    }
-    if (eye.rare && eye.rarity) chips.push(chip(t('cardRareEye'), eye.rarity));
-    if (hair.rare && hair.rarity) chips.push(chip(t('cardRareHair'), hair.rarity));
+    var s = STORIES[state.eye + '|' + state.hair];
+    var highlights = s && s.card ? (s.card[state.lang] || s.card.en) : [];
+    var hasStar = highlights.some(function (h) { return h.indexOf('*') !== -1; });
     var footer = CONFIG.siteUrl ? domainOf(CONFIG.siteUrl) + '  ·  ' + t('cardSourced') : t('cardSourced');
     return {
       eye: state.eye,
@@ -431,12 +513,8 @@
       eyebrow: t('cardEyebrow'),
       title: [L(eye.phrase) + ',', L(hair.phrase) + '.'],
       subtitle: combo.card ? L(combo.card) : '',
-      chips: chips,
-      blocks: [
-        { label: t('cardEye'), text: L(eye.card) },
-        { label: t('cardHair'), text: L(hair.card) }
-      ],
-      footnote: chips.length ? t('cardFootnote') : '',
+      highlights: highlights,
+      footnote: hasStar ? t('cardFootnote') : '',
       footer: footer
     };
   }
@@ -454,11 +532,13 @@
     $('#share-status').textContent = t('preparing');
     var canvas = $('#card-canvas');
     var model = cardModel(combo);
-    canvas.setAttribute('aria-label', fmt(t('cardAlt'), { title: model.title.join(' ') }));
+    canvas.setAttribute('aria-label', fmt(t('cardAlt'), { title: model.title.join(' ') + ' ' + model.highlights.join('. ') }));
 
     fontsReady().then(function () {
       if (token !== card.token) return;
-      CARD.draw(canvas, model);
+      var info = CARD.draw(canvas, model);
+      canvas.setAttribute('data-fits', String(info.fits));
+      canvas.setAttribute('data-scale', String(info.scale));
       canvas.toBlob(function (blob) {
         if (token !== card.token) return;
         card.blob = blob;
