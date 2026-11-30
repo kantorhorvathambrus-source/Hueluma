@@ -10,6 +10,8 @@ window.HUELUMA_CONFIG = {
   // Leave empty until the site is deployed; the share card then shows no URL.
   siteUrl: 'https://hueluma.netlify.app',
 
-  // Languages offered by the switcher. The first is the fallback.
-  languages: ['en', 'hu']
+  // Language of the texts: UI strings in data/i18n/<language>.js, content in
+  // data/content/<language>/. The site is English only for now; adding a
+  // language means one more set of those files plus a switcher.
+  language: 'en'
 };

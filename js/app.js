@@ -1,27 +1,38 @@
 /*
  * Hueluma – app logic (vanilla JS, no dependencies).
- * Steps: 1) colors (picker)  2) optional face scan  3) beauty profile.
- * Colors live in the URL (?eye=green&hair=red&lang=hu). The face scan result
- * lives only in memory – it is never put in the URL, stored or sent anywhere.
+ * Steps: 1) you + colors  2) optional face scan  3) beauty type & profile.
+ * Colors live in the URL (?eye=green&hair=red). The gender choice and the
+ * face scan result live only in memory – never in the URL, stored or sent.
+ *
+ * No visible text is written here: UI strings come from data/i18n/<lang>.js,
+ * content from data/content/<lang>/ (language set in js/config.js).
  */
 (function () {
   'use strict';
 
   var CONFIG = window.HUELUMA_CONFIG;
-  var DATA = window.HUELUMA_DATA;
-  var STORIES = window.HUELUMA_STORIES || {};
-  var FACE = window.HUELUMA_FACE;
-  var I18N = window.HUELUMA_I18N;
+  var LANG = CONFIG.language;
+  var UI = window.HUELUMA_I18N[LANG];
+  var CONTENT = window.HUELUMA_CONTENT[LANG];
+  var DATA = CONTENT.colors;
+  var STORIES = CONTENT.stories || {};
+  var FACE = CONTENT.face;
+  var SOURCES = window.HUELUMA_SOURCES;
+  var COLORS = window.HUELUMA_COLORS;
+  var TYPES = window.HUELUMA_TYPES;
+  var FACE_CFG = window.HUELUMA_FACE_CONFIG;
+  var BEAUTY = window.HuelumaBeauty;
+  var EMB = window.HuelumaEmblems;
   var ART = window.HuelumaArt;
   var CARD = window.HuelumaCard;
   var SCAN = window.HuelumaScan;
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var state = { lang: 'en', eye: null, hair: null, view: 'pick', scan: null };
+  var state = { eye: null, hair: null, gender: null, view: 'pick', scan: null };
   var card = { blob: null, token: 0 };
   var homeCycle = { timer: null, index: 0, stopped: false };
-  var moreCount = 0;
+  var uid = 0;
 
   /* ---------------- helpers ---------------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -52,27 +63,27 @@
   }
 
   function t(key) {
-    var dict = I18N[state.lang] || I18N.en;
-    var v = dict[key] != null ? dict[key] : I18N.en[key];
+    var v = UI[key];
+    if (v == null) { console.error('Missing UI string: ' + key); return ''; }
     return typeof v === 'string' ? v.replace(/\{site\}/g, CONFIG.siteName) : v;
   }
   function fmt(str, vars) {
     return str.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
   }
-  function L(obj) { return obj ? (obj[state.lang] || obj.en) : ''; }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function num(v, digits) {
-    return Number(v).toLocaleString(state.lang === 'hu' ? 'hu-HU' : 'en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    return Number(v).toLocaleString(t('htmlLang'), { minimumFractionDigits: digits, maximumFractionDigits: digits });
   }
-  // Hungarian definite article: "az" before a vowel, "a" otherwise.
-  function art(word) { return /^[aáeéiíoóöőuúüű]/i.test(word) ? 'az' : 'a'; }
+  function joinList(items) {
+    if (items.length < 2) return items.join('');
+    return items.slice(0, -1).join(t('listComma')) + t('listAnd') + items[items.length - 1];
+  }
+  function gender() { return state.gender || 'n'; }
 
   function domainOf(url) {
     try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return url; }
   }
-  function sourceUrl(key) {
-    return DATA.sources[key] || (FACE && FACE.sources[key]) || null;
-  }
+  function sourceUrl(key) { return SOURCES[key] || null; }
 
   function isVisibleItem(item) {
     if (item.enabled === false) return false;
@@ -92,21 +103,35 @@
     node.style.setProperty('--hair-glow', ART.HAIR[hair].glow);
   }
 
-  /* ---------------- URL state ---------------- */
-  function detectLang() {
-    var langs = CONFIG.languages;
-    var navs = navigator.languages || [navigator.language || ''];
-    for (var i = 0; i < navs.length; i++) {
-      var code = String(navs[i]).slice(0, 2).toLowerCase();
-      if (langs.indexOf(code) !== -1) return code;
-    }
-    return langs[0];
+  /* Small line icons (24×24) for groups and markers. */
+  var ICONS = {
+    look: 'M12 3l2.2 5.6L20 9.5l-4.4 3.9L17 19l-5-3-5 3 1.4-5.6L4 9.5l5.8-.9z',
+    style: 'M12 5a2 2 0 1 1 2 2c-1 0-2 .8-2 2v1M12 10L3.5 16.5c-.8.6-.4 1.5.6 1.5h15.8c1 0 1.4-.9.6-1.5z',
+    glasses: 'M3 13a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M14 13a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M10 12.5c1.3-1 2.7-1 4 0M3 12l1.5-5M21 12l-1.5-5',
+    hair: 'M7 20c-2-5-2-11 2-14.5S18 4 19 9c.7 3.5-.5 7.5-2 11M9 20c0-4 .5-8 3-11M13 20c.5-3 1.5-6 4-8',
+    photos: 'M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5zM8.6 12.5a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0',
+    colors: 'M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.4-1.9-.5-1.2.3-2.6 1.6-2.6h1.5a4 4 0 0 0 4-4C20.5 7 16.7 3.5 12 3.5zM7.5 12h.01M9.5 8h.01M14.5 8h.01',
+    palette: 'M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z',
+    brush: 'M14 4l6 6-7.5 7.5-6-6zM6.5 11.5L4 14c-1 1-1 4 0 6 2 1 5 1 6 0l2.5-2.5',
+    razor: 'M5 9h14v4H5zM8 13v7M16 13v7M8 5.5h8',
+    brow: 'M3 14c4-5 11-6 18-3M6 18.5a6 4 0 0 0 12 0',
+    gem: 'M6 4h12l3 5-9 11L3 9zM3 9h18M9.5 4L8 9l4 11 4-11-1.5-5',
+    camera: 'M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5zM8.6 12.5a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0',
+    fact: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4',
+    play: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6',
+    watch: 'M12 4l9 16H3zM12 10v4M12 17h.01',
+    lock: 'M5 10.5h14v10H5zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5'
+  };
+  ICONS.styleTip = ICONS.style;
+  function icon(name, cls) {
+    return svgEl('svg', { viewBox: '0 0 24 24', class: 'icon ' + (cls || ''), 'aria-hidden': 'true', focusable: 'false' }, [
+      svgEl('path', { d: ICONS[name] || ICONS.look, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
+    ]);
   }
 
+  /* ---------------- URL state ---------------- */
   function readUrl() {
     var q = new URLSearchParams(location.search);
-    var lang = q.get('lang');
-    state.lang = CONFIG.languages.indexOf(lang) !== -1 ? lang : detectLang();
     var eye = q.get('eye'), hair = q.get('hair');
     var validEye = DATA.eyes.hasOwnProperty(eye), validHair = DATA.hair.hasOwnProperty(hair);
     if (validEye) state.eye = eye;
@@ -121,8 +146,8 @@
       q.set('hair', state.hair);
     }
     if (view === 'scan') q.set('step', 'scan');
-    q.set('lang', state.lang);
-    return location.pathname + '?' + q.toString();
+    var qs = q.toString();
+    return location.pathname + (qs ? '?' + qs : '');
   }
 
   function go(view, focusTarget) {
@@ -144,9 +169,6 @@
     $all('[data-site-name]').forEach(function (n) { n.textContent = CONFIG.siteName; });
     var meta = $('meta[name="description"]');
     if (meta) meta.setAttribute('content', t('metaDescription'));
-    $all('.lang__btn').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang));
-    });
     var trust = $('#trust-list');
     trust.textContent = '';
     t('trust').forEach(function (item) { trust.appendChild(el('li', { text: item })); });
@@ -211,8 +233,8 @@
       return { eye: state.eye || 'hazel', hair: state.hair || 'brown' };
     }
     return {
-      eye: DATA.eyeOrder[homeCycle.index % DATA.eyeOrder.length],
-      hair: DATA.hairOrder[homeCycle.index % DATA.hairOrder.length]
+      eye: COLORS.eyeOrder[homeCycle.index % COLORS.eyeOrder.length],
+      hair: COLORS.hairOrder[homeCycle.index % COLORS.hairOrder.length]
     };
   }
 
@@ -231,10 +253,24 @@
     homeCycle.timer = null;
   }
 
+  /* ---------------- gender control (segmented radios) ---------------- */
+  function genderControl(name, labels, onChange) {
+    var wrap = el('div', { class: 'segmented', role: 'radiogroup' });
+    ['f', 'm', 'n'].forEach(function (g) {
+      var id = name + '-' + g;
+      var input = el('input', { type: 'radio', name: name, value: g, id: id, class: 'segmented__input' });
+      if (state.gender === g || (name !== 'gender' && gender() === g)) input.checked = true;
+      input.addEventListener('change', function () { onChange(g, id); });
+      wrap.appendChild(input);
+      wrap.appendChild(el('label', { for: id, class: 'segmented__label', text: labels[g] }));
+    });
+    return wrap;
+  }
+
   /* ---------------- picker ---------------- */
   function buildPicker() {
     var eyeWrap = $('#eye-options'), hairWrap = $('#hair-options');
-    DATA.eyeOrder.forEach(function (key) {
+    COLORS.eyeOrder.forEach(function (key) {
       var canvas = el('canvas', { class: 'swatch__canvas', 'aria-hidden': 'true' });
       eyeWrap.appendChild(el('label', { class: 'swatch swatch--eye', for: 'eye-' + key }, [
         el('input', { type: 'radio', name: 'eye', value: key, class: 'swatch__input', id: 'eye-' + key }),
@@ -243,7 +279,7 @@
       ]));
       ART.eyeSwatch(canvas, key, 72);
     });
-    DATA.hairOrder.forEach(function (key) {
+    COLORS.hairOrder.forEach(function (key) {
       var canvas = el('canvas', { class: 'swatch__canvas', 'aria-hidden': 'true' });
       hairWrap.appendChild(el('label', { class: 'swatch swatch--hair', for: 'hair-' + key }, [
         el('input', { type: 'radio', name: 'hair', value: key, class: 'swatch__input', id: 'hair-' + key }),
@@ -256,38 +292,58 @@
     $('#pick-form').addEventListener('change', function (e) {
       if (e.target.name === 'eye') state.eye = e.target.value;
       if (e.target.name === 'hair') state.hair = e.target.value;
-      stopHomeCycle();
-      var c = homeColors();
-      swapPortrait($('#home-portrait'), c.eye, c.hair);
+      if (e.target.name === 'gender') state.gender = e.target.value;
+      if (e.target.name === 'eye' || e.target.name === 'hair') {
+        stopHomeCycle();
+        var c = homeColors();
+        swapPortrait($('#home-portrait'), c.eye, c.hair);
+      }
       updateCtaHelp();
     });
 
     $('#pick-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!state.eye || !state.hair) return;
+      if (!state.eye || !state.hair || !state.gender) return;
       // Step 2 is optional; after a scan we go straight to the profile.
       go(state.scan ? 'result' : 'scan');
     });
   }
 
+  function buildGenderPicker() {
+    var wrap = $('#gender-options');
+    wrap.textContent = '';
+    var labels = t('gender');
+    ['f', 'm', 'n'].forEach(function (g) {
+      wrap.appendChild(el('input', { type: 'radio', name: 'gender', value: g, id: 'gender-' + g, class: 'segmented__input' }));
+      wrap.appendChild(el('label', { for: 'gender-' + g, class: 'segmented__label', 'data-gender-name': g, text: labels[g] }));
+    });
+    wrap.setAttribute('role', 'radiogroup');
+  }
+
   function syncPickerInputs() {
     $all('#pick-form input[type="radio"]').forEach(function (i) {
-      i.checked = (i.name === 'eye' && i.value === state.eye) || (i.name === 'hair' && i.value === state.hair);
+      i.checked = (i.name === 'eye' && i.value === state.eye) || (i.name === 'hair' && i.value === state.hair) ||
+        (i.name === 'gender' && i.value === state.gender);
     });
   }
 
   function updateSwatchNames() {
-    $all('[data-eye-name]').forEach(function (n) { n.textContent = L(DATA.eyes[n.getAttribute('data-eye-name')].name); });
-    $all('[data-hair-name]').forEach(function (n) { n.textContent = L(DATA.hair[n.getAttribute('data-hair-name')].name); });
+    $all('[data-eye-name]').forEach(function (n) { n.textContent = DATA.eyes[n.getAttribute('data-eye-name')].name; });
+    $all('[data-hair-name]').forEach(function (n) { n.textContent = DATA.hair[n.getAttribute('data-hair-name')].name; });
+    var gl = t('gender');
+    $all('[data-gender-name]').forEach(function (n) { n.textContent = gl[n.getAttribute('data-gender-name')]; });
   }
 
   function updateCtaHelp() {
     var help = $('#cta-help'), btn = $('#reveal-btn');
     if (!help) return;
-    var key = state.eye && state.hair ? 'ctaHelpReady' : state.eye ? 'ctaHelpHair' : state.hair ? 'ctaHelpEye' : 'ctaHelpNone';
-    help.textContent = t(key);
-    btn.disabled = !(state.eye && state.hair);
-    $('#pick-form').classList.toggle('is-ready', !!(state.eye && state.hair));
+    var P = t('ctaPick'), missing = [];
+    if (!state.gender) missing.push(P.gender);
+    if (!state.eye) missing.push(P.eye);
+    if (!state.hair) missing.push(P.hair);
+    help.textContent = missing.length ? fmt(t('ctaHelpNeed'), { items: joinList(missing) }) : t('ctaHelpReady');
+    btn.disabled = missing.length > 0;
+    $('#pick-form').classList.toggle('is-ready', !missing.length);
   }
 
   /* ---------------- scan step ---------------- */
@@ -304,12 +360,11 @@
 
   function scanDone(result) {
     state.scan = result;
-    go('result', '#sec-face');
+    go('result');
   }
 
   function setRing(progress) {
-    var ring = $('#scan-ring');
-    ring.style.strokeDashoffset = String(100 - Math.max(0, Math.min(1, progress)) * 100);
+    $('#scan-ring').style.strokeDashoffset = String(100 - Math.max(0, Math.min(1, progress)) * 100);
   }
 
   function startCamera() {
@@ -383,6 +438,13 @@
     urls.forEach(function (u, i) { cite.appendChild(sourceLink(u, label, names[i])); });
     return cite;
   }
+  function keysToUrls(keys) {
+    return (keys || []).map(function (k) {
+      var u = sourceUrl(k);
+      if (!u) console.error('Unknown source key: ' + k);
+      return u;
+    }).filter(Boolean);
+  }
 
   /* [[fact sentence|sourceKey,sourceKey]] → sentence + inline Source pills. */
   var FACT_RE = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
@@ -392,11 +454,7 @@
     FACT_RE.lastIndex = 0;
     while ((m = FACT_RE.exec(str))) {
       if (m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
-      var urls = m[2].split(',').map(function (k) {
-        var url = sourceUrl(k.trim());
-        if (!url) console.error('Unknown source key: ' + k);
-        return url;
-      }).filter(Boolean);
+      var urls = keysToUrls(m[2].split(',').map(function (k) { return k.trim(); }));
       last = FACT_RE.lastIndex;
       var punct = (str.slice(last).match(/^[.,;:!?…]+/) || [''])[0];
       last += punct.length;
@@ -425,7 +483,7 @@
      panel is hidden from tab order and screen readers while collapsed. */
   function more(nodes, opts) {
     opts = opts || {};
-    var id = 'more-' + (++moreCount);
+    var id = 'more-' + (++uid);
     var labelMore = opts.label || t('readMore'), labelLess = opts.labelLess || t('readLess');
     var label = el('span', { class: 'more__label', text: labelMore });
     var btn = el('button', { type: 'button', class: 'more__btn', 'aria-expanded': 'false', 'aria-controls': id }, [label, chevron()]);
@@ -439,6 +497,20 @@
     return el('div', { class: 'more' + (opts.variant ? ' more--' + opts.variant : '') }, [btn, panel]);
   }
 
+  /* "Show all N" toggle for card grids: extra items are display:none until open. */
+  function showAllToggle(target, count) {
+    var id = target.id || (target.id = 'grid-' + (++uid));
+    var label = el('span', { class: 'more__label', text: fmt(t('showAll'), { n: count }) });
+    var btn = el('button', { type: 'button', class: 'more__btn more__btn--all', 'aria-expanded': 'false', 'aria-controls': id }, [label, chevron()]);
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      target.classList.toggle('is-expanded', open);
+      label.textContent = open ? t('showLess') : fmt(t('showAll'), { n: count });
+    });
+    return el('div', { class: 'more more--all' }, [btn]);
+  }
+
   function subhead(text) { return el('h3', { class: 'sub__title', text: text }); }
   function sub(title, nodes) { return el('div', { class: 'sub' }, [subhead(title)].concat(nodes)); }
 
@@ -446,8 +518,8 @@
     var tags = t('tags');
     return el('li', { class: 'fact', 'data-type': item.type }, [
       el('p', { class: 'fact__tag' }, [el('span', { class: 'fact__dot', 'aria-hidden': 'true' }), tags[item.type] || '']),
-      item.title ? el('h4', { class: 'fact__title', text: L(item.title) }) : null,
-      el('p', { class: 'fact__text', text: L(item.text) }),
+      item.title ? el('h4', { class: 'fact__title', text: item.title }) : null,
+      el('p', { class: 'fact__text', text: item.text }),
       item.sources && item.sources.length ? sourceLine(item.sources) : null
     ]);
   }
@@ -495,34 +567,236 @@
     var r = trait.rarity;
     var panel = el('div', { class: 'rarity' }, [
       el('p', { class: 'rarity__label', text: t('rarityLabel') }),
-      el('p', { class: 'rarity__figure', text: L(r.figure) }),
+      el('p', { class: 'rarity__figure', text: r.figure }),
       el('p', { class: 'rarity__scope', text: t('rarityWorldwide') }),
-      el('p', { class: 'rarity__text', text: L(r.text) }),
+      el('p', { class: 'rarity__text', text: r.text }),
       sourceLine(r.sources)
     ]);
     if (r.advantage && r.advantage.sources && r.advantage.sources.length) {
       panel.appendChild(el('div', { class: 'rarity__adv' }, [
         el('p', { class: 'rarity__adv-label', text: t('rarityAdvantage') }),
-        el('p', { class: 'rarity__adv-text', text: L(r.advantage.text) }),
+        el('p', { class: 'rarity__adv-text', text: r.advantage.text }),
         sourceLine(r.advantage.sources)
       ]));
     }
     return panel;
   }
 
-  function psec(id, kicker, title, nodes) {
+  function psec(id, kicker, title, nodes, subtitle) {
     return el('section', { class: 'psec', id: id, 'aria-labelledby': id + '-title', tabindex: '-1' }, [
       el('header', { class: 'psec__head' }, [
         el('p', { class: 'psec__kicker', 'aria-hidden': 'true', text: kicker }),
-        el('h2', { class: 'psec__title', id: id + '-title', text: title })
+        el('h2', { class: 'psec__title', id: id + '-title', text: title }),
+        subtitle ? el('p', { class: 'psec__sub', text: subtitle }) : null
       ]),
       el('div', { class: 'psec__body' }, nodes)
     ]);
   }
 
+  /* ---------------- profile + type ---------------- */
+  function profile() {
+    return { gender: gender(), eyeColor: state.eye, hairColor: state.hair, scan: state.scan };
+  }
+  function currentType() {
+    if (!state.scan) return null;
+    var m = BEAUTY.match(profile(), TYPES, COLORS, FACE_CFG);
+    var T = CONTENT.types.list[m.id];
+    var g = gender();
+    function name(id) { var x = CONTENT.types.list[id]; return x.names[g] || x.names.n; }
+    return {
+      id: m.id,
+      name: name(m.id),
+      tagline: T.tagline,
+      summary: T.summary.replace(/\{name\}/g, name(m.id)),
+      runnerUp: m.showRunnerUp ? name(m.runnerUp) : null
+    };
+  }
+
+  /* Category labels for the face / eye pills (never numbers). */
+  function featurePills() {
+    var sc = state.scan;
+    if (!sc) return [];
+    var fc = sc.faceClass, ec = sc.eyeClass, E = FACE.eyes;
+    var face = fc.borderline
+      ? fmt(t('pillBetween'), { a: FACE.shapes[fc.top].name, b: FACE.shapes[fc.second].adj })
+      : fmt(t('pillFace'), { shape: FACE.shapes[fc.top].name });
+    var pills = [face];
+    pills.push(fmt(t('pillEyes'), { shape: ec.shapeBorderline ? E.shape.almond.name + ' / ' + E.shape.round.adj : E.shape[ec.shape].name }));
+    pills.push(fmt(t('pillTilt'), { tilt: E.tilt[ec.tilt].name }));
+    pills.push(E.spacing[ec.spacing].name);
+    return pills;
+  }
+
+  /* ---------------- result: hero ---------------- */
+  function heroActions(type) {
+    var wrap = el('div', { class: 'hero-actions' });
+    if (type) {
+      var ns = el('button', { type: 'button', class: 'btn btn--outline btn--sm' }, [t('newScan')]);
+      ns.addEventListener('click', function () { go('scan'); });
+      wrap.appendChild(ns);
+    }
+    var back = el('button', { type: 'button', class: 'btn btn--ghost btn--sm' }, [t('changeColors')]);
+    back.addEventListener('click', function () { go('pick'); });
+    wrap.appendChild(back);
+    return wrap;
+  }
+
+  function genderSwitch() {
+    var labelId = 'gswitch-' + (++uid);
+    var ctl = genderControl('gswitch', t('genderShort'), function (g, inputId) {
+      state.gender = g;
+      var y = window.scrollY;
+      renderResult();
+      window.scrollTo(0, y);
+      var again = document.getElementById(inputId);
+      if (again) again.focus();
+    });
+    ctl.setAttribute('aria-labelledby', labelId);
+    return el('div', { class: 'gswitch' }, [el('p', { class: 'gswitch__label', id: labelId, text: t('genderSwitch') }), ctl]);
+  }
+
+  function unlockCard() {
+    var btn = el('button', { type: 'button', class: 'btn btn--primary' }, [icon('camera', 'btn__icon'), el('span', { text: t('unlockBtn') })]);
+    btn.addEventListener('click', function () { go('scan'); });
+    var art = el('div', { class: 'unlock__art', 'aria-hidden': 'true' }, ['owl', 'lion', 'swan'].map(function (id) { return EMB.svg(id); }));
+    return el('aside', { class: 'unlock' }, [
+      art,
+      el('div', { class: 'unlock__body' }, [
+        el('h2', { class: 'unlock__title' }, [icon('lock', 'unlock__lock'), el('span', { text: t('unlockTitle') })]),
+        el('p', { class: 'unlock__text', text: t('unlockText') }),
+        btn
+      ])
+    ]);
+  }
+
+  function renderHero(type) {
+    var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
+    var hero = $('#result-hero'), h1 = $('#result-title'), body = $('#result-hero-body');
+    var emblemBox = $('#result-emblem'), portrait = $('#result-portrait');
+    hero.classList.toggle('result-hero--type', !!type);
+    h1.textContent = '';
+    body.textContent = '';
+    emblemBox.textContent = '';
+
+    if (type) {
+      emblemBox.hidden = false;
+      portrait.hidden = true;
+      emblemBox.appendChild(EMB.svg(type.id, 'emblem--hero'));
+      $('#result-eyebrow').textContent = t('typeEyebrow');
+      h1.appendChild(el('span', { class: 'display__line', text: type.name }));
+      body.appendChild(el('p', { class: 'hero-tagline', text: type.tagline }));
+      body.appendChild(el('p', { class: 'hero-summary', text: type.summary }));
+      if (type.runnerUp) body.appendChild(el('p', { class: 'hero-runner', text: fmt(t('runnerUp'), { name: type.runnerUp }) }));
+      body.appendChild(el('p', { class: 'fpills__label', id: 'fpills-label', text: t('measuredFeatures') }));
+      var pills = el('ul', { class: 'fpills', role: 'list', 'aria-labelledby': 'fpills-label' });
+      featurePills().forEach(function (p) { pills.appendChild(el('li', { class: 'fpill', text: p })); });
+      body.appendChild(pills);
+      if (state.scan.source === 'photo') body.appendChild(el('p', { class: 'badge badge--hero', text: t('photoBadge') }));
+      body.appendChild(genderSwitch());
+      var I = CONTENT.types.intro;
+      body.appendChild(more([el('p', { class: 'sub__note', text: I.text })], { label: I.title, labelLess: I.title, variant: 'small' }));
+      body.appendChild(heroActions(type));
+    } else {
+      emblemBox.hidden = true;
+      portrait.hidden = false;
+      $('#result-eyebrow').textContent = t('colorsEyebrow');
+      h1.appendChild(el('span', { class: 'display__line', text: eye.phrase + ',' }));
+      h1.appendChild(el('em', { class: 'display__line display__line--em', text: hair.phrase + '.' }));
+      var combo = getCombo(state.eye, state.hair);
+      if (combo.card) body.appendChild(el('p', { class: 'result-hero__type', text: combo.card }));
+      var chips = el('ul', { class: 'chips', role: 'list' });
+      if (eye.rare) chips.appendChild(el('li', { class: 'chip', text: t('rareEye') }));
+      if (hair.rare) chips.appendChild(el('li', { class: 'chip', text: t('rareHair') }));
+      if (chips.children.length) body.appendChild(chips);
+      body.appendChild(genderSwitch());
+      body.appendChild(heroActions(null));
+      requestAnimationFrame(function () { drawPortrait(portrait, state.eye, state.hair); });
+    }
+  }
+
+  /* ---------------- result: advantages ---------------- */
+  function kindMark(kind) {
+    var K = t('kinds');
+    return el('span', { class: 'kmark kmark--' + kind }, [
+      icon(kind === 'fact' ? 'fact' : kind === 'play' ? 'play' : 'styleTip', 'kmark__icon'),
+      el('span', { class: 'visually-hidden', text: K[kind] + ': ' })
+    ]);
+  }
+
+  function kindLegend() {
+    var K = t('kinds');
+    var ul = el('ul', { class: 'klegend', role: 'list', 'aria-label': t('kindsLegend') });
+    ['fact', 'style', 'play'].forEach(function (k) {
+      ul.appendChild(el('li', { class: 'klegend__item' }, [
+        el('span', { class: 'kmark kmark--' + k, 'aria-hidden': 'true' }, [icon(k === 'fact' ? 'fact' : k === 'play' ? 'play' : 'styleTip', 'kmark__icon')]),
+        el('span', { text: K[k] })
+      ]));
+    });
+    return ul;
+  }
+
+  function advantagesSection(kicker, type) {
+    var list = BEAUTY.advantages(type.id, profile(), TYPES, COLORS, CONTENT);
+    var labels = CONTENT.types.groups, VISIBLE = 3, extra = 0;
+    var grid = el('div', { class: 'cgrid' });
+    Object.keys(labels).forEach(function (g) {
+      var items = list.filter(function (a) { return a.g === g; });
+      if (!items.length) return;
+      var ul = el('ul', { class: 'adv', role: 'list' });
+      items.forEach(function (a, i) {
+        if (i >= VISIBLE) extra++;
+        ul.appendChild(el('li', { class: 'adv__item' + (i >= VISIBLE ? ' is-extra' : ''), 'data-kind': a.k }, [
+          kindMark(a.k),
+          el('span', { class: 'adv__text' }, [a.t, a.k === 'fact' ? document.createTextNode(' ') : null, a.k === 'fact' ? citePills(keysToUrls(a.src)) : null])
+        ]));
+      });
+      grid.appendChild(el('article', { class: 'ccard' }, [
+        el('h3', { class: 'ccard__title' }, [icon(g, 'ccard__icon'), el('span', { text: labels[g] }), el('span', { class: 'ccard__count', text: String(items.length) })]),
+        ul
+      ]));
+    });
+    var nodes = [kindLegend(), grid];
+    if (extra) nodes.push(showAllToggle(grid, list.length));
+    return psec('sec-adv', kicker, t('secAdvantages'), nodes, fmt(t('secAdvantagesSub'), { n: list.length }));
+  }
+
+  /* ---------------- result: tips ---------------- */
+  function tipsSection(kicker) {
+    var groups = BEAUTY.tips(profile(), TYPES, COLORS, CONTENT);
+    var VISIBLE = 2, total = 0, extra = 0;
+    var grid = el('div', { class: 'cgrid' });
+    groups.forEach(function (g) {
+      var ul = el('ul', { class: 'tips', role: 'list' });
+      g.tips.forEach(function (x, i) {
+        total++;
+        if (i >= VISIBLE) extra++;
+        var urls = keysToUrls(x.src);
+        ul.appendChild(el('li', { class: 'tips__item' + (i >= VISIBLE ? ' is-extra' : '') }, [
+          el('span', { class: 'tips__text' }, [x.t, urls.length ? document.createTextNode(' ') : null, urls.length ? citePills(urls) : null])
+        ]));
+      });
+      var watch = g.watch.map(function (w, i) {
+        if (i >= 1) extra++;
+        return el('p', { class: 'watch' + (i >= 1 ? ' is-extra' : '') }, [
+          icon('watch', 'watch__icon'),
+          el('span', {}, [el('strong', { class: 'watch__label', text: t('watchOut') + ': ' }), w.t])
+        ]);
+      });
+      grid.appendChild(el('article', { class: 'ccard ccard--tips' }, [
+        el('h3', { class: 'ccard__title' }, [icon(g.icon, 'ccard__icon'), el('span', { text: g.label }),
+          g.note ? el('span', { class: 'ccard__badge', text: t('optional') }) : null]),
+        g.note ? el('p', { class: 'ccard__note', text: g.note }) : null,
+        ul
+      ].concat(watch)));
+    });
+    var nodes = [grid];
+    if (extra) nodes.push(showAllToggle(grid, total));
+    return psec('sec-tips', kicker, t('secTips'), nodes, state.scan ? t('secTipsSub') : t('secTipsColorsOnly'));
+  }
+
   /* ---------------- result: colors ---------------- */
   function getCombo(eye, hair) {
-    var map = (DATA.comboTypeMap[eye] || {})[hair] || { type: null };
+    var map = (COLORS.comboTypeMap[eye] || {})[hair] || { type: null };
     var type = map.type ? DATA.comboTypes[map.type] : null;
     var cardText = null;
     DATA.combos.forEach(function (c) {
@@ -536,18 +810,17 @@
     var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
     var combo = getCombo(state.eye, state.hair);
     var s = STORIES[state.eye + '|' + state.hair];
-    var story = s ? (s[state.lang] || s.en) : null;
     var tags = t('tags');
     var nodes = [];
-    if (!story) return psec('sec-colors', kicker, t('secColors'), nodes);
+    var title = state.scan ? t('secColors') + ' · ' + eye.phrase + ', ' + hair.phrase.toLowerCase() : t('secColors');
+    if (!s) return psec('sec-colors', kicker, title, nodes);
 
     // Collapsed: 2-sentence summary + the 3 key highlights (with sources)
-    nodes.push(el('p', { class: 'psec__summary' }, [richText(firstSentences(story.overall[0], 2))]));
-    var lines = s.card[state.lang] || s.card.en;
-    nodes.push(keypoints(lines.map(function (line, i) {
+    nodes.push(el('p', { class: 'psec__summary' }, [richText(firstSentences(s.overall[0], 2))]));
+    nodes.push(keypoints(s.card.map(function (line, i) {
       return {
         text: line.replace(/\*$/, ' (' + t('rarityWorldwide') + ')'),
-        urls: (s.cardSources[i] || []).map(sourceUrl).filter(Boolean)
+        urls: keysToUrls(s.cardSources[i])
       };
     })));
 
@@ -557,28 +830,28 @@
     if (combo.type) {
       overall.push(el('div', { class: 'combo-type' }, [
         el('p', { class: 'fact__tag' }, [el('span', { class: 'fact__dot', 'aria-hidden': 'true' }), tags.tip]),
-        el('h4', { class: 'combo-type__name', text: L(combo.type.name) }),
-        el('p', { class: 'combo-type__text', text: L(combo.type.text) })
+        el('h4', { class: 'combo-type__name', text: combo.type.name }),
+        el('p', { class: 'combo-type__text', text: combo.type.text })
       ]));
     }
-    overall.push(proseBlock(story.overall));
+    overall.push(proseBlock(s.overall));
     full.push(sub(t('sectionOverall'), overall));
-    full.push(sub(t('sectionSpecial'), [pointList(story.special)]));
-    full.push(sub(t('sectionHowto'), [el('p', { class: 'sub__note', text: t('sectionHowtoSub') }), tipList(story.howto, 'tip')]));
-    full.push(sub(t('sectionFun'), [tipList(story.fun, 'fun')]));
+    full.push(sub(t('sectionSpecial'), [pointList(s.special)]));
+    full.push(sub(t('sectionHowto'), [el('p', { class: 'sub__note', text: t('sectionHowtoSub') }), tipList(s.howto, 'tip')]));
+    if (s.fun && s.fun.length) full.push(sub(t('sectionFun'), [tipList(s.fun, 'fun')]));
 
     var uni = DATA.universal.filter(function (it) { return !it.onlyEyes || it.onlyEyes.indexOf(state.eye) !== -1; });
     full.push(more([
-      sub(t('sectionEyes') + ' · ' + L(eye.name), [rarityPanel(eye), factList(eye.items.filter(function (it) { return it.type !== 'rarity' || eye.rare; }))]),
-      sub(t('sectionHair') + ' · ' + L(hair.name), [rarityPanel(hair), factList(hair.items.filter(function (it) { return it.type !== 'rarity' || hair.rare; }))]),
+      sub(t('sectionEyes') + ' · ' + eye.name, [rarityPanel(eye), factList(eye.items.filter(function (it) { return it.type !== 'rarity' || eye.rare; }))]),
+      sub(t('sectionHair') + ' · ' + hair.name, [rarityPanel(hair), factList(hair.items.filter(function (it) { return it.type !== 'rarity' || hair.rare; }))]),
       sub(t('sectionEveryone'), [el('p', { class: 'sub__note', text: t('sectionEveryoneSub') }), factList(uni)])
     ], { label: t('allFacts'), labelLess: t('allFacts'), variant: 'small' }));
 
     nodes.push(more(full));
-    return psec('sec-colors', kicker, t('secColors'), nodes);
+    return psec('sec-colors', kicker, title, nodes);
   }
 
-  /* ---------------- result: face ---------------- */
+  /* ---------------- result: face & eyes ---------------- */
   var GLYPHS = {
     oval: 'M30 9C42 9 51 22 51 40S42 71 30 71 9 58 9 40 18 9 30 9Z',
     round: 'M30 13C44 13 55 25 55 41S44 68 30 68 5 57 5 41 16 13 30 13Z',
@@ -596,79 +869,49 @@
   function measures(rows, extra) {
     var dl = el('dl', { class: 'measures__list' });
     rows.forEach(function (r) { dl.appendChild(el('div', { class: 'measures__row' }, [el('dt', { text: r[0] }), el('dd', { text: r[1] })])); });
-    var newBtn = el('button', { type: 'button', class: 'btn btn--outline btn--sm' }, [t('newScan')]);
-    newBtn.addEventListener('click', function () { go('scan'); });
     return el('div', { class: 'measures' }, [
       el('p', { class: 'measures__title', text: t('measured') }),
       dl,
-      el('p', { class: 'measures__note', text: extra }),
-      newBtn
+      el('p', { class: 'measures__note', text: extra })
     ]);
   }
 
   function faceStatement(fc) {
-    var A = FACE.shapes[fc.top], B = FACE.shapes[fc.second];
-    var a = L(A.adj), b = L(B.adj);
+    var a = FACE.shapes[fc.top].adj, b = FACE.shapes[fc.second].adj;
     if (fc.borderline) {
-      return {
-        big: fmt(t('faceBetween'), { a: cap(a), b: b }),
-        line: fmt(t('faceSentenceBetween'), { a: a, b: b, artA: art(a), artB: art(b) })
-      };
+      return { big: fmt(t('faceBetween'), { a: cap(a), b: b }), line: fmt(t('faceSentenceBetween'), { a: a, b: b }) };
     }
     return {
       big: fmt(t('faceMost'), { shape: a }),
-      line: fmt(fc.withSecond ? t('faceSentenceWith') : t('faceSentence'), { shape: a, second: b, art: art(a) })
+      line: fmt(fc.withSecond ? t('faceSentenceWith') : t('faceSentence'), { shape: a, second: b })
     };
   }
 
-  function faceSection(kicker) {
-    var sc = state.scan, fc = sc.faceClass, shape = FACE.shapes[fc.top], T = shape[state.lang] || shape.en;
+  function faceEyesSection(kicker) {
+    var sc = state.scan, fc = sc.faceClass, shape = FACE.shapes[fc.top];
+    var ec = sc.eyeClass, E = FACE.eyes;
     var st = faceStatement(fc);
     var nodes = [];
-    nodes.push(el('div', { class: 'verdict' }, [
-      el('div', { class: 'verdict__glyphs' }, [glyph(fc.top, 'glyph--main'), fc.borderline || fc.withSecond ? glyph(fc.second, 'glyph--second') : null]),
-      el('div', { class: 'verdict__text' }, [
-        el('p', { class: 'verdict__big', text: st.big }),
-        // The summary below already says "based on the measurements … most resembles X";
-        // the line is shown only when it adds something (borderline or second shape).
-        fc.borderline || fc.withSecond ? el('p', { class: 'verdict__line', text: st.line }) : null,
-        sc.source === 'photo' ? el('p', { class: 'badge', text: t('photoBadge') }) : null
-      ])
-    ]));
-    nodes.push(el('p', { class: 'psec__summary', text: T.summary }));
-    nodes.push(keypoints(shape.highlights.map(function (h) { return { text: L(h.text), urls: h.sources }; })));
 
-    var f = sc.face;
-    var note = (sc.source === 'camera' ? fmt(t('framesNote'), { n: sc.frames }) + ' ' : '') + t('caveat') +
-      (sc.notes.indexOf('expression') !== -1 ? ' ' + t('expressionNote') : '');
-    nodes.push(measures([
-      [t('ratioLength'), num(f.length, 2)],
-      [t('ratioForehead'), num(f.forehead, 2)],
-      [t('ratioJaw'), num(f.jaw, 2)],
-      [t('ratioJawAngle'), num(f.jawAngle, 0) + '°']
-    ], note));
+    // Face: verdict + summary + sourced key points
+    var faceBlock = el('div', { class: 'fe-block' }, [
+      el('h3', { class: 'sub__title', text: t('faceTitle') }),
+      el('div', { class: 'verdict' }, [
+        el('div', { class: 'verdict__glyphs' }, [glyph(fc.top, 'glyph--main'), fc.borderline || fc.withSecond ? glyph(fc.second, 'glyph--second') : null]),
+        el('div', { class: 'verdict__text' }, [
+          el('p', { class: 'verdict__big', text: st.big }),
+          el('p', { class: 'verdict__line', text: st.line })
+        ])
+      ]),
+      el('p', { class: 'psec__summary', text: shape.summary }),
+      keypoints(shape.highlights.map(function (h) { return { text: h.text, urls: h.sources }; }))
+    ]);
+    nodes.push(faceBlock);
 
-    var used = T.fun.join(' ');
-    var extraGeneral = ['noPerfect', 'guideline', 'mixed', 'names'].map(function (k) { return FACE.general[k]; })
-      .filter(function (g) { return used.indexOf(L(g.text).slice(0, 40)) === -1; });
-    nodes.push(more([
-      sub(t('sectionOverall'), [proseBlock(T.overall)]),
-      sub(t('sectionSpecial'), [pointList(T.special)]),
-      sub(t('sectionHowto'), [el('p', { class: 'sub__note', text: t('sectionHowtoSub') }), tipList(T.howto, 'tip')]),
-      sub(t('sectionFun'), [tipList(T.fun, 'fun')]),
-      extraGeneral.length ? sub(t('goodToKnow'), [factList(extraGeneral.map(function (g) { return { type: 'info', text: g.text, sources: g.sources }; }))]) : null
-    ]));
-    return psec('sec-face', kicker, t('secFace'), nodes);
-  }
-
-  /* ---------------- result: eyes ---------------- */
-  function eyeSection(kicker) {
-    var sc = state.scan, ec = sc.eyeClass, E = FACE.eyes;
+    // Eyes: chips + summary + sourced key points
     var shapeData = ec.shapeBorderline ? null : E.shape[ec.shape];
-    var tilt = E.tilt[ec.tilt], spacingName = E.spacing[ec.spacing];
     var shapeText = ec.shapeBorderline ? E.shape.borderline : shapeData;
-    var T = shapeText[state.lang] || shapeText.en;
-
+    var tilt = E.tilt[ec.tilt], spacing = E.spacing[ec.spacing];
     function chip(label, value, border) {
       return el('li', { class: 'echip' }, [
         el('span', { class: 'echip__label', text: label }),
@@ -676,59 +919,51 @@
         border ? el('span', { class: 'echip__border', text: t('borderline') }) : null
       ]);
     }
-    var shapeLabel = ec.shapeBorderline
-      ? cap(L(E.shape.almond.adj)) + ' / ' + L(E.shape.round.adj)
-      : L(shapeData.name);
-    var nodes = [];
-    nodes.push(el('ul', { class: 'echips', role: 'list' }, [
-      chip(t('eyeShapeLabel'), shapeLabel, ec.shapeBorderline),
-      chip(t('eyeTiltLabel'), L(tilt.name), ec.tiltBorderline),
-      chip(t('eyeSpacingLabel'), L(spacingName.name), ec.spacingBorderline)
-    ]));
-    if (sc.source === 'photo') nodes.push(el('p', { class: 'badge', text: t('photoBadge') }));
-    nodes.push(el('p', { class: 'psec__summary', text: T.summary }));
+    var shapeLabel = ec.shapeBorderline ? cap(E.shape.almond.adj) + ' / ' + E.shape.round.adj : shapeData.name;
     var kp = [];
-    if (shapeData) kp.push({ text: L(shapeData.highlight.text), urls: shapeData.highlight.sources });
-    kp.push({ text: L(tilt.highlight.text), urls: tilt.highlight.sources });
-    kp.push({ text: L(E.spacing.highlight.text), urls: E.spacing.highlight.sources });
-    nodes.push(keypoints(kp));
+    if (shapeData) kp.push({ text: shapeData.highlight.text, urls: shapeData.highlight.sources });
+    kp.push({ text: tilt.highlight.text, urls: tilt.highlight.sources });
+    kp.push({ text: E.spacing.highlight.text, urls: E.spacing.highlight.sources });
+    nodes.push(el('div', { class: 'fe-block' }, [
+      el('h3', { class: 'sub__title', text: t('eyesTitle') }),
+      el('ul', { class: 'echips', role: 'list' }, [
+        chip(t('eyeShapeLabel'), shapeLabel, ec.shapeBorderline),
+        chip(t('eyeTiltLabel'), tilt.name, ec.tiltBorderline),
+        chip(t('eyeSpacingLabel'), spacing.name, ec.spacingBorderline)
+      ]),
+      el('p', { class: 'psec__summary', text: shapeText.summary }),
+      keypoints(kp)
+    ]));
 
-    var e = sc.eye;
-    nodes.push(measures([
-      [t('eyeAspect'), num(e.aspect, 2)],
-      [t('eyeTiltLabel'), (e.tilt >= 0 ? '+' : '−') + num(Math.abs(e.tilt), 1) + '°'],
-      [t('eyeSpacingLabel'), fmt(t('eyeWidths'), { v: num(e.spacing, 2) })]
-    ], (sc.source === 'camera' ? fmt(t('framesNote'), { n: sc.frames }) + ' ' : '') + t('caveat').split('. ')[0] + '.'));
-
-    // What the camera can't measure (hooded / monolid): short descriptions only
+    // Everything else behind one "Read more"
+    var f = sc.face, e = sc.eye;
+    var frames = sc.source === 'camera' ? fmt(t('framesNote'), { n: sc.frames }) + ' ' : '';
+    var note = frames + t('caveat') + (sc.notes.indexOf('expression') !== -1 ? ' ' + t('expressionNote') : '');
+    var used = shape.fun.join(' ');
+    var extraGeneral = ['noPerfect', 'guideline', 'mixed', 'names'].map(function (k) { return FACE.general[k]; })
+      .filter(function (g) { return used.indexOf(g.text.slice(0, 40)) === -1; });
     var nm = E.notMeasured;
     nodes.push(more([
-      el('p', { class: 'sub__note', text: t('notMeasuredText') }),
-      factList([nm.hooded, nm.monolid].map(function (x) { return { type: 'info', title: x.name, text: x.text, sources: x.sources }; }))
-    ], { label: t('notMeasuredTitle'), labelLess: t('notMeasuredTitle'), variant: 'small' }));
-
-    var spacingT = E.spacing[state.lang][ec.spacing];
-    var tiltT = tilt[state.lang];
-    nodes.push(more([
-      sub(L(shapeData ? shapeData.name : { hu: 'Forma', en: 'Shape' }), [proseBlock(T.text), tipList(T.tips, 'tip')]),
-      sub(L(tilt.name), [proseBlock([tiltT.text]), tipList([tiltT.tip], 'tip')]),
-      sub(L(spacingName.name), [proseBlock([spacingT.text]), tipList([spacingT.tip], 'tip')]),
-      sub(t('goodToKnow'), [factList([FACE.general.eyesAsym, FACE.general.eyesMix].map(function (g) { return { type: 'info', text: g.text, sources: g.sources }; }))])
-    ]));
-    return psec('sec-eyes', kicker, t('secEyes'), nodes);
-  }
-
-  function addScanCard() {
-    var btn = el('button', { type: 'button', class: 'btn btn--primary' }, [t('addScanBtn')]);
-    btn.addEventListener('click', function () { go('scan'); });
-    return el('aside', { class: 'addscan' }, [
-      el('div', { class: 'addscan__glyphs', 'aria-hidden': 'true' }, [glyph('oval'), glyph('heart'), glyph('square')]),
-      el('div', {}, [
-        el('h2', { class: 'addscan__title', text: t('addScanTitle') }),
-        el('p', { class: 'addscan__text', text: t('addScanText') }),
-        btn
-      ])
-    ]);
+      measures([
+        [t('ratioLength'), num(f.length, 2)],
+        [t('ratioForehead'), num(f.forehead, 2)],
+        [t('ratioJaw'), num(f.jaw, 2)],
+        [t('ratioJawAngle'), num(f.jawAngle, 0) + '°'],
+        [t('eyeAspect'), num(e.aspect, 2)],
+        [t('eyeTiltLabel'), (e.tilt >= 0 ? '+' : '−') + num(Math.abs(e.tilt), 1) + '°'],
+        [t('eyeSpacingLabel'), fmt(t('eyeWidths'), { v: num(e.spacing, 2) })]
+      ], note),
+      sub(t('faceTitle') + ' · ' + shape.name, [proseBlock(shape.overall), pointList(shape.special)]),
+      sub(t('sectionHowto'), [el('p', { class: 'sub__note', text: t('sectionHowtoSub') }), tipList(shape.howto, 'tip')]),
+      sub(t('sectionFun'), [tipList(shape.fun, 'fun')]),
+      sub(shapeData ? shapeData.name : t('shapeFallback'), [proseBlock(shapeText.text), tipList(shapeText.tips, 'tip')]),
+      sub(tilt.name, [proseBlock([tilt.text]), tipList([tilt.tip], 'tip')]),
+      sub(spacing.name, [proseBlock([spacing.text]), tipList([spacing.tip], 'tip')]),
+      sub(t('notMeasuredTitle'), [el('p', { class: 'sub__note', text: t('notMeasuredText') }),
+        factList([nm.hooded, nm.monolid].map(function (x) { return { type: 'info', title: x.name, text: x.text, sources: x.sources }; }))]),
+      sub(t('goodToKnow'), [factList(extraGeneral.concat([FACE.general.eyesAsym, FACE.general.eyesMix]).map(function (g) { return { type: 'info', text: g.text, sources: g.sources }; }))])
+    ], { label: t('measureDetails'), labelLess: t('measureDetails') }));
+    return psec('sec-face', kicker, t('secFaceEyes'), nodes);
   }
 
   /* ---------------- result page ---------------- */
@@ -765,45 +1000,41 @@
   function renderResult() {
     var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
     setVars(document.body, state.eye, state.hair);
-    var combo = getCombo(state.eye, state.hair);
+    uid = 0;
+    var type = currentType();
+    renderHero(type);
 
-    var h1 = $('#result-title');
-    h1.textContent = '';
-    h1.appendChild(el('span', { class: 'display__line', text: L(eye.phrase) + ',' }));
-    h1.appendChild(el('em', { class: 'display__line display__line--em', text: L(hair.phrase) + '.' }));
-    $('#result-type').textContent = combo.card ? L(combo.card) : '';
-
-    var chips = $('#result-chips');
-    chips.textContent = '';
-    if (eye.rare) chips.appendChild(el('li', { class: 'chip', text: t('rareEye') }));
-    if (hair.rare) chips.appendChild(el('li', { class: 'chip', text: t('rareHair') }));
-    chips.hidden = !chips.children.length;
-
-    var profile = $('#profile');
-    profile.textContent = '';
-    moreCount = 0;
-    var navItems = [{ id: 'sec-colors', label: t('navColors') }];
-    profile.appendChild(colorSection('01'));
-    if (state.scan) {
-      profile.appendChild(faceSection('02'));
-      profile.appendChild(eyeSection('03'));
-      navItems.push({ id: 'sec-face', label: t('navFace') }, { id: 'sec-eyes', label: t('navEyes') });
+    var prof = $('#profile');
+    prof.textContent = '';
+    var nav = [], n = 0;
+    function kicker() { return ('0' + (++n)).slice(-2); }
+    if (type) {
+      prof.appendChild(advantagesSection(kicker(), type));
+      nav.push({ id: 'sec-adv', label: t('navAdvantages') });
     } else {
-      profile.appendChild(addScanCard());
+      prof.appendChild(unlockCard());
     }
-    navItems.push({ id: 'sec-card', label: t('navCard') });
-    buildNav(navItems);
+    prof.appendChild(tipsSection(kicker()));
+    nav.push({ id: 'sec-tips', label: t('navTips') });
+    if (type) {
+      prof.appendChild(faceEyesSection(kicker()));
+      nav.push({ id: 'sec-face', label: t('navFaceEyes') });
+    }
+    prof.appendChild(colorSection(kicker()));
+    nav.push({ id: 'sec-colors', label: t('navColors') });
+    nav.push({ id: 'sec-card', label: t('navCard') });
+    buildNav(nav);
 
-    document.title = fmt(t('titleResult'), { eye: L(eye.phrase), hair: L(hair.phrase), site: CONFIG.siteName });
-    var portrait = $('#result-portrait');
-    requestAnimationFrame(function () { drawPortrait(portrait, state.eye, state.hair); });
-    buildCard(combo);
+    document.title = type
+      ? fmt(t('titleType'), { name: type.name, site: CONFIG.siteName })
+      : fmt(t('titleResult'), { eye: eye.phrase, hair: hair.phrase, site: CONFIG.siteName });
+    buildCard(type);
   }
 
   /* ---------------- share card ---------------- */
   function fontsReady() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    var sample = 'AaŐőŰű–“”';
+    var sample = 'Aa–“”';
     return Promise.all([
       document.fonts.load('400 40px "Instrument Serif"', sample),
       document.fonts.load('italic 400 40px "Instrument Serif"', sample),
@@ -812,31 +1043,33 @@
     ]).catch(function () {});
   }
 
-  function cardProfileLines() {
-    var sc = state.scan;
-    if (!sc) return [];
-    var fc = sc.faceClass, ec = sc.eyeClass, E = FACE.eyes;
-    var a = L(FACE.shapes[fc.top].adj), b = L(FACE.shapes[fc.second].adj);
-    var face = fc.borderline ? fmt(t('cardFaceBetween'), { a: a, b: b }) : fmt(t('cardFace'), { shape: a });
-    var shape = ec.shapeBorderline ? L(E.shape.almond.adj) + '/' + L(E.shape.round.adj) : L(E.shape[ec.shape].adj);
-    var eyes = fmt(t('cardEyes'), { shape: shape, tilt: L(E.tilt[ec.tilt].adj) });
-    return [face, eyes]; // categories only – never measurements or scores
-  }
-
-  function cardModel(combo) {
+  function cardModel(type) {
     var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
-    var s = STORIES[state.eye + '|' + state.hair];
-    var highlights = s && s.card ? (s.card[state.lang] || s.card.en) : [];
-    var hasStar = highlights.some(function (h) { return h.indexOf('*') !== -1; });
     var footer = CONFIG.siteUrl ? domainOf(CONFIG.siteUrl) + '  ·  ' + t('cardSourced') : t('cardSourced');
+    if (type) {
+      var pills = featurePills();
+      return {
+        eye: state.eye, hair: state.hair, siteName: CONFIG.siteName,
+        emblem: type.id,
+        eyebrow: t('cardEyebrowType'),
+        title: [type.name],
+        subtitle: type.tagline,
+        profile: [pills[0], pills.slice(1).join('  ·  ')], // categories only – never numbers or scores
+        highlights: BEAUTY.topAdvantages(type.id, profile(), TYPES, COLORS, CONTENT).map(function (a) { return a.t; }),
+        footnote: '',
+        footer: footer
+      };
+    }
+    var s = STORIES[state.eye + '|' + state.hair];
+    var highlights = s && s.card ? s.card : [];
+    var hasStar = highlights.some(function (h) { return h.indexOf('*') !== -1; });
+    var combo = getCombo(state.eye, state.hair);
     return {
-      eye: state.eye,
-      hair: state.hair,
-      siteName: CONFIG.siteName,
-      eyebrow: state.scan ? t('cardEyebrowProfile') : t('cardEyebrow'),
-      title: [L(eye.phrase) + ',', L(hair.phrase) + '.'],
-      subtitle: combo.card ? L(combo.card) : '',
-      profile: cardProfileLines(),
+      eye: state.eye, hair: state.hair, siteName: CONFIG.siteName,
+      eyebrow: t('cardEyebrow'),
+      title: [eye.phrase + ',', hair.phrase + '.'],
+      subtitle: combo.card || '',
+      profile: [],
       highlights: highlights,
       footnote: hasStar ? t('cardFootnote') : '',
       footer: footer
@@ -849,14 +1082,15 @@
     $('#share-btn').setAttribute('aria-busy', String(busy));
   }
 
-  function buildCard(combo) {
+  function buildCard(type) {
     var token = ++card.token;
     card.blob = null;
+    card.type = type;
     setShareBusy(true);
     $('#share-status').textContent = t('preparing');
     var canvas = $('#card-canvas');
-    var model = cardModel(combo);
-    canvas.setAttribute('aria-label', fmt(t('cardAlt'), { title: model.title.join(' ') + ' ' + model.profile.concat(model.highlights).join('. ') }));
+    var model = cardModel(type);
+    canvas.setAttribute('aria-label', fmt(t('cardAlt'), { title: model.title.join(' ') + ' ' + [model.subtitle].concat(model.profile, model.highlights).filter(Boolean).join('. ') }));
     fontsReady().then(function () {
       if (token !== card.token) return;
       var info = CARD.draw(canvas, model);
@@ -872,7 +1106,8 @@
   }
 
   function cardFileName() {
-    return CONFIG.siteName.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + state.eye + '-' + state.hair + '.png';
+    var base = CONFIG.siteName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    return base + '-' + (card.type ? t('cardFile') + '-' + card.type.id : state.eye + '-' + state.hair) + '.png';
   }
 
   function downloadCard() {
@@ -893,7 +1128,7 @@
   function shareCard() {
     if (!card.blob) return;
     var status = $('#share-status');
-    var text = t('shareText');
+    var text = card.type ? t('shareText') : t('shareTextColors');
     var url = shareUrl();
     var file;
     try { file = new File([card.blob], cardFileName(), { type: 'image/png' }); } catch (e) { file = null; }
@@ -944,7 +1179,7 @@
       }
     } else if (state.view === 'scan') {
       setVars(document.body, state.eye, state.hair);
-      document.title = t('scanTitleA') + ' – ' + CONFIG.siteName;
+      document.title = fmt(t('titleScan'), { site: CONFIG.siteName });
       scanPanel('intro');
       if (moveFocus) {
         window.scrollTo(0, 0);
@@ -966,21 +1201,9 @@
   function init() {
     document.documentElement.classList.add('js');
     readUrl();
+    buildGenderPicker();
     buildPicker();
     initScan();
-
-    $all('.lang__btn').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var lang = b.getAttribute('data-lang');
-        if (lang === state.lang) return;
-        state.lang = lang;
-        history.replaceState(null, '', buildUrl(state.view));
-        if (state.view === 'scan' && !$('#scan-live').hidden) { applyStatic(); return; } // don't interrupt a running scan
-        render(false);
-      });
-    });
-
-    $('#back-btn').addEventListener('click', function () { go('pick'); });
 
     $all('[data-home-link]').forEach(function (a) {
       a.addEventListener('click', function (e) {
@@ -1001,7 +1224,7 @@
 
     watchPortrait($('#home-portrait'), function () { return state.view === 'pick' ? homeColors() : null; });
     watchPortrait($('#result-portrait'), function () {
-      return state.view === 'result' ? { eye: state.eye, hair: state.hair } : null;
+      return state.view === 'result' && !state.scan ? { eye: state.eye, hair: state.hair } : null;
     });
 
     history.replaceState(null, '', buildUrl(state.view));

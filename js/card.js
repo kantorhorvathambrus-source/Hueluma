@@ -1,7 +1,8 @@
 /*
  * Hueluma – share card (1080 × 1920, 9:16 story format).
- * Layout: wordmark · iris art · eyebrow · combination name · type line ·
- * three highlight lines · footnote · footer.
+ * Layout: wordmark · art (beauty type emblem, or the iris when there is no
+ * scan) · eyebrow · type name (or color combination) · tagline · face/eye
+ * pills · three highlight lines · footnote · footer. No numbers or scores.
  * Key content stays roughly between y = 250 and y = 1700, outside the areas
  * that Instagram / TikTok cover with their own UI.
  */
@@ -84,15 +85,22 @@
     setSpacing(ctx, 0);
     y += 30 * s * g;
 
-    // Combination name, two lines
-    var t1 = fitFont(ctx, m.title[0], SERIF, 'normal', Math.round(108 * s), 940);
-    var t2 = fitFont(ctx, m.title[1], SERIF, 'italic', Math.round(108 * s), 940);
-    var ts = Math.min(t1, t2);
-    y += ts * 0.92;
-    if (draw) { ctx.font = 'normal ' + ts + 'px ' + SERIF; ctx.fillStyle = BONE; ctx.fillText(m.title[0], cx, y); }
-    y += ts * 1.0;
-    if (draw) { ctx.font = 'italic ' + ts + 'px ' + SERIF; ctx.fillStyle = BONE; ctx.fillText(m.title[1], cx, y); }
-    y += 24 * s * g;
+    // Title: the beauty type name (one line) or the color combination (two lines)
+    if (m.title.length === 1) {
+      var tt = fitFont(ctx, m.title[0], SERIF, 'normal', Math.round(132 * s), 960);
+      y += tt * 0.9;
+      if (draw) { ctx.font = 'normal ' + tt + 'px ' + SERIF; ctx.fillStyle = BONE; ctx.fillText(m.title[0], cx, y); }
+      y += 22 * s * g;
+    } else {
+      var t1 = fitFont(ctx, m.title[0], SERIF, 'normal', Math.round(108 * s), 940);
+      var t2 = fitFont(ctx, m.title[1], SERIF, 'italic', Math.round(108 * s), 940);
+      var ts = Math.min(t1, t2);
+      y += ts * 0.92;
+      if (draw) { ctx.font = 'normal ' + ts + 'px ' + SERIF; ctx.fillStyle = BONE; ctx.fillText(m.title[0], cx, y); }
+      y += ts * 1.0;
+      if (draw) { ctx.font = 'italic ' + ts + 'px ' + SERIF; ctx.fillStyle = BONE; ctx.fillText(m.title[1], cx, y); }
+      y += 24 * s * g;
+    }
 
     // Combination type line
     if (m.subtitle) {
@@ -113,7 +121,14 @@
       y += 22 * s * g;
       m.profile.forEach(function (line, pi) {
         if (pi > 0) y += 12 * s * g;
-        var pw = Math.min(940, ctx.measureText(line).width + pad * 2);
+        // A long pill gets a smaller font instead of overflowing its border.
+        var fs = ps;
+        ctx.font = '600 ' + fs + 'px ' + SANS;
+        while (ctx.measureText(line).width + pad * 2 > 960 && fs > 18) {
+          fs -= 1;
+          ctx.font = '600 ' + fs + 'px ' + SANS;
+        }
+        var pw = ctx.measureText(line).width + pad * 2;
         if (draw) {
           ctx.strokeStyle = 'rgba(226,197,144,0.55)';
           ctx.lineWidth = 2;
@@ -122,7 +137,7 @@
           else ctx.rect(cx - pw / 2, y, pw, ph);
           ctx.stroke();
           ctx.fillStyle = BONE;
-          ctx.fillText(line, cx, y + ph / 2 + ps * 0.36);
+          ctx.fillText(line, cx, y + ph / 2 + fs * 0.36);
         }
         y += ph;
       });
@@ -184,13 +199,27 @@
     // Hair silk, behind the iris
     A.drawStrands(ctx, W, H, m.hair, { count: 150, cy: ey, spread: 470, scale: 2.1, seed: 'card' });
 
-    // Orbit line + iris
+    // Orbit line + iris, or the beauty type emblem
     ctx.strokeStyle = 'rgba(244,237,228,0.16)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(ex, ey, er + 34, 0, Math.PI * 2);
     ctx.stroke();
-    A.drawIris(ctx, ex, ey, er, m.eye, { catchlight: true, seed: 'card' });
+    if (m.emblem && window.HuelumaEmblems) {
+      var disc = ctx.createRadialGradient(ex, ey - 60, 20, ex, ey, er);
+      disc.addColorStop(0, '#1d171c');
+      disc.addColorStop(1, '#0e0b0f');
+      ctx.fillStyle = disc;
+      ctx.beginPath();
+      ctx.arc(ex, ey, er, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(226,197,144,0.7)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      window.HuelumaEmblems.draw(ctx, m.emblem, ex, ey, er * 1.5, GOLD, 6);
+    } else {
+      A.drawIris(ctx, ex, ey, er, m.eye, { catchlight: true, seed: 'card' });
+    }
 
     // Darken the lower half so text stays readable
     var fade = ctx.createLinearGradient(0, 760, 0, 1060);
