@@ -1,8 +1,16 @@
 /*
  * Hueluma – app logic (vanilla JS, no dependencies).
- * Steps: 1) you + colors  2) optional face scan  3) beauty type & profile.
- * Colors live in the URL (?eye=green&hair=red). The gender choice and the
- * face scan result live only in memory – never in the URL, stored or sent.
+ * Steps: 1) you + colors (+ optional hair texture)  2) optional face scan  3) beauty type & profile.
+ * Colors live in the URL (?eye=green&hair=red). Gender, hair texture and the face scan
+ * result live only in memory – never in the URL, stored or sent.
+ *
+ * Speed: the first screen loads only config, loader, picker data, UI strings, color names,
+ * artwork and this file. Everything else is requested through HuelumaLoad when it is needed:
+ *   - result page: sources, rules, matcher, emblems, color content, the tip library, the chosen
+ *     eye color's stories, the chosen texture, and (after a scan) only the matched type's text and
+ *     the measured face shape's text;
+ *   - face scan: the measurement scripts on the first press of "Start camera" / "Upload a photo",
+ *     and MediaPipe (wasm + model, ~8 MB, with a progress bar) right after that press.
  *
  * No visible text is written here: UI strings come from data/i18n/<lang>.js,
  * content from data/content/<lang>/ (language set in js/config.js).
@@ -14,25 +22,25 @@
   var LANG = CONFIG.language;
   var UI = window.HUELUMA_I18N[LANG];
   var CONTENT = window.HUELUMA_CONTENT[LANG];
-  var DATA = CONTENT.colors;
-  var STORIES = CONTENT.stories || {};
-  var FACE = CONTENT.face;
-  var SOURCES = window.HUELUMA_SOURCES;
+  var NAMES = CONTENT.colorNames;       // first screen: color names only
   var COLORS = window.HUELUMA_COLORS;
-  var TYPES = window.HUELUMA_TYPES;
-  var FACE_CFG = window.HUELUMA_FACE_CONFIG;
-  var BEAUTY = window.HuelumaBeauty;
-  var EMB = window.HuelumaEmblems;
   var ART = window.HuelumaArt;
-  var CARD = window.HuelumaCard;
-  var SCAN = window.HuelumaScan;
+  var LOAD = window.HuelumaLoad;
+
+  // Bound after the lazy files have loaded (bindResult / bindScan):
+  var DATA = null, SOURCES = null, TYPES = null, FACE_CFG = null, BEAUTY = null, EMB = null, CARD = null, SCAN = null, FACE = null;
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var state = { eye: null, hair: null, gender: null, view: 'pick', scan: null };
+  var state = { eye: null, hair: null, gender: null, texture: null, view: 'pick', scan: null };
   var card = { blob: null, token: 0 };
   var homeCycle = { timer: null, index: 0, stopped: false };
   var uid = 0;
+  var renderToken = 0;
+  var personalizeOpen = false;   // keeps the "change gender / texture" panel open while the page re-renders
+
+  var TEXTURES = ['straight', 'wavy', 'curly', 'coily'];
+  var TEXTURE_CHOICES = TEXTURES.concat(['skip']);
 
   /* ---------------- helpers ---------------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -83,7 +91,7 @@
   function domainOf(url) {
     try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return url; }
   }
-  function sourceUrl(key) { return SOURCES[key] || null; }
+  function sourceUrl(key) { return SOURCES ? SOURCES[key] || null : null; }
 
   function isVisibleItem(item) {
     if (item.enabled === false) return false;
@@ -120,7 +128,14 @@
     fact: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4',
     play: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6',
     watch: 'M12 4l9 16H3zM12 10v4M12 17h.01',
-    lock: 'M5 10.5h14v10H5zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5'
+    lock: 'M5 10.5h14v10H5zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5',
+    eyes: 'M2.5 12C5 7.5 8.5 5.5 12 5.5S19 7.5 21.5 12C19 16.5 15.5 18.5 12 18.5S5 16.5 2.5 12zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+    texture: 'M4 8c2-2 4-2 6 0s4 2 6 0 3-2 4-1M4 13c2-2 4-2 6 0s4 2 6 0 3-2 4-1M4 18c2-2 4-2 6 0s4 2 6 0 3-2 4-1',
+    more: 'M5 12h.01M12 12h.01M19 12h.01',
+    typeTips: 'M12 3l2.2 5.6L20 9.5l-4.4 3.9L17 19l-5-3-5 3 1.4-5.6L4 9.5l5.8-.9z',
+    hairstyles: 'M7 20c-2-5-2-11 2-14.5S18 4 19 9c.7 3.5-.5 7.5-2 11M9 20c0-4 .5-8 3-11M13 20c.5-3 1.5-6 4-8',
+    beard: 'M5 9h14v4H5zM8 13v7M16 13v7M8 5.5h8',
+    makeup: 'M14 4l6 6-7.5 7.5-6-6zM6.5 11.5L4 14c-1 1-1 4 0 6 2 1 5 1 6 0l2.5-2.5'
   };
   ICONS.styleTip = ICONS.style;
   function icon(name, cls) {
@@ -129,11 +144,50 @@
     ]);
   }
 
+  /* ---------------- lazy files ---------------- */
+  var corePromise = null;
+  function bindResult() {
+    SOURCES = window.HUELUMA_SOURCES;
+    TYPES = window.HUELUMA_TYPES;
+    FACE_CFG = window.HUELUMA_FACE_CONFIG;
+    BEAUTY = window.HuelumaBeauty;
+    EMB = window.HuelumaEmblems;
+    DATA = CONTENT.colors;
+  }
+  // Everything the result page always needs (independent files load in parallel).
+  function loadCore() {
+    if (!corePromise) {
+      corePromise = Promise.all([
+        LOAD.all(['data/sources.js', 'data/types.js', 'js/face-config.js', 'js/beauty.js', 'js/emblems.js']),
+        LOAD.content(['colors', 'color-tips', 'tips', 'types-meta'])
+      ]).then(bindResult).catch(function (e) { corePromise = null; throw e; });
+    }
+    return corePromise;
+  }
+
+  var scanPromise = null;
+  function bindScan() {
+    SCAN = window.HuelumaScan;
+    BEAUTY = window.HuelumaBeauty;
+    TYPES = window.HUELUMA_TYPES;
+    FACE_CFG = window.HUELUMA_FACE_CONFIG;
+  }
+  // The measurement scripts (small). MediaPipe itself is downloaded by facescan.js after the button press.
+  function loadScanScripts() {
+    if (!scanPromise) {
+      scanPromise = LOAD.all(['data/types.js', 'js/face-config.js', 'js/face-measure.js', 'js/beauty.js'])
+        .then(function () { return LOAD.script('js/facescan.js'); })
+        .then(bindScan)
+        .catch(function (e) { scanPromise = null; throw e; });
+    }
+    return scanPromise;
+  }
+
   /* ---------------- URL state ---------------- */
   function readUrl() {
     var q = new URLSearchParams(location.search);
     var eye = q.get('eye'), hair = q.get('hair');
-    var validEye = DATA.eyes.hasOwnProperty(eye), validHair = DATA.hair.hasOwnProperty(hair);
+    var validEye = COLORS.eyeOrder.indexOf(eye) !== -1, validHair = COLORS.hairOrder.indexOf(hair) !== -1;
     if (validEye) state.eye = eye;
     if (validHair) state.hair = hair;
     state.view = validEye && validHair ? (q.get('step') === 'scan' ? 'scan' : 'result') : 'pick';
@@ -159,7 +213,11 @@
   /* ---------------- static text ---------------- */
   function applyStatic() {
     document.documentElement.lang = t('htmlLang');
-    $all('[data-i18n]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
+    $all('[data-i18n]').forEach(function (n) {
+      var v = t(n.getAttribute('data-i18n'));
+      if (n.getAttribute('data-i18n') === 'downloadNote') v = fmt(v, { mb: CONFIG.scanDownloadMB });
+      n.textContent = v;
+    });
     $all('[data-i18n-attr]').forEach(function (n) {
       n.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
         var p = pair.split(':');
@@ -253,16 +311,17 @@
     homeCycle.timer = null;
   }
 
-  /* ---------------- gender control (segmented radios) ---------------- */
-  function genderControl(name, labels, onChange) {
+  /* ---------------- segmented radio controls (gender, texture) ---------------- */
+  // order: values; labels: value → text; current: checked value
+  function segmented(name, order, labels, current, onChange) {
     var wrap = el('div', { class: 'segmented', role: 'radiogroup' });
-    ['f', 'm', 'n'].forEach(function (g) {
-      var id = name + '-' + g;
-      var input = el('input', { type: 'radio', name: name, value: g, id: id, class: 'segmented__input' });
-      if (state.gender === g || (name !== 'gender' && gender() === g)) input.checked = true;
-      input.addEventListener('change', function () { onChange(g, id); });
+    order.forEach(function (v) {
+      var id = name + '-' + v;
+      var input = el('input', { type: 'radio', name: name, value: v, id: id, class: 'segmented__input' });
+      if (current === v) input.checked = true;
+      input.addEventListener('change', function () { onChange(v, id); });
       wrap.appendChild(input);
-      wrap.appendChild(el('label', { for: id, class: 'segmented__label', text: labels[g] }));
+      wrap.appendChild(el('label', { for: id, class: 'segmented__label', text: labels[v] }));
     });
     return wrap;
   }
@@ -270,6 +329,7 @@
   /* ---------------- picker ---------------- */
   function buildPicker() {
     var eyeWrap = $('#eye-options'), hairWrap = $('#hair-options');
+    var jobs = [];
     COLORS.eyeOrder.forEach(function (key) {
       var canvas = el('canvas', { class: 'swatch__canvas', 'aria-hidden': 'true' });
       eyeWrap.appendChild(el('label', { class: 'swatch swatch--eye', for: 'eye-' + key }, [
@@ -277,7 +337,7 @@
         el('span', { class: 'swatch__art' }, [canvas]),
         el('span', { class: 'swatch__name', 'data-eye-name': key })
       ]));
-      ART.eyeSwatch(canvas, key, 72);
+      jobs.push(function () { ART.eyeSwatch(canvas, key, 72); });
     });
     COLORS.hairOrder.forEach(function (key) {
       var canvas = el('canvas', { class: 'swatch__canvas', 'aria-hidden': 'true' });
@@ -286,13 +346,21 @@
         el('span', { class: 'swatch__art' }, [canvas]),
         el('span', { class: 'swatch__name', 'data-hair-name': key })
       ]));
-      ART.hairSwatch(canvas, key, 96, 72);
+      jobs.push(function () { ART.hairSwatch(canvas, key, 96, 72); });
     });
+    // Draw the swatch artwork a few at a time after the first paint, so it never blocks the first screen.
+    (function next() {
+      var job = jobs.shift();
+      if (!job) return;
+      job();
+      (window.requestIdleCallback || function (fn) { setTimeout(fn, 16); })(next);
+    })();
 
     $('#pick-form').addEventListener('change', function (e) {
       if (e.target.name === 'eye') state.eye = e.target.value;
       if (e.target.name === 'hair') state.hair = e.target.value;
       if (e.target.name === 'gender') state.gender = e.target.value;
+      if (e.target.name === 'texture') state.texture = e.target.value === 'skip' ? null : e.target.value;
       if (e.target.name === 'eye' || e.target.name === 'hair') {
         stopHomeCycle();
         var c = homeColors();
@@ -309,29 +377,37 @@
     });
   }
 
-  function buildGenderPicker() {
-    var wrap = $('#gender-options');
-    wrap.textContent = '';
-    var labels = t('gender');
-    ['f', 'm', 'n'].forEach(function (g) {
-      wrap.appendChild(el('input', { type: 'radio', name: 'gender', value: g, id: 'gender-' + g, class: 'segmented__input' }));
-      wrap.appendChild(el('label', { for: 'gender-' + g, class: 'segmented__label', 'data-gender-name': g, text: labels[g] }));
+  function buildChoicePickers() {
+    var g = $('#gender-options'), tx = $('#texture-options');
+    g.textContent = ''; tx.textContent = '';
+    var gl = t('gender'), tl = t('texture');
+    ['f', 'm', 'n'].forEach(function (v) {
+      g.appendChild(el('input', { type: 'radio', name: 'gender', value: v, id: 'gender-' + v, class: 'segmented__input' }));
+      g.appendChild(el('label', { for: 'gender-' + v, class: 'segmented__label', 'data-gender-name': v, text: gl[v] }));
     });
-    wrap.setAttribute('role', 'radiogroup');
+    g.setAttribute('role', 'radiogroup');
+    TEXTURE_CHOICES.forEach(function (v) {
+      tx.appendChild(el('input', { type: 'radio', name: 'texture', value: v, id: 'texture-' + v, class: 'segmented__input' }));
+      tx.appendChild(el('label', { for: 'texture-' + v, class: 'segmented__label', 'data-texture-name': v, text: tl[v] }));
+    });
+    tx.setAttribute('role', 'radiogroup');
   }
 
   function syncPickerInputs() {
     $all('#pick-form input[type="radio"]').forEach(function (i) {
       i.checked = (i.name === 'eye' && i.value === state.eye) || (i.name === 'hair' && i.value === state.hair) ||
-        (i.name === 'gender' && i.value === state.gender);
+        (i.name === 'gender' && i.value === state.gender) ||
+        (i.name === 'texture' && i.value === (state.texture || 'skip'));
     });
   }
 
   function updateSwatchNames() {
-    $all('[data-eye-name]').forEach(function (n) { n.textContent = DATA.eyes[n.getAttribute('data-eye-name')].name; });
-    $all('[data-hair-name]').forEach(function (n) { n.textContent = DATA.hair[n.getAttribute('data-hair-name')].name; });
+    $all('[data-eye-name]').forEach(function (n) { n.textContent = NAMES.eyes[n.getAttribute('data-eye-name')].name; });
+    $all('[data-hair-name]').forEach(function (n) { n.textContent = NAMES.hair[n.getAttribute('data-hair-name')].name; });
     var gl = t('gender');
     $all('[data-gender-name]').forEach(function (n) { n.textContent = gl[n.getAttribute('data-gender-name')]; });
+    var tl = t('texture');
+    $all('[data-texture-name]').forEach(function (n) { n.textContent = tl[n.getAttribute('data-texture-name')]; });
   }
 
   function updateCtaHelp() {
@@ -349,6 +425,7 @@
   /* ---------------- scan step ---------------- */
   function scanPanel(name) {
     ['intro', 'live', 'busy', 'msg'].forEach(function (p) { $('#scan-' + p).hidden = p !== name; });
+    if (name === 'intro' || name === 'msg') showLoad(null);
   }
 
   function scanMessage(code) {
@@ -358,7 +435,22 @@
     $('#scan-retry').focus();
   }
 
+  // Download progress for the one-time face-scan files. fraction: 0…1, or null to hide.
+  function showLoad(fraction) {
+    var box = $('#scan-load');
+    if (fraction == null) { box.hidden = true; return; }
+    var pct = Math.round(Math.max(0, Math.min(1, fraction)) * 100);
+    box.hidden = false;
+    $('#scan-load-text').textContent = fmt(t('scanLoading'), { mb: CONFIG.scanDownloadMB }) + (pct > 0 && pct < 100 ? ' – ' + fmt(t('scanLoadingPct'), { pct: pct }) : '');
+    if (pct >= 100) $('#scan-load-text').textContent = t('scanPreparing');
+    $('#scan-load-fill').style.transform = 'scaleX(' + (pct / 100) + ')';
+    $('#scan-load-track').setAttribute('aria-valuenow', String(pct));
+  }
+
   function scanDone(result) {
+    showLoad(null);
+    // A scan whose numbers are missing or invalid never produces a type.
+    if (!BEAUTY.validScan(result)) { scanMessage('invalid'); return; }
     state.scan = result;
     go('result');
   }
@@ -372,21 +464,26 @@
     window.scrollTo(0, 0);
     setRing(0);
     $('#scan-prompt').textContent = t('prompts').loading;
-    SCAN.startCamera($('#scan-video'), {
-      onStatus: function (key, progress) {
-        var prompts = t('prompts');
-        $('#scan-prompt').textContent = prompts[key] || prompts.noFace;
-        $('#scan-live').setAttribute('data-state', key);
-        setRing(progress);
-      },
-      onDone: scanDone,
-      onError: scanMessage
-    });
+    showLoad(0);
+    loadScanScripts().then(function () {
+      SCAN.startCamera($('#scan-video'), {
+        onStatus: function (key, progress) {
+          var prompts = t('prompts');
+          $('#scan-prompt').textContent = prompts[key] || prompts.noFace;
+          $('#scan-live').setAttribute('data-state', key);
+          setRing(progress);
+        },
+        onProgress: showLoad,
+        onReady: function () { showLoad(null); },
+        onDone: scanDone,
+        onError: scanMessage
+      });
+    }).catch(function () { scanMessage('load'); });
   }
 
   function initScan() {
     $('#scan-camera').addEventListener('click', startCamera);
-    $('#scan-cancel').addEventListener('click', function () { SCAN.stopCamera(); scanPanel('intro'); $('#scan-camera').focus(); });
+    $('#scan-cancel').addEventListener('click', function () { if (SCAN) SCAN.stopCamera(); scanPanel('intro'); $('#scan-camera').focus(); });
     $('#scan-retry').addEventListener('click', function () { scanPanel('intro'); $('#scan-camera').focus(); });
     $('#scan-skip').addEventListener('click', function () { go('result'); });
     $('#scan-skip2').addEventListener('click', function () { go('result'); });
@@ -396,10 +493,13 @@
       if (!file) return;
       scanPanel('busy');
       $('#scan-busy-text').textContent = t('analyzing');
-      SCAN.analyzePhoto(file).then(function (res) {
+      showLoad(0);
+      loadScanScripts().then(function () {
+        return SCAN.analyzePhoto(file, showLoad);
+      }).then(function (res) {
         if (res.error) scanMessage(res.error);
         else scanDone(res);
-      });
+      }).catch(function () { scanMessage('load'); });
     });
   }
 
@@ -487,14 +587,40 @@
     var labelMore = opts.label || t('readMore'), labelLess = opts.labelLess || t('readLess');
     var label = el('span', { class: 'more__label', text: labelMore });
     var btn = el('button', { type: 'button', class: 'more__btn', 'aria-expanded': 'false', 'aria-controls': id }, [label, chevron()]);
-    var panel = el('div', { class: 'more__panel', id: id }, [el('div', { class: 'more__inner' }, nodes)]);
+    var panel = el('div', { class: 'more__panel' + (opts.open ? ' is-open' : ''), id: id }, [el('div', { class: 'more__inner' }, nodes)]);
+    if (opts.open) { btn.setAttribute('aria-expanded', 'true'); label.textContent = labelLess; }
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', String(open));
       panel.classList.toggle('is-open', open);
       label.textContent = open ? labelLess : labelMore;
+      if (opts.onToggle) opts.onToggle(open);
     });
     return el('div', { class: 'more' + (opts.variant ? ' more--' + opts.variant : '') }, [btn, panel]);
+  }
+
+  /* Collapsible group: a heading row with a count, a one-sentence summary that is always
+     visible, and the items behind the row (opens on click). */
+  function collapsible(opts) {
+    var id = 'grp-' + (++uid);
+    var btn = el('button', { type: 'button', class: 'tgroup__btn', 'aria-expanded': String(!!opts.open), 'aria-controls': id }, [
+      icon(opts.icon, 'tgroup__icon'),
+      el('span', { class: 'tgroup__title', text: opts.title }),
+      el('span', { class: 'tgroup__count', text: fmt(t('itemsCount'), { n: opts.count }) }),
+      chevron()
+    ]);
+    var panel = el('div', { class: 'more__panel' + (opts.open ? ' is-open' : ''), id: id }, [el('div', { class: 'more__inner' }, opts.nodes)]);
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('is-open', open);
+    });
+    return el('section', { class: 'tgroup' }, [
+      el('h3', { class: 'tgroup__head' }, [btn]),
+      el('p', { class: 'tgroup__summary', text: opts.summary }),
+      opts.note ? el('p', { class: 'tgroup__note', text: opts.note }) : null,
+      panel
+    ]);
   }
 
   /* "Show all N" toggle for card grids: extra items are display:none until open. */
@@ -562,26 +688,6 @@
     return ul;
   }
 
-  function rarityPanel(trait) {
-    if (!trait.rare || !trait.rarity) return null;
-    var r = trait.rarity;
-    var panel = el('div', { class: 'rarity' }, [
-      el('p', { class: 'rarity__label', text: t('rarityLabel') }),
-      el('p', { class: 'rarity__figure', text: r.figure }),
-      el('p', { class: 'rarity__scope', text: t('rarityWorldwide') }),
-      el('p', { class: 'rarity__text', text: r.text }),
-      sourceLine(r.sources)
-    ]);
-    if (r.advantage && r.advantage.sources && r.advantage.sources.length) {
-      panel.appendChild(el('div', { class: 'rarity__adv' }, [
-        el('p', { class: 'rarity__adv-label', text: t('rarityAdvantage') }),
-        el('p', { class: 'rarity__adv-text', text: r.advantage.text }),
-        sourceLine(r.advantage.sources)
-      ]));
-    }
-    return panel;
-  }
-
   function psec(id, kicker, title, nodes, subtitle) {
     return el('section', { class: 'psec', id: id, 'aria-labelledby': id + '-title', tabindex: '-1' }, [
       el('header', { class: 'psec__head' }, [
@@ -595,20 +701,37 @@
 
   /* ---------------- profile + type ---------------- */
   function profile() {
-    return { gender: gender(), eyeColor: state.eye, hairColor: state.hair, scan: state.scan };
+    return { gender: gender(), eyeColor: state.eye, hairColor: state.hair, texture: state.texture, scan: state.scan };
   }
-  function currentType() {
-    if (!state.scan) return null;
-    var m = BEAUTY.match(profile(), TYPES, COLORS, FACE_CFG);
-    var T = CONTENT.types.list[m.id];
-    var g = gender();
-    function name(id) { var x = CONTENT.types.list[id]; return x.names[g] || x.names.n; }
+
+  // Everything the result page needs, loaded for exactly this person, then built.
+  function prepare() {
+    var jobs = [loadCore(), LOAD.content(['stories/' + state.eye])];
+    if (state.texture) jobs.push(LOAD.content(['texture/' + state.texture]));
+    return Promise.all(jobs).then(function () {
+      if (!state.scan) return null;
+      var m = BEAUTY.match(profile(), TYPES, COLORS, FACE_CFG);
+      if (!m) return 'invalid';
+      var fc = state.scan.faceClass, files = ['types/' + m.id, 'face/' + fc.top, 'face/eyes'];
+      // The second-closest shape is only named when the result is borderline or has "with … features".
+      if ((fc.borderline || fc.withSecond) && fc.second) files.push('face/' + fc.second);
+      return LOAD.content(files).then(function () { FACE = CONTENT.face; return m; });
+    }).then(function (m) {
+      if (m === 'invalid') { state.scan = null; return null; }
+      return BEAUTY.build(profile(), TYPES, COLORS, CONTENT, FACE_CFG);
+    });
+  }
+
+  function typeOf(built) {
+    if (!built || !built.typeId) return null;
+    var id = built.typeId, g = gender();
+    function name(x) { return BEAUTY.typeName(CONTENT, x, g); }
     return {
-      id: m.id,
-      name: name(m.id),
-      tagline: T.tagline,
-      summary: T.summary.replace(/\{name\}/g, name(m.id)),
-      runnerUp: m.showRunnerUp ? name(m.runnerUp) : null
+      id: id,
+      name: name(id),
+      tagline: CONTENT.types.index[id].tagline,
+      summary: CONTENT.types.list[id].summary.replace(/\{name\}/g, name(id)),
+      runnerUp: built.match.showRunnerUp ? name(built.match.runnerUp) : null
     };
   }
 
@@ -641,18 +764,35 @@
     return wrap;
   }
 
-  function genderSwitch() {
-    var labelId = 'gswitch-' + (++uid);
-    var ctl = genderControl('gswitch', t('genderShort'), function (g, inputId) {
-      state.gender = g;
-      var y = window.scrollY;
-      renderResult();
-      window.scrollTo(0, y);
-      var again = document.getElementById(inputId);
-      if (again) again.focus();
+  // Gender and hair texture can be changed here; both only change names and tips, never the type score.
+  function personalizePanel() {
+    return more([personalize()], {
+      label: t('personalize'), labelLess: t('personalize'), variant: 'small',
+      open: personalizeOpen, onToggle: function (open) { personalizeOpen = open; }
     });
-    ctl.setAttribute('aria-labelledby', labelId);
-    return el('div', { class: 'gswitch' }, [el('p', { class: 'gswitch__label', id: labelId, text: t('genderSwitch') }), ctl]);
+  }
+
+  function personalize() {
+    function keepPlace(inputId) {
+      var y = window.scrollY;
+      renderResult().then(function () {
+        window.scrollTo(0, y);
+        var again = document.getElementById(inputId);
+        if (again) again.focus({ preventScroll: true });
+      });
+    }
+    var gId = 'gswitch-' + (++uid), tId = 'tswitch-' + (++uid);
+    var g = segmented('gswitch', ['f', 'm', 'n'], t('genderShort'), gender(), function (v, inputId) { state.gender = v; keepPlace(inputId); });
+    g.setAttribute('aria-labelledby', gId);
+    var tx = segmented('tswitch', TEXTURE_CHOICES, t('texture'), state.texture || 'skip', function (v, inputId) {
+      state.texture = v === 'skip' ? null : v;
+      keepPlace(inputId);
+    });
+    tx.setAttribute('aria-labelledby', tId);
+    return el('div', { class: 'gswitch' }, [
+      el('p', { class: 'gswitch__label', id: gId, text: t('genderSwitch') }), g,
+      el('p', { class: 'gswitch__label', id: tId, text: t('textureSwitch') }), tx
+    ]);
   }
 
   function unlockCard() {
@@ -692,9 +832,9 @@
       featurePills().forEach(function (p) { pills.appendChild(el('li', { class: 'fpill', text: p })); });
       body.appendChild(pills);
       if (state.scan.source === 'photo') body.appendChild(el('p', { class: 'badge badge--hero', text: t('photoBadge') }));
-      body.appendChild(genderSwitch());
       var I = CONTENT.types.intro;
       body.appendChild(more([el('p', { class: 'sub__note', text: I.text })], { label: I.title, labelLess: I.title, variant: 'small' }));
+      body.appendChild(personalizePanel());
       body.appendChild(heroActions(type));
     } else {
       emblemBox.hidden = true;
@@ -708,7 +848,7 @@
       if (eye.rare) chips.appendChild(el('li', { class: 'chip', text: t('rareEye') }));
       if (hair.rare) chips.appendChild(el('li', { class: 'chip', text: t('rareHair') }));
       if (chips.children.length) body.appendChild(chips);
-      body.appendChild(genderSwitch());
+      body.appendChild(personalizePanel());
       body.appendChild(heroActions(null));
       requestAnimationFrame(function () { drawPortrait(portrait, state.eye, state.hair); });
     }
@@ -735,8 +875,8 @@
     return ul;
   }
 
-  function advantagesSection(kicker, type) {
-    var list = BEAUTY.advantages(type.id, profile(), TYPES, COLORS, CONTENT);
+  function advantagesSection(kicker, built) {
+    var list = built.advantages;
     var labels = CONTENT.types.groups, VISIBLE = 3, extra = 0;
     var grid = el('div', { class: 'cgrid' });
     Object.keys(labels).forEach(function (g) {
@@ -745,9 +885,10 @@
       var ul = el('ul', { class: 'adv', role: 'list' });
       items.forEach(function (a, i) {
         if (i >= VISIBLE) extra++;
+        var urls = a.k === 'fact' ? keysToUrls(a.src) : [];
         ul.appendChild(el('li', { class: 'adv__item' + (i >= VISIBLE ? ' is-extra' : ''), 'data-kind': a.k }, [
           kindMark(a.k),
-          el('span', { class: 'adv__text' }, [a.t, a.k === 'fact' ? document.createTextNode(' ') : null, a.k === 'fact' ? citePills(keysToUrls(a.src)) : null])
+          el('span', { class: 'adv__text' }, [a.t, urls.length ? document.createTextNode(' ') : null, urls.length ? citePills(urls) : null])
         ]));
       });
       grid.appendChild(el('article', { class: 'ccard' }, [
@@ -760,38 +901,45 @@
     return psec('sec-adv', kicker, t('secAdvantages'), nodes, fmt(t('secAdvantagesSub'), { n: list.length }));
   }
 
-  /* ---------------- result: tips ---------------- */
-  function tipsSection(kicker) {
-    var groups = BEAUTY.tips(profile(), TYPES, COLORS, CONTENT);
-    var VISIBLE = 2, total = 0, extra = 0;
-    var grid = el('div', { class: 'cgrid' });
-    groups.forEach(function (g) {
-      var ul = el('ul', { class: 'tips', role: 'list' });
-      g.tips.forEach(function (x, i) {
-        total++;
-        if (i >= VISIBLE) extra++;
-        var urls = keysToUrls(x.src);
-        ul.appendChild(el('li', { class: 'tips__item' + (i >= VISIBLE ? ' is-extra' : '') }, [
-          el('span', { class: 'tips__text' }, [x.t, urls.length ? document.createTextNode(' ') : null, urls.length ? citePills(urls) : null])
-        ]));
-      });
-      var watch = g.watch.map(function (w, i) {
-        if (i >= 1) extra++;
-        return el('p', { class: 'watch' + (i >= 1 ? ' is-extra' : '') }, [
-          icon('watch', 'watch__icon'),
-          el('span', {}, [el('strong', { class: 'watch__label', text: t('watchOut') + ': ' }), w.t])
-        ]);
-      });
-      grid.appendChild(el('article', { class: 'ccard ccard--tips' }, [
-        el('h3', { class: 'ccard__title' }, [icon(g.icon, 'ccard__icon'), el('span', { text: g.label }),
-          g.note ? el('span', { class: 'ccard__badge', text: t('optional') }) : null]),
-        g.note ? el('p', { class: 'ccard__note', text: g.note }) : null,
-        ul
-      ].concat(watch)));
+  /* ---------------- result: tips (collapsible groups with counts) ---------------- */
+  function tipLine(x) {
+    var urls = keysToUrls(x.src);
+    return el('li', { class: 'tips__item' }, [
+      el('span', { class: 'tips__text' }, [richText(x.t), urls.length ? document.createTextNode(' ') : null, urls.length ? citePills(urls) : null])
+    ]);
+  }
+
+  function tipGroup(sec, open) {
+    var info = t('tipSections')[sec.id], cats = t('cats');
+    var order = [], byCat = {};
+    sec.items.forEach(function (x) {
+      if (!byCat[x.c]) { byCat[x.c] = []; order.push(x.c); }
+      byCat[x.c].push(x);
     });
-    var nodes = [grid];
-    if (extra) nodes.push(showAllToggle(grid, total));
-    return psec('sec-tips', kicker, t('secTips'), nodes, state.scan ? t('secTipsSub') : t('secTipsColorsOnly'));
+    var nodes = [];
+    order.forEach(function (c) {
+      var ul = el('ul', { class: 'tips', role: 'list' });
+      byCat[c].forEach(function (x) { ul.appendChild(tipLine(x)); });
+      nodes.push(el('div', { class: 'tcat' }, [order.length > 1 ? el('h4', { class: 'tcat__title', text: cats[c] || cap(c) }) : null, ul]));
+    });
+    sec.watch.forEach(function (w) {
+      nodes.push(el('p', { class: 'watch' }, [
+        icon('watch', 'watch__icon'),
+        el('span', {}, [el('strong', { class: 'watch__label', text: t('watchOut') + ': ' }), w.t])
+      ]));
+    });
+    var note = sec.id === 'makeup' ? t('optionalMakeup') : sec.id === 'beard' && sec.optional ? t('optionalBeard') : null;
+    return collapsible({
+      title: info.title, summary: info.summary, note: note, icon: sec.id,
+      count: sec.items.length + sec.watch.length, nodes: nodes, open: open
+    });
+  }
+
+  function tipsSection(kicker, built) {
+    var total = built.counts.tips + built.counts.watch;
+    var groups = built.sections.map(function (s, i) { return tipGroup(s, i === 0); });
+    return psec('sec-tips', kicker, t('secTips'), [el('div', { class: 'tgroups' }, groups)],
+      fmt(state.scan ? t('secTipsSub') : t('secTipsColorsOnly'), { n: total }));
   }
 
   /* ---------------- result: colors ---------------- */
@@ -806,23 +954,49 @@
     return { type: type, card: cardText };
   }
 
+  function rarityPanel(trait) {
+    if (!trait.rare || !trait.rarity) return null;
+    var r = trait.rarity;
+    var panel = el('div', { class: 'rarity' }, [
+      el('p', { class: 'rarity__label', text: t('rarityLabel') }),
+      el('p', { class: 'rarity__figure', text: r.figure }),
+      el('p', { class: 'rarity__scope', text: t('rarityWorldwide') }),
+      el('p', { class: 'rarity__text', text: r.text }),
+      sourceLine(r.sources)
+    ]);
+    if (r.advantage && r.advantage.sources && r.advantage.sources.length) {
+      panel.appendChild(el('div', { class: 'rarity__adv' }, [
+        el('p', { class: 'rarity__adv-label', text: t('rarityAdvantage') }),
+        el('p', { class: 'rarity__adv-text', text: r.advantage.text }),
+        sourceLine(r.advantage.sources)
+      ]));
+    }
+    return panel;
+  }
+
+  function story() { return (CONTENT.stories || {})[state.eye + '|' + state.hair]; }
+
   function colorSection(kicker) {
     var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
     var combo = getCombo(state.eye, state.hair);
-    var s = STORIES[state.eye + '|' + state.hair];
+    var s = story();
     var tags = t('tags');
     var nodes = [];
     var title = state.scan ? t('secColors') + ' · ' + eye.phrase + ', ' + hair.phrase.toLowerCase() : t('secColors');
     if (!s) return psec('sec-colors', kicker, title, nodes);
 
-    // Collapsed: 2-sentence summary + the 3 key highlights (with sources)
+    // Collapsed: 2-sentence summary, then the pair's biggest specialties (or the 3 card highlights, with sources)
     nodes.push(el('p', { class: 'psec__summary' }, [richText(firstSentences(s.overall[0], 2))]));
-    nodes.push(keypoints(s.card.map(function (line, i) {
-      return {
-        text: line.replace(/\*$/, ' (' + t('rarityWorldwide') + ')'),
-        urls: keysToUrls(s.cardSources[i])
-      };
-    })));
+    if (s.top && s.top.length) {
+      nodes.push(el('div', { class: 'sub sub--top' }, [subhead(t('sectionTop')), pointList(s.top)]));
+    } else {
+      nodes.push(keypoints(s.card.map(function (line, i) {
+        return {
+          text: line.replace(/\*$/, ' (' + t('rarityWorldwide') + ')'),
+          urls: keysToUrls(s.cardSources[i])
+        };
+      })));
+    }
 
     // Expanded: the full story, then every fact with its source
     var full = [];
@@ -877,7 +1051,7 @@
   }
 
   function faceStatement(fc) {
-    var a = FACE.shapes[fc.top].adj, b = FACE.shapes[fc.second].adj;
+    var a = FACE.shapes[fc.top].adj, b = fc.borderline || fc.withSecond ? FACE.shapes[fc.second].adj : '';
     if (fc.borderline) {
       return { big: fmt(t('faceBetween'), { a: cap(a), b: b }), line: fmt(t('faceSentenceBetween'), { a: a, b: b }) };
     }
@@ -997,11 +1171,39 @@
     items.forEach(function (it) { var s = document.getElementById(it.id); if (s) io.observe(s); });
   }
 
+  function showProfileMessage(textKey, withRetry) {
+    var prof = $('#profile');
+    prof.textContent = '';
+    var box = el('div', { class: 'pmsg', role: withRetry ? 'alert' : 'status' }, [el('p', { class: 'pmsg__text', text: t(textKey) })]);
+    if (withRetry) {
+      var b = el('button', { type: 'button', class: 'btn btn--outline btn--sm' }, [t('retry')]);
+      b.addEventListener('click', function () { renderResult(); });
+      box.appendChild(b);
+    }
+    prof.appendChild(box);
+  }
+
+  // Loads what this person needs, then paints. Returns a promise that resolves when the page is drawn.
   function renderResult() {
-    var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
+    var token = ++renderToken;
     setVars(document.body, state.eye, state.hair);
+    // Only show the "preparing" note if loading takes a moment (a gender switch is instant).
+    var slow = setTimeout(function () { if (token === renderToken) showProfileMessage('loadingProfile', false); }, 160);
+    return prepare().then(function (built) {
+      clearTimeout(slow);
+      if (token !== renderToken || state.view !== 'result') return;
+      paintResult(built);
+    }).catch(function (err) {
+      clearTimeout(slow);
+      console.error(err);
+      if (token === renderToken) showProfileMessage('loadError', true);
+    });
+  }
+
+  function paintResult(built) {
+    var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
     uid = 0;
-    var type = currentType();
+    var type = typeOf(built);
     renderHero(type);
 
     var prof = $('#profile');
@@ -1009,12 +1211,12 @@
     var nav = [], n = 0;
     function kicker() { return ('0' + (++n)).slice(-2); }
     if (type) {
-      prof.appendChild(advantagesSection(kicker(), type));
+      prof.appendChild(advantagesSection(kicker(), built));
       nav.push({ id: 'sec-adv', label: t('navAdvantages') });
     } else {
       prof.appendChild(unlockCard());
     }
-    prof.appendChild(tipsSection(kicker()));
+    prof.appendChild(tipsSection(kicker(), built));
     nav.push({ id: 'sec-tips', label: t('navTips') });
     if (type) {
       prof.appendChild(faceEyesSection(kicker()));
@@ -1043,7 +1245,7 @@
     ]).catch(function () {});
   }
 
-  function cardModel(type) {
+  function cardModel(type, built) {
     var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
     var footer = CONFIG.siteUrl ? domainOf(CONFIG.siteUrl) + '  ·  ' + t('cardSourced') : t('cardSourced');
     if (type) {
@@ -1060,7 +1262,7 @@
         footer: footer
       };
     }
-    var s = STORIES[state.eye + '|' + state.hair];
+    var s = story();
     var highlights = s && s.card ? s.card : [];
     var hasStar = highlights.some(function (h) { return h.indexOf('*') !== -1; });
     var combo = getCombo(state.eye, state.hair);
@@ -1091,8 +1293,10 @@
     var canvas = $('#card-canvas');
     var model = cardModel(type);
     canvas.setAttribute('aria-label', fmt(t('cardAlt'), { title: model.title.join(' ') + ' ' + [model.subtitle].concat(model.profile, model.highlights).filter(Boolean).join('. ') }));
-    fontsReady().then(function () {
+    // The card code and the fonts for the canvas load now, after the page is already on screen.
+    Promise.all([LOAD.script('js/card.js'), fontsReady()]).then(function () {
       if (token !== card.token) return;
+      CARD = window.HuelumaCard;
       var info = CARD.draw(canvas, model);
       canvas.setAttribute('data-fits', String(info.fits));
       canvas.setAttribute('data-scale', String(info.scale));
@@ -1102,6 +1306,8 @@
         setShareBusy(!blob);
         $('#share-status').textContent = blob ? '' : t('shareError');
       }, 'image/png');
+    }).catch(function () {
+      if (token === card.token) $('#share-status').textContent = t('shareError');
     });
   }
 
@@ -1161,11 +1367,14 @@
     var views = { pick: $('#view-pick'), scan: $('#view-scan'), result: $('#view-result') };
     document.body.setAttribute('data-view', state.view);
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== state.view; });
-    if (state.view !== 'scan') SCAN.stopCamera();
+    if (state.view !== 'scan' && SCAN) SCAN.stopCamera();
+    if (state.view !== 'result') renderToken++;   // drop a result that is still loading
 
     if (state.view === 'result') {
-      renderResult();
-      if (moveFocus) {
+      var title = $('#result-title');
+      if (moveFocus && !focusTarget) { window.scrollTo(0, 0); title.focus({ preventScroll: true }); }
+      renderResult().then(function () {
+        if (!moveFocus || state.view !== 'result') return;
         var target = focusTarget && $(focusTarget);
         if (target) {
           requestAnimationFrame(function () {
@@ -1176,7 +1385,7 @@
           window.scrollTo(0, 0);
           $('#result-title').focus({ preventScroll: true });
         }
-      }
+      });
     } else if (state.view === 'scan') {
       setVars(document.body, state.eye, state.hair);
       document.title = fmt(t('titleScan'), { site: CONFIG.siteName });
@@ -1201,7 +1410,7 @@
   function init() {
     document.documentElement.classList.add('js');
     readUrl();
-    buildGenderPicker();
+    buildChoicePickers();
     buildPicker();
     initScan();
 
@@ -1220,7 +1429,7 @@
       readUrl();
       render(true);
     });
-    window.addEventListener('pagehide', function () { SCAN.stopCamera(); });
+    window.addEventListener('pagehide', function () { if (SCAN) SCAN.stopCamera(); });
 
     watchPortrait($('#home-portrait'), function () { return state.view === 'pick' ? homeColors() : null; });
     watchPortrait($('#result-portrait'), function () {
@@ -1228,7 +1437,9 @@
     });
 
     history.replaceState(null, '', buildUrl(state.view));
+    syncPickerInputs();   // also ticks the default texture "Skip"
     render(false);
+    document.body.classList.add('is-ready');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

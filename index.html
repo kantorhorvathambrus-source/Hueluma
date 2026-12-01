@@ -10,35 +10,18 @@
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/config.js" defer></script>
-  <!-- language-neutral data -->
-  <script src="data/sources.js" defer></script>
-  <script src="data/colors.js" defer></script>
-  <script src="data/types.js" defer></script>
-  <!-- English texts: UI strings + content (one set of files per language) -->
-  <script src="data/i18n/en.js" defer></script>
-  <script src="data/content/en/colors.js" defer></script>
-  <script src="data/content/en/stories/brown.js" defer></script>
-  <script src="data/content/en/stories/darkbrown.js" defer></script>
-  <script src="data/content/en/stories/blue.js" defer></script>
-  <script src="data/content/en/stories/green.js" defer></script>
-  <script src="data/content/en/stories/hazel.js" defer></script>
-  <script src="data/content/en/stories/gray.js" defer></script>
-  <script src="data/content/en/stories/amber.js" defer></script>
-  <script src="data/content/en/face.js" defer></script>
-  <script src="data/content/en/types.js" defer></script>
-  <script src="data/content/en/tips.js" defer></script>
-  <!-- logic -->
-  <script src="js/face-config.js" defer></script>
-  <script src="js/face-measure.js" defer></script>
-  <script src="js/facescan.js" defer></script>
-  <script src="js/beauty.js" defer></script>
-  <script src="js/emblems.js" defer></script>
-  <script src="js/art.js" defer></script>
-  <script src="js/card.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-01.1">
+  <!-- First screen only: config, loader, picker data, UI strings, color names, artwork, app.
+       Everything else (sources, types, content, face scan, MediaPipe) loads on demand via js/loader.js. -->
+  <script src="js/config.js?v=2026-12-01.1" defer></script>
+  <script src="js/loader.js?v=2026-12-01.1" defer></script>
+  <script src="data/colors.js?v=2026-12-01.1" defer></script>
+  <script src="data/i18n/en.js?v=2026-12-01.1" defer></script>
+  <script src="data/content/en/color-names.js?v=2026-12-01.1" defer></script>
+  <script src="js/art.js?v=2026-12-01.1" defer></script>
+  <script src="js/app.js?v=2026-12-01.1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink"></a>
@@ -98,6 +81,12 @@
           <fieldset class="group">
             <legend class="group__legend"><span class="group__num">03</span> <span data-i18n="hairLegend"></span></legend>
             <div class="swatches swatches--hair" id="hair-options"></div>
+          </fieldset>
+
+          <fieldset class="group group--texture">
+            <legend class="group__legend"><span class="group__num">04</span> <span data-i18n="textureLegend"></span> <span class="group__opt" data-i18n="textureOptional"></span></legend>
+            <div class="segmented" id="texture-options"></div>
+            <p class="group__help" data-i18n="textureHelp"></p>
           </fieldset>
 
           <div class="cta">
@@ -174,6 +163,12 @@
         <div class="scan__busy" id="scan-busy" hidden>
           <span class="spinner" aria-hidden="true"></span>
           <p id="scan-busy-text" aria-live="polite"></p>
+        </div>
+
+        <!-- one-time download progress (shown only while the face scan loads for the first time) -->
+        <div class="loadbar" id="scan-load" hidden>
+          <p class="loadbar__text" id="scan-load-text" aria-live="polite"></p>
+          <div class="loadbar__track" id="scan-load-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="scan-load-text"><span class="loadbar__fill" id="scan-load-fill"></span></div>
         </div>
 
         <!-- message (errors) -->

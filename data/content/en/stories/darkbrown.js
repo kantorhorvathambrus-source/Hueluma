@@ -120,6 +120,37 @@
         '[[Under near-infrared light, even the darkest irises show detailed fiber patterns and texture that the naked eye can’t see|siBlack]].',
         '[[In Ireland about 10% of people have red hair; estimates for Scotland range from 6 to 13%|epfl,wpr]].'
       ]
-    }
+    },
+    'darkbrown|silver': {
+          card: ['Silver hair: little or no melanin', 'True black irises don’t exist', 'Gray hair can be warm or cool in tone'],
+          cardSources: [['hlMelanin'], ['siBlack'], ['ebdColor']],
+          overall: [
+            'Dark brown eyes and silver hair: the deepest eyes in the lightest frame. This is the contrast type at full strength – almost black next to almost white – and it reads as clean and graphic, like a well-composed black-and-white photo. [[True black irises don’t exist: what looks black is very dark brown with a very high amount of melanin|siBlack]], so your “black” eyes are really the richest brown.',
+            'The two colors sit at opposite ends of the pigment scale. [[Hair color comes from the type and amount of melanin; gray and white hair have little or no melanin|hlMelanin]], while your eyes carry a lot of it. [[In bright light you can usually still see where the iris ends and the pupil begins; in dim light, very dark brown eyes can look solid black|siBlack]] – so your gaze changes character with the light, while the silver frame stays calm and constant.',
+            'Silver itself is not one tone: [[gray hair can be warm or cool, and salt-and-pepper is typically cool|ebdColor]]. Next to dark eyes, a cool silver gives a crisp edge, and a warmer silver gives a softer glow.'
+          ],
+          special: [
+            '[[On a dark brown iris it is harder to tell where the pupil ends, so the gaze looks uniformly dark and deep|siBlack]] – an effect that stands out against light hair.',
+            '[[Under near-infrared light, even the darkest irises show detailed fiber patterns that the naked eye can’t see|siBlack]].',
+            'Because there is so much tonal distance between hair and eyes, even simple outfits tend to look graphic and intentional.'
+          ],
+          howto: [
+            'Clear, saturated colors – cobalt, emerald, burgundy or crisp white – are often recommended; next to a deep eye and a silver frame they look especially vivid.',
+            'A bold frame often works well here: [[an optician guide lists floral, ivory tortoise, red or purple for gray hair|ebdColor]], and [[black, gold, green or tortoise for brown eyes|ebdColor]].',
+            'Warm gold or bronze jewelry gives the cool silver a warm counterpoint; silver or white gold keeps it tone-on-tone.',
+            'For photos, strong daylight shows more of the brown; in dim light the eyes look darker and more graphic. Both are good, just different.',
+            'A light shine product and gentle conditioning are often recommended to keep silver hair smooth and glossy.'
+          ],
+          fun: [
+            '[[Because white and gray hair has no melanin, sun and heat show up more on it, as a yellowish tint|siFacialHair]].'
+          ],
+          top: [
+            'Almost black eyes in a silver frame: the strongest light–dark contrast on the page.',
+            '[[True black irises don’t exist: very dark brown has a very high amount of melanin|siBlack]].',
+            '[[Silver hair has little or no melanin; its tone can be cool or warm|hlMelanin,ebdColor]].',
+            '[[Near-infrared light shows fiber patterns in even the darkest irises|siBlack]].',
+            'Bold frames and crisp white are often recommended.'
+          ]
+        }
   });
 })((window.HUELUMA_CONTENT = window.HUELUMA_CONTENT || {}).en = window.HUELUMA_CONTENT.en || {});

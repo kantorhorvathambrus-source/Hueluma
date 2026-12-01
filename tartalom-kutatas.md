@@ -49,7 +49,7 @@ Megbízhatósági címkék:
 ## Szemszínek
 
 ### Barna — Ritka: nem (világszinten kb. 70–79%, egy másik becslés szerint 50% felett)
-Források: https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-color/ és https://www.healthline.com/health/eye-health/eye-color-percentages
+Források: https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/most-common/ és https://www.healthline.com/health/eye-health/eye-color-percentages
 
 - Az íriszt sok melanin színezi, és a barna szem színe az egész íriszen egységes. **[közepes]**
   Forrás: https://aao.org/salud-ocular/consejos/your-blue-eyes-arent-really-blue
@@ -65,7 +65,7 @@ Források: https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-c
 - **[stílus-tipp]** Mély, telített színek (kobaltkék, smaragd, bordó, lila) és meleg fémes tónusok (bronz, arany) emelik ki a barna szem melegségét.
 
 ### Sötétbarna („fekete”) — Ritka: nem (a barna csoport része; a barna együtt világszinten kb. 70–79%. Külön százalékot ne írj neki.)
-Forrás: https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-color/
+Forrás: https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/most-common/
 
 Ami a barnára minden árnyalatban igaz (sok melanin, egységes szín az egész íriszen, „eredetileg mindenki barna szemű volt”), az a sötétbarnára is igaz. A „Mindenkire igaz” tények is érvényesek.
 
@@ -89,11 +89,10 @@ Ami a barnára minden árnyalatban igaz (sok melanin, egységes szín az egész 
 - **[stílus-tipp]** Mély, telített színek (kobaltkék, smaragd, bordó) és meleg fémes tónusok (arany, bronz) kiemelik a sötétbarna szem mélységét.
 
 ### Kék — Ritka: nem (világszinten kb. 8–10%, Európában gyakori)
-Forrás: https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-color/
+Forrás: https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/most-common/
 
 - A kék szemben nincs kék pigment. A színét a fény szóródása adja az íriszben (Tyndall-effektus), hasonló elv alapján, mint amitől az ég kék. **[erős]**
   Forrás: https://aao.org/salud-ocular/consejos/your-blue-eyes-arent-really-blue
-  Forrás: https://cm.healio.com/news/optometry/20240716/blog-the-surprising-story-of-how-blue-eyes-are-like-motorcycle-smoke
 - Mivel a szín a fényből jön, a kék szem más-más árnyalatúnak látszhat különböző fényviszonyok között. **[erős]**
   Forrás: https://aao.org/salud-ocular/consejos/your-blue-eyes-arent-really-blue
 - Egy 2008-as kutatás szerint minden kék szemű embernek közös őse van: egyetlen, 6–10 ezer éve megjelent genetikai „kapcsoló”. **[erős]**
@@ -194,6 +193,27 @@ Forrás: https://graphsearch.epfl.ch/concept/270381
 - Ritkasághoz kapcsolódó előny: a világon kb. minden 50–100. ember vörös hajú, ezért azonnal feltűnő, emlékezetes megjelenés.
 - **[stílus-tipp]** A zöld a vörös ellentéte a színkörön, ezért a zöld tónusok (smaragd, olíva, petrol) különösen erősen kiemelik.
 
+### Ezüst / szürke — Ritka: nem megadva (ritkaságról, arányról NE írj: nincs rá forrás)
+Az oldalon „Silver / gray” néven szerepel (5. hajszín). Csak a pigmentről, a tónusról, a kontrasztról és az ápolásról szóló állítások használhatók. A „Kerülendő” lista erre a hajszínre külön szigorú.
+
+- A haj színét a benne lévő melanin típusa és mennyisége adja; a szürke és a fehér hajban kevés vagy semmi melanin nincs. **[közepes]**
+  Forrás: https://www.healthline.com/health/melanin-in-hair
+- Hajszín és pigment (a többi hajszínhez is használható): a fekete haj sok eumelanint, a barna mérsékelt mennyiségűt, a szőke nagyon keveset, a vörös főleg feomelanint tartalmaz kevés eumelaninnal. **[közepes]**
+  Forrás: https://www.healthline.com/health/melanin-in-hair
+- A szürke haj lehet hideg vagy meleg tónusú: a só-bors haj jellemzően hideg, némelyik szürke melegebb. **[közepes]**
+  Forrás: https://www.eyebuydirect.com/guides/how-to-select-frame-color
+- A pigment nélküli szálak szerkezete eltérhet: a szürke haj felszíne (kutikula) egyenetlenebb lehet, ezért gyakran szárazabb, durvább tapintású. Csak ilyen óvatos formában írd, „gyakran”. **[közepes, egy része kozmetikai tudományos folyóiratra hivatkozó magazincikk]**
+  Forrás: https://scienceinsights.org/which-type-of-facial-hair-requires-special-care/
+  Forrás: https://www.healthline.com/health/melanin-in-hair
+- A fehér és szürke haj melaninmentes, ezért a napfény és a hő hatása (sárgás árnyalat) jobban látszik rajta; a hidratáló ápolás sokaknál jól működik. **[gyenge–közepes]**
+  Forrás: https://scienceinsights.org/which-type-of-facial-hair-requires-special-care/
+- Világos hajkeret + sötét szem (barna, sötétbarna): **Kontraszt-típus**. Világos hajkeret + világos vagy meleg-világos szem (kék, zöld, szürke, mogyoró, borostyán): **Harmónia-típus**. (A szőke hajra már érvényes besorolás mintájára, lásd „Kombinációk”.) **[stílus-tipp]**
+- A szürke/ezüst haj hideg-semleges tónusa a hideg szemszínekkel (kék, szürke) egy tónuscsaládba tartozik; a meleg szemszínekkel (barna, mogyoró, borostyán) a tónusban kontrasztot ad. **[stílus-tipp]**
+- Szemüvegkeret-színek szürke hajhoz (egy optikai webshop útmutatója szerint): virágmintás, elefántcsont-teknős, piros, lila. **[stílus-tipp]**
+  Forrás: https://www.eyebuydirect.com/guides/how-to-select-frame-color
+- **[stílus-tipp]** Sokaknál jól működik a hajszín tónusával ellentétes vagy kiegészítő ruhaszín az arc közelében: mély kobalt, smaragd, bordó vagy lila kiemeli az ezüstös fényt; a hajhoz nagyon hasonló szürke ruha az arc közelében kevésbé hoz kontrasztot.
+- **[stílus-tipp]** Hidratáló hajápolás, finom fényfokozó és a hő/napfény mértékletes használata; ezüst tónus ápolására külön termékek is léteznek (pl. lila árnyalatú sampon). Ezt csak általános ápolási tippként írd, eredményígéret nélkül.
+
 ---
 
 ## Kombinációk
@@ -231,6 +251,11 @@ Egyszerű szabály minden kombinációra (**[stílus-tipp]**):
 ### Borostyán vagy mogyoróbarna szem + barna vagy vörös haj
 - **[stílus-tipp]** Harmónia-típus: a meleg arany és réz tónusok összecsengenek.
 
+### Szürke / ezüst haj + bármely szemszín (az 5. hajszín, 7 új kombináció)
+- **[stílus-tipp]** Barna és sötétbarna szem: Kontraszt-típus (világos keret, sötét, egységes színű szem; a szőke + barna szem mintájára).
+- **[stílus-tipp]** Kék, szürke és zöld szem: Harmónia-típus, világos, hűvös tónuscsalád; a világos szemen a limbal ring jól látszik (lásd „Mindenkire igaz”). Mogyoró és borostyán szem: Harmónia-típus (a szőke hajhoz rögzített besorolás mintájára); a hideg haj és a meleg szem a tónusban kontrasztot ad.
+- A szemszínre vonatkozó tények a szemszín saját szakaszából jönnek; a hajra csak az „Ezüst / szürke” szakasz tényei használhatók.
+
 Minden más kombinációnál a fenti kontraszt- vagy harmónia-szabályt használd, és a szem és a haj saját erősségeit.
 
 A sötétbarna szemre ugyanazok a kombinációs szabályok vonatkoznak, mint a barnára (a barna csoport része).
@@ -254,3 +279,7 @@ A sötétbarna szemre ugyanazok a kombinációs szabályok vonatkoznak, mint a b
 - **Bármilyen egészségügyi előny vagy hátrány** (UV-védelem, melanoma, fájdalomérzet, érzéstelenítés, D-vitamin, fényérzékenység).
 - **Bármilyen egészségügyi állítás a sötét szemről** (pl. szürkehályog-kockázat vagy UV-védelem), se előnyként, se hátrányként.
 - **„A szemszín a személyiségedről árul el valamit.”** Nincs rá forrás.
+- **Ezüst / szürke hajnál: életkorra, bölcsességre, érettségre, „méltóságra” utaló szavak**, és az „öregszik / korosodik / idősödik” formák (angolul: aging, mature, wise, distinguished, older, ‘silver fox’). A szürke haj pigmentről és színről szól, nem korról.
+- **Ezüst / szürke hajnál: egészségügyi vagy pszichológiai okok** (stressz, vitaminhiány, betegség, gyógyszer), „korai / idő előtti őszülés”, „visszafordítás”, „megelőzés”, „természetes vs. festett” minősítés.
+- **Ezüst / szürke hajnál: ritkasági vagy gyakorisági állítás**, hajszálszám, és bármilyen benyomás-állítás („tekintélyt sugároz”, „fiatalosabbá / fáradtabbá tesz”).
+- **„Silver fox”, „Vixen”, „Cougar” típusú elnevezések** (korra, szexualitásra vagy negatív képre utalnak): állatnevekben és szövegekben sem.

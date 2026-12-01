@@ -43,6 +43,13 @@ window.HUELUMA_FACE_CONFIG = {
     lEye: { outer: 263, inner: 362, upper: 386, lower: 374, iris: 473, ring: [474, 475, 476, 477] }
   },
 
+  // ---- Scan performance ----------------------------------------------------
+  scan: {
+    // The landmark model works on a ~256 px crop, so a bigger camera picture only costs time.
+    camera: { width: 640, height: 480 },
+    minFrameGapMs: 66         // detection runs at most ~15 times per second, not on every display frame
+  },
+
   // ---- Face shape ---------------------------------------------------------
   // Each shape is a prototype of the measured features (definitions from
   // arc-kutatas.md). The closest prototype wins; the second closest is always

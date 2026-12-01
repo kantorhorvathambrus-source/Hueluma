@@ -73,7 +73,8 @@
     black: { strands: ['#4a4245', '#6e6568', '#a39a9c'], base: '#121011', glow: '#5e5558', ui: ['#0e0c0d', '#3a3436', '#8a8284'] },
     brown: { strands: ['#6b4428', '#93613a', '#c69766'], base: '#2a1a10', glow: '#7a4e2e', ui: ['#2e1c10', '#6b4428', '#c69766'] },
     blonde: { strands: ['#c6a062', '#e8ca8c', '#faefcc'], base: '#6e5432', glow: '#dcbc7c', ui: ['#8a6a3c', '#d6b678', '#faefcc'] },
-    red: { strands: ['#9c3a16', '#ca582a', '#f29a5c'], base: '#4a1a0a', glow: '#cc5a2c', ui: ['#5a200c', '#b84a20', '#f29a5c'] }
+    red: { strands: ['#9c3a16', '#ca582a', '#f29a5c'], base: '#4a1a0a', glow: '#cc5a2c', ui: ['#5a200c', '#b84a20', '#f29a5c'] },
+    silver: { strands: ['#8c9199', '#c2c7cf', '#f1f3f6'], base: '#4a4e55', glow: '#b9bfc8', ui: ['#5e636b', '#a9afb8', '#f1f3f6'] }
   };
 
   /* Small deterministic RNG so the same colors always draw the same art. */

@@ -52,7 +52,7 @@
         phrase: 'Brown eyes',
         rare: false,
         prevalenceSources: [
-          'https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-color/',
+          'https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/most-common/',
           'https://www.healthline.com/health/eye-health/eye-color-percentages'
         ],
         items: [
@@ -95,7 +95,7 @@
         name: 'Dark brown (“black”)',
         phrase: 'Dark brown eyes',
         rare: false,
-        prevalenceSources: ['https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-color/'],
+        prevalenceSources: ['https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/most-common/'],
         items: [
           {
             type: 'info',
@@ -158,15 +158,12 @@
         name: 'Blue',
         phrase: 'Blue eyes',
         rare: false,
-        prevalenceSources: ['https://www.allaboutvision.com/eye-care/eye-anatomy/most-common-eye-color/'],
+        prevalenceSources: ['https://www.allaboutvision.com/eye-care/eye-anatomy/eye-color/most-common/'],
         items: [
           {
             type: 'research',
             text: 'There is no blue pigment in blue eyes. Their color comes from light scattering in the iris (the Tyndall effect) – a principle similar to the one that makes the sky blue.',
-            sources: [
-              'https://aao.org/salud-ocular/consejos/your-blue-eyes-arent-really-blue',
-              'https://cm.healio.com/news/optometry/20240716/blog-the-surprising-story-of-how-blue-eyes-are-like-motorcycle-smoke'
-            ]
+            sources: ['https://aao.org/salud-ocular/consejos/your-blue-eyes-arent-really-blue']
           },
           {
             type: 'research',
@@ -424,6 +421,46 @@
           {
             type: 'tip',
             text: 'Green is red’s opposite on the color wheel, so green tones – emerald, olive, petrol – make it stand out especially strongly.'
+          }
+        ]
+      },
+      silver: {
+        name: 'Silver / gray',
+        phrase: 'silver hair',
+        rare: false,
+        items: [
+          {
+            type: 'info',
+            text: 'Hair color comes from the type and amount of melanin in the hair. Gray and white hair have little or no melanin.',
+            sources: ['https://www.healthline.com/health/melanin-in-hair']
+          },
+          {
+            type: 'info',
+            text: 'Gray hair can be warm or cool in tone: salt-and-pepper is typically cool, while some gray is warmer.',
+            sources: ['https://www.eyebuydirect.com/guides/how-to-select-frame-color']
+          },
+          {
+            type: 'info',
+            text: 'Strands without pigment can have a rougher outer layer, so gray hair often feels drier and coarser. Moisturizing care tends to work well for many people.',
+            sources: [
+              'https://scienceinsights.org/which-type-of-facial-hair-requires-special-care/',
+              'https://www.healthline.com/health/melanin-in-hair'
+            ]
+          },
+          {
+            type: 'info',
+            text: 'White and gray hair has no melanin, so the effects of sun and heat – a yellowish tint – show up more on it.',
+            sources: ['https://scienceinsights.org/which-type-of-facial-hair-requires-special-care/']
+          },
+          {
+            type: 'fun',
+            text: 'Black hair has large amounts of eumelanin, brown moderate amounts, blond very little, and red mostly pheomelanin – the mix of two pigments explains the range of natural hair colors.',
+            sources: ['https://www.healthline.com/health/melanin-in-hair']
+          },
+          {
+            type: 'tip',
+            text: 'One optician guide lists floral, ivory tortoise, red and purple frames for gray hair. Deep jewel colors near the face – cobalt, emerald, burgundy, purple – are often recommended too.',
+            sources: ['https://www.eyebuydirect.com/guides/how-to-select-frame-color']
           }
         ]
       }

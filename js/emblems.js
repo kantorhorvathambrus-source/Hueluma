@@ -1,5 +1,5 @@
 /*
- * Hueluma – 20 original line-art emblems for the beauty types (no text).
+ * Hueluma – 24 original line-art emblems for the beauty types (no text).
  * Each emblem is a list of SVG path strings in a 100×100 box, drawn with a
  * round stroke. `s` paths are mirrored around x = 50 (symmetric faces).
  * Used in the DOM (inline <svg>) and on the share card (canvas Path2D).
@@ -144,6 +144,30 @@
       p: ['M28 56 Q28 38 46 36 Q56 35 60 42 L68 44 L60 48 Q66 56 62 64 Q56 74 42 72 Q30 70 28 60 Z',
           'M53 42.5 L53.1 42.6', 'M34 58 Q42 66 56 62', 'M38 50 Q44 48 48 52', 'M28 60 L14 62 L20 56',
           'M40 72 L40 78', 'M48 72 L48 78', 'M30 78 L62 78', 'M74 78 L74 52', 'M74 52 Q68 46 74 40 Q80 46 74 52', 'M74 62 L80 58', 'M74 68 L68 64']
+    },
+    // Turtle Dove / Collared Dove / Dove – calm bird with a raised wing
+    dove: {
+      p: ['M22 62 Q26 48 42 46 Q52 44 58 50 Q66 40 74 44 Q76 50 72 54 Q66 56 62 62 Q56 72 42 72 Q28 72 22 62 Z',
+          'M74 44 L82 46 L74 48', ring(70, 45, 1.3), 'M34 58 Q42 42 62 38 Q58 52 46 60', 'M40 58 Q48 50 56 46',
+          'M22 62 L10 66 L16 58', 'M40 72 L40 80', 'M50 72 L50 80', 'M34 80 L56 80']
+    },
+    // Arctic Tern / Common Tern / Tern – slender bird in flight with a forked tail
+    tern: {
+      p: ['M20 56 Q36 52 54 50 Q66 49 74 52 L90 50 L76 56 Q62 60 46 60 Q30 60 20 56 Z',
+          'M48 52 Q42 30 20 14 Q34 36 41 54', 'M46 58 Q38 72 18 82 Q36 68 48 56',
+          'M20 56 L8 48', 'M20 56 L8 64', ring(74, 52, 1.3), 'M10 90 Q30 86 50 90 Q70 94 90 90']
+    },
+    // Red Squirrel / Flying Squirrel / Squirrel – profile with a big curling tail
+    squirrel: {
+      p: ['M44 80 Q34 68 40 56 Q46 46 58 47 Q66 47 70 53 L80 55 Q82 59 78 61 Q72 63 68 67 Q66 79 52 81 Z',
+          'M40 76 Q12 80 14 48 Q16 22 40 16 Q30 30 33 46 Q36 58 43 64',
+          'M60 47 L58 36 L67 45', ring(69, 53, 1.3), 'M80 56 L81 57',
+          'M70 68 Q76 68 78 72 Q76 78 70 76 Z', 'M72 66 L72 63']
+    },
+    // Arabian Oryx / Scimitar Oryx / Oryx – calm face with two long, straight horns
+    oryx: {
+      p: ['M50 40 Q40 40 38 50 Q37 68 45 80 Q50 84 55 80 Q63 68 62 50 Q60 40 50 40 Z', 'M47 76.5 Q50 78.5 53 76.5', 'M50 54 L50 72'],
+      s: ['M45 41 L35 5', 'M39 50 Q28 48 21 41 Q32 39 40 46', ring(43.5, 53, 2.4), 'M42 60 Q43 66 46 70']
     }
   };
 

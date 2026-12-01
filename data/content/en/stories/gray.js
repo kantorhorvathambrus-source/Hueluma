@@ -110,6 +110,37 @@
       fun: [
         '[[In Ireland about 10% of people have red hair; estimates for Scotland range from 6 to 13%|epfl,wpr]].'
       ]
-    }
+    },
+    'gray|silver': {
+          card: ['Gray eye shade comes from light on collagen', 'Silver hair: little or no melanin', 'Gray eyes can look blue or green'],
+          cardSources: [['myvision'], ['hlMelanin'], ['myvision']],
+          overall: [
+            'Gray eyes and silver hair: two grays, two completely different origins. It is a calm, cool, tone-on-tone harmony in which the eyes get a soft lift from the light frame. [[The gray shade of the iris comes from light reflecting off collagen in it|myvision]].',
+            'The hair is different again. [[Hair color comes from the type and amount of melanin; gray and white hair have little or no melanin|hlMelanin]], and [[gray hair can be warm or cool|ebdColor]]. So one gray is made of light and structure, the other is the absence of pigment, and they sit together without competing.',
+            'Gray eyes are the chameleon of the palette: [[depending on light, clothes and makeup, they can look blue or green|myvision]]. Next to silver hair, which gives a neutral, light backdrop, those shifts are easy to notice.'
+          ],
+          special: [
+            '[[The exact share of gray eyes is uncertain, because many earlier surveys counted gray together with blue|scicentric]] – so this pairing is one that is hard to put numbers on.',
+            '[[On light eyes, the limbal ring is more visible|limbalPT]], which gives a pale gray iris a clear outline.',
+            'Because the hair and the eyes are close in tone, color in clothing and accessories becomes the main character in the picture.'
+          ],
+          howto: [
+            'Color is your friend: deep navy, teal, plum or a rich blue tend to bring out the blue in gray eyes; green and olive tend to bring out the green.',
+            '[[Floral, ivory tortoise, red and purple frames are listed for gray hair by one optician guide|ebdColor]]; any of them adds a contrast to a tone-on-tone face.',
+            'Graphite, silver and cool blue also tend to flatter gray eyes; keep them in accessories if you want the whole look to stay calm.',
+            'For photos, a window and soft daylight give the most neutral light; warm indoor light shows a different, warmer side of the gray.',
+            'A touch of warm metal, such as gold, gives a cool palette one warm accent.'
+          ],
+          fun: [
+            '[[Gray eyes can look blue or green depending on the light, clothes and makeup|myvision]] – so it can be fun to wear different colors on different days.'
+          ],
+          top: [
+            'Two grays from two different origins: a calm, cool harmony.',
+            '[[The gray shade of the iris comes from light reflecting off collagen|myvision]].',
+            '[[Gray eyes can look blue or green in different light|myvision]].',
+            '[[Silver hair has little or no melanin; its tone can be cool or warm|hlMelanin,ebdColor]].',
+            'Color in clothing and frames carries the look.'
+          ]
+        }
   });
 })((window.HUELUMA_CONTENT = window.HUELUMA_CONTENT || {}).en = window.HUELUMA_CONTENT.en || {});

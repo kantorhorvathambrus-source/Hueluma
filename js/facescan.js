@@ -1,7 +1,8 @@
 /*
  * Hueluma – face scan glue (MediaPipe Face Landmarker, fully in the browser).
  * - Loads the self-hosted library, wasm and model from /vendor only when the
- *   visitor starts a scan (lazy). No CDN, no uploads, nothing stored.
+ *   visitor starts a scan (lazy), with progress. The wasm ships gzip-compressed and is
+ *   unpacked in the browser. No CDN, no uploads, nothing stored.
  * - Camera: measures only when the head is straight, the face neutral and the
  *   light even; averages 15–30 good frames (see js/face-config.js).
  * - Photo: one frame, processed locally, labeled as less reliable.
@@ -15,18 +16,70 @@
   var lib = null, videoLm = null, imageLm = null;
   var cam = { stream: null, raf: 0, running: false };
   var lightCanvas = null;
+  var listeners = [];            // download progress listeners (fraction 0…1)
+  var progress = { loaded: 0, total: 0 };
 
   function baseUrl() { return new URL('./', document.baseURI).href; }
+  function ver() { return '?v=' + encodeURIComponent((window.HUELUMA_CONFIG || {}).assetVersion || '1'); }
+  function report() {
+    var f = progress.total ? Math.min(1, progress.loaded / progress.total) : 0;
+    listeners.forEach(function (fn) { try { fn(f); } catch (e) { /* ignore */ } });
+  }
 
-  function loadLib() {
-    if (lib) return lib;
-    var base = baseUrl();
-    lib = import(base + 'vendor/mediapipe/vision_bundle.mjs').then(function (mod) {
-      return mod.FilesetResolver.forVisionTasks(base + 'vendor/mediapipe/wasm').then(function (fileset) {
-        return { mod: mod, fileset: fileset, model: base + 'vendor/mediapipe/face_landmarker.task' };
+  /* Download with progress. Counts bytes as they arrive; returns a Uint8Array. */
+  function fetchBytes(url, expected) {
+    progress.total += expected;
+    return fetch(url, { credentials: 'same-origin' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!res.body || !res.body.getReader) {
+        return res.arrayBuffer().then(function (buf) { progress.loaded += expected; report(); return new Uint8Array(buf); });
+      }
+      var reader = res.body.getReader(), chunks = [], got = 0;
+      function pump() {
+        return reader.read().then(function (r) {
+          if (r.done) return;
+          chunks.push(r.value); got += r.value.length; progress.loaded += r.value.length; report();
+          return pump();
+        });
+      }
+      return pump().then(function () {
+        var out = new Uint8Array(got), at = 0;
+        chunks.forEach(function (c) { out.set(c, at); at += c.length; });
+        return out;
       });
     });
-    lib.catch(function () { lib = null; });
+  }
+
+  /* The wasm ships gzip-compressed (4 MB instead of 14 MB). If a server already
+     decompressed it, the first bytes are the wasm magic number and we use it as is. */
+  function inflate(bytes, rawUrl) {
+    var gz = bytes.length > 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+    if (!gz) return Promise.resolve(bytes);
+    if (typeof DecompressionStream === 'function') {
+      return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
+        .arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+    }
+    return fetchBytes(rawUrl, 0);   // old browsers: the uncompressed copy
+  }
+
+  function loadLib(onProgress) {
+    if (onProgress) listeners.push(onProgress);
+    if (lib) { report(); return lib; }
+    var base = baseUrl(), v = ver(), dir = base + 'vendor/mediapipe/';
+    var wasmGz = fetchBytes(dir + 'wasm/vision_wasm_internal.wasm.gz' + v, 4147426);
+    var model = fetchBytes(dir + 'face_landmarker.task' + v, 3758596);
+    var mod = import(dir + 'vision_bundle.mjs' + v);
+    lib = Promise.all([mod, wasmGz, model]).then(function (r) {
+      return inflate(r[1], dir + 'wasm/vision_wasm_internal.wasm' + v).then(function (wasm) {
+        return r[0].FilesetResolver.forVisionTasks(dir + 'wasm').then(function (fileset) {
+          fileset.wasmBinaryPath = URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' }));
+          fileset.wasmLoaderPath = String(fileset.wasmLoaderPath) + v;
+          progress.loaded = progress.total; report();
+          return { mod: r[0], fileset: fileset, model: r[2] };
+        });
+      });
+    });
+    lib.catch(function () { lib = null; progress.loaded = 0; progress.total = 0; });
     return lib;
   }
 
@@ -34,7 +87,7 @@
     return loadLib().then(function (L) {
       function opts(delegate) {
         return {
-          baseOptions: { modelAssetPath: L.model, delegate: delegate },
+          baseOptions: { modelAssetBuffer: L.model, delegate: delegate },
           runningMode: mode,
           numFaces: 1,
           outputFaceBlendshapes: true,
@@ -116,24 +169,31 @@
     }
     stopCamera();
     cb.onStatus('loading', 0);
-    // Ask for the camera first (right after the button press), then load the model.
+    // The download starts right after the button press, in parallel with the permission prompt.
+    var libReady = videoLm ? Promise.resolve() : loadLib(cb.onProgress);
     navigator.mediaDevices.getUserMedia({
       audio: false,
-      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }
+      video: { facingMode: 'user', width: { ideal: CFG.scan.camera.width }, height: { ideal: CFG.scan.camera.height } }
     }).then(function (stream) {
       cam.stream = stream;
       video.srcObject = stream;
-      return video.play().then(function () {
-        return videoLm || create('VIDEO').then(function (lm) { videoLm = lm; return lm; });
-      });
+      return video.play();
+    }).then(function () {
+      return libReady;
+    }).then(function () {
+      if (cb.onReady) cb.onReady();
+      return videoLm || create('VIDEO').then(function (lm) { videoLm = lm; return lm; });
     }).then(function (lm) {
       if (!cam.stream) return;
       cam.running = true;
-      var good = [], lastTime = -1, frameNo = 0, light = null, started = performance.now();
+      var good = [], lastTime = -1, lastRun = 0, frameNo = 0, light = null, started = performance.now();
       function tick() {
         if (!cam.running) return;
         cam.raf = requestAnimationFrame(tick);
         if (video.readyState < 2 || video.currentTime === lastTime) return;
+        var nowMs = performance.now();
+        if (nowMs - lastRun < CFG.scan.minFrameGapMs) return;   // throttle: no need to run on every display frame
+        lastRun = nowMs;
         lastTime = video.currentTime;
         var w = video.videoWidth, h = video.videoHeight;
         var res;
@@ -166,12 +226,13 @@
   }
 
   /* ---------- Photo (one frame, processed locally) ---------- */
-  function analyzePhoto(file) {
+  function analyzePhoto(file, onProgress) {
     if (!file || !/^image\//.test(file.type)) return Promise.resolve({ error: 'notImage' });
     var url = URL.createObjectURL(file);
     var img = new Image();
     img.src = url;
     return img.decode().then(function () {
+      if (!imageLm) loadLib(onProgress);
       return imageLm || create('IMAGE').then(function (lm) { imageLm = lm; return lm; });
     }).then(function (lm) {
       var info = frameInfo(lm.detect(img), img.naturalWidth, img.naturalHeight);

@@ -972,3 +972,62 @@ h4.combo-type__name { margin-top: var(--space-3); font-family: var(--font-displa
 @media (forced-colors: active) {
   .segmented__input:checked + .segmented__label { outline: 2px solid CanvasText; }
 }
+
+/* ---------- Hair texture step (optional) ---------- */
+.group--texture .segmented { display: flex; width: 100%; max-width: 30rem; }
+.group--texture .segmented__label { flex: 1 1 auto; padding: 0 10px; }
+.group__opt {
+  margin-left: auto; align-self: center; padding: 2px 10px; border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line-strong);
+  font-family: var(--font-body); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-fg-faint);
+}
+/* The picker is built by script: reserve its height so nothing jumps when it appears. */
+.pick__form { min-height: 62rem; }
+@media (min-width: 640px) { .pick__form { min-height: 52rem; } }
+@media (min-width: 1024px) { .pick__form { min-height: 0; } }
+body.is-ready .pick__form { min-height: 0; }
+
+/* ---------- One-time download progress (face scan) ---------- */
+.loadbar { display: grid; gap: var(--space-3); max-width: 26rem; margin-inline: auto; padding-block: var(--space-4); text-align: center; }
+.loadbar__text { font-size: var(--text-sm); color: var(--color-fg-muted); }
+.loadbar__track { height: 6px; border-radius: var(--radius-pill); background: rgb(244 237 228 / 0.12); overflow: hidden; }
+.loadbar__fill {
+  display: block; height: 100%; width: 100%; border-radius: inherit; transform: scaleX(0); transform-origin: left center;
+  background: linear-gradient(90deg, var(--gold-0), var(--gold-2)); transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* ---------- Profile loading / error note ---------- */
+.pmsg { display: grid; justify-items: start; gap: var(--space-4); padding-block: var(--space-12); color: var(--color-fg-muted); }
+.pmsg__text { font-family: var(--font-display); font-style: italic; font-size: var(--text-xl); }
+#profile { min-height: 24rem; }
+
+/* ---------- Collapsible groups (tips) ---------- */
+.tgroups { display: grid; gap: var(--space-4); }
+.tgroup {
+  display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-3);
+  border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: rgb(244 237 228 / 0.03);
+}
+.tgroup__head { margin: 0; }
+.tgroup__btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 4px 0;
+  border: 0; background: transparent; color: var(--color-fg); text-align: left; cursor: pointer; touch-action: manipulation;
+  font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.1;
+}
+.tgroup__btn:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 4px; border-radius: var(--radius-md); }
+.tgroup__icon { flex: none; width: 24px; height: 24px; color: var(--gold-1); }
+.tgroup__title { flex: 1 1 auto; min-width: 0; }
+.tgroup__count { flex: none; font-family: var(--font-body); font-size: var(--text-xs); font-weight: 600; color: var(--color-fg-faint); }
+.tgroup__btn .more__icon { flex: none; }
+.tgroup__btn[aria-expanded="true"] .more__icon { transform: rotate(180deg); }
+.tgroup__summary { font-size: var(--text-sm); line-height: 1.5; color: var(--color-fg-muted); max-width: 46ch; }
+.tgroup__note { font-size: var(--text-xs); color: var(--color-fg-faint); }
+.tgroup .more__panel.is-open > .more__inner { padding-top: var(--space-4); padding-bottom: var(--space-3); }
+.tgroup .more__inner { gap: var(--space-5); }
+.tcat { display: grid; gap: var(--space-3); }
+.tcat__title { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-fg-faint); }
+.sub--top { margin-top: var(--space-2); }
+
+/* Two small controls (gender, texture) inside the result page's "Change" panel */
+.gswitch .segmented { width: 100%; max-width: 30rem; }
+.gswitch .segmented__label { flex: 1 1 auto; }
+.gswitch__label + .segmented + .gswitch__label { margin-top: var(--space-3); }

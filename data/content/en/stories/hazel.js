@@ -116,6 +116,37 @@
       fun: [
         '[[In Ireland about 10% of people have red hair; estimates for Scotland range from 6 to 13%|epfl,wpr]].'
       ]
-    }
+    },
+    'hazel|silver': {
+          card: ['Hazel eyes: about 5%*', 'Silver hair: little or no melanin', 'Brown, green and gold in one iris'],
+          cardSources: [['hazelSI'], ['hlMelanin'], ['hazelAAV']],
+          overall: [
+            'Hazel eyes and silver hair: a warm, many-colored iris in a cool, light frame. The harmony here is the tone family, light and neutral, while the warm gold and green in the eye keep the portrait lively. [[Hazel is a mix of brown, green and gold, often browner around the pupil and greener toward the edge|hazelAAV]].',
+            'Silver hair is simple by comparison. [[Hair color comes from the type and amount of melanin; gray and white hair have little or no melanin|hlMelanin]], and [[the tone can be cool or warm|ebdColor]]. That calm, light frame leaves hazel eyes, which have the most going on, as the focal point.',
+            '[[Worldwide, by estimates, about 5% of people have hazel eyes|hazelSI]], and [[the color appears to shift with light and clothing – in natural light the green often comes forward, in warm indoor light the brown and gold|aao,hazelSI]]. A silver frame lets every one of those shifts show.'
+          ],
+          special: [
+            'Because hazel contains several colors, two hazel eyes rarely look exactly alike, and against silver hair the small differences become visible.',
+            '[[The eye does not really change; only the way it looks changes, depending on light and the color of your clothes|aao]].',
+            'Warm eyes and a cool-toned hair give a gentle warm–cool balance in one portrait.'
+          ],
+          howto: [
+            'To bring out the green, try purple and plum tones; for the warm gold, try bronze, copper and camel. Silver hair works with both.',
+            '[[Deep greens and grays pair well with hazel eyes, according to an optician guide|ebdColor]], and the same guide lists [[floral, ivory tortoise, red or purple for gray hair|ebdColor]].',
+            'Gold and rose gold jewelry echo the warm part of the eye; silver echoes the hair.',
+            'For photos, try daylight for the green and a warm lamp for the gold; both show different sides of the iris.',
+            'A light, glossy finish on silver hair tends to keep it bright next to the warmth of the eyes.'
+          ],
+          fun: [
+            '[[Hazel appears greener in natural light and browner or more golden in warm indoor light|aao,hazelSI]] – you carry several eye colors at once.'
+          ],
+          top: [
+            'A warm, many-colored iris in a cool, light frame.',
+            '[[Hazel: about 5% worldwide, by estimates|hazelSI]].',
+            '[[Brown, green and gold in a single iris|hazelAAV]].',
+            '[[Silver hair has little or no melanin; its tone can be cool or warm|hlMelanin,ebdColor]].',
+            'Plum shows off the green; bronze and copper show off the gold.'
+          ]
+        }
   });
 })((window.HUELUMA_CONTENT = window.HUELUMA_CONTENT || {}).en = window.HUELUMA_CONTENT.en || {});

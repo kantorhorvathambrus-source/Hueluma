@@ -120,6 +120,37 @@
         '[[In Ireland about 10% of people have red hair; estimates for Scotland range from 6 to 13%|epfl,wpr]] – there your hair color is a much more familiar sight.',
         '[[Originally, all humans had brown eyes – blue eyes only appeared 6,000–10,000 years ago|sciencedaily2008]], so your eye color continues a very old story.'
       ]
-    }
+    },
+    'brown|silver': {
+          card: ['Silver hair: little or no melanin', 'Gray hair can be warm or cool in tone', 'Originally, all humans had brown eyes'],
+          cardSources: [['hlMelanin'], ['ebdColor'], ['sciencedaily2008']],
+          overall: [
+            'Brown eyes and silver hair: a light, luminous frame around deep, warm eyes. This is the contrast type in its clearest form – the lightest tone sits around the face and the richest one sits right at the center, so the gaze becomes the focal point. [[A brown iris is colored by a lot of melanin, and its color is even across the whole iris|aao,warbyHazel]], which gives your eyes a calm, solid patch of color inside the silver.',
+            'Your hair works the other way around. [[Hair color comes from the type and amount of melanin; gray and white hair have little or no melanin|hlMelanin]], so silver is not a pigment but the absence of one – a light tone that [[can be cool or warm: salt-and-pepper is typically cool, while some gray is warmer|ebdColor]]. It is worth noticing which side yours leans toward, because that decides which colors sit best next to it.',
+            'Together they make a quiet, graphic portrait: soft light around the face, warm depth in the middle. Brown eyes also carry a long story – [[originally, all humans had brown eyes, and blue eyes only appeared 6,000–10,000 years ago|sciencedaily2008]] – and silver hair adds the cool, modern counterpoint.'
+          ],
+          special: [
+            'Silver is a light, cool-leaning tone and brown a deep, warm one, so the contrast comes from tone and depth together, which is exactly what makes the eyes the focal point.',
+            '[[Technically, almost everyone has “brown” eyes, because even blue eyes have brown pigment in their back layer|aao]] – yours simply show it up front, framed by light.',
+            'Brows and lashes that are darker than the hair often work like a fine dark outline for the eyes inside the light frame.'
+          ],
+          howto: [
+            'Deep, saturated colors near the face – cobalt, emerald, burgundy or plum – are often recommended with silver hair and brown eyes.',
+            'Warm metals such as gold or bronze echo the eyes; silver or white gold echoes the hair. Many people pick one metal and repeat it in their frames and jewelry.',
+            'For frames, [[one optician guide suggests warm tones such as tortoiseshell, gold and green for brown eyes|ebdColor]], and [[floral, ivory tortoise, red or purple for gray hair|ebdColor]].',
+            'For photos, daylight tends to show both the silver and the brown best; try facing a window so the light falls into your eyes.',
+            'Moisturizing care and a light gloss are often recommended to keep silver strands looking smooth.'
+          ],
+          fun: [
+            '[[Because white and gray hair has no melanin, sun and heat show up more on it, as a yellowish tint|siFacialHair]] – a hat and some shade tend to help a cool silver tone stay cool.'
+          ],
+          top: [
+            'A light frame around deep brown eyes: the classic contrast type.',
+            '[[Silver hair has little or no melanin; its tone can be cool or warm|hlMelanin,ebdColor]].',
+            '[[A brown iris has an even color across the whole iris|aao,warbyHazel]].',
+            'Deep jewel colors and warm metals are often recommended.',
+            '[[Originally, all humans had brown eyes|sciencedaily2008]].'
+          ]
+        }
   });
 })((window.HUELUMA_CONTENT = window.HUELUMA_CONTENT || {}).en = window.HUELUMA_CONTENT.en || {});

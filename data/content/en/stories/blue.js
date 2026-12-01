@@ -121,6 +121,37 @@
         '[[The main gene for red hair (MC1R) is on chromosome 16 and the one for blue eyes (OCA2) on chromosome 15, so they are not inherited as a “package”|thetech]] – and yet they meet on your face.',
         '[[According to a 2008 study, all blue-eyed people share a common ancestor: blue eyes trace back to a single genetic “switch” that appeared 6,000–10,000 years ago|sciencedaily2008]].'
       ]
-    }
+    },
+    'blue|silver': {
+          card: ['No blue pigment – scattered light creates the color', 'Silver hair: little or no melanin', 'The limbal ring shows more on light eyes'],
+          cardSources: [['aao'], ['hlMelanin'], ['limbalPT']],
+          overall: [
+            'Blue eyes and silver hair: a cool, luminous harmony. Both colors live in the light, cool part of the palette, so nothing competes and everything feels clear and fresh – like winter light on water. [[There is no blue pigment in blue eyes: their color comes from light scattering in the iris, a principle similar to the one that makes the sky blue|aao]].',
+            'Your hair is light in a different way. [[Hair color comes from the type and amount of melanin; gray and white hair have little or no melanin|hlMelanin]], and [[gray hair can be warm or cool – salt-and-pepper is typically cool|ebdColor]]. A cool silver and blue eyes share one tone family, which is why this pair looks so unified.',
+            'Because this is a harmony pairing, the quiet details do the work: the exact shade of blue, the sparkle of the light, and the soft change between the eye and the frame of hair.'
+          ],
+          special: [
+            '[[Because the color comes from light, blue eyes can look like different shades in different lighting|aao]] – and a silver frame lets each shade show clearly.',
+            '[[On light eyes, the limbal ring is more visible|limbalPT]], which gives the pale iris a fine outline against light hair.',
+            '[[According to a 2008 study, all blue-eyed people share a common ancestor: blue eyes trace back to a single genetic “switch” that appeared 6,000–10,000 years ago|sciencedaily2008]].'
+          ],
+          howto: [
+            'Orange, copper and peach sit opposite blue on the color wheel, so they make blue eyes stand out; a rust sweater or a peach shirt next to silver hair is a lively choice.',
+            'For a tone-on-tone look, [[blue eyes pair with blue and gray tones, an optician guide says|ebdColor]]; navy, slate and ice blue echo both the eyes and the hair.',
+            'Frames can add contrast: [[rich browns and tortoiseshell contrast with blue eyes|ebdColor]], and [[floral, ivory tortoise, red or purple suit gray hair|ebdColor]].',
+            'For photos, soft daylight and a window tend to keep both the blue and the silver clear; harsh overhead light can flatten them.',
+            'Silver and white gold jewelry keeps the look cool; a touch of gold adds warmth if you prefer it.'
+          ],
+          fun: [
+            '[[Because white and gray hair has no melanin, sun and heat show up more on it, as a yellowish tint|siFacialHair]] – a cool tone tends to stay cool with some shade.'
+          ],
+          top: [
+            'A cool harmony: blue and silver sit in one tone family.',
+            '[[There is no blue pigment in blue eyes; scattered light creates the color|aao]].',
+            '[[Blue eyes can look like different shades in different light|aao]].',
+            '[[The limbal ring is more visible on light eyes|limbalPT]].',
+            'Warm accents such as copper and peach make the blue stand out.'
+          ]
+        }
   });
 })((window.HUELUMA_CONTENT = window.HUELUMA_CONTENT || {}).en = window.HUELUMA_CONTENT.en || {});

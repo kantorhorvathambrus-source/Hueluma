@@ -56,7 +56,7 @@ A mérésekhez használt fogalmak: homlokszélesség, arccsont-szélesség (a le
 - Az arccsont a legszélesebb pont, a homlok és az állkapocs nagyjából egyforma. **[közepes]**
   Forrás: https://www.masterclass.com/articles/how-to-find-your-face-shape
 - Szemüveg: a szögletes és téglalap keretek kontrasztot és struktúrát adnak a lágy vonalakhoz. **[közepes]**
-  Forrás: https://www.allaboutvision.com/eyewear/eyeglasses/round-face-shape/
+  Forrás: https://www.allaboutvision.com/eyewear/eyeglasses/fit/round-face-shape/
   Forrás: https://www.zennioptical.com/help/frames-fitting/face-shape-guide
 - **[stílus-tipp]** A lágy vonalak barátságos, nyitott összhatást adnak.
 
@@ -66,7 +66,7 @@ A mérésekhez használt fogalmak: homlokszélesség, arccsont-szélesség (a le
 - Az arc oldalvonalai a homloktól az állkapocsig inkább egyenesek. **[közepes]**
   Forrás: https://www.1800contacts.com/eyesociety/how-to-tell-the-shape-of-your-face
 - Szemüveg: a kerek és ovális keretek lágyabb hatást adnak az erős vonalaknak; ha a hangsúlyos állkapcsot akarod kiemelni, a szögletes keret erősíti. **[közepes]**
-  Forrás: https://www.allaboutvision.com/eyewear/eyeglasses/round-face-shape/
+  Forrás: https://www.allaboutvision.com/eyewear/eyeglasses/fit/round-face-shape/
   Forrás: https://www.warbyparker.com/learn/?p=647
 - **[stílus-tipp]** Az erős, határozott állkapocsvonal karakteres, markáns összhatást ad.
 

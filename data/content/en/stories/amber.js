@@ -121,6 +121,37 @@
         '[[It is much more common in animals – wolves, cats, owls, eagles – which is why it is also called “wolf eyes”|ebdAmber]].',
         '[[In Ireland about 10% of people have red hair; estimates for Scotland range from 6 to 13%|epfl,wpr]].'
       ]
-    }
+    },
+    'amber|silver': {
+          card: ['Amber: a gold-copper tone', 'Silver hair: little or no melanin', 'Amber is far more common in animals'],
+          cardSources: [['amberAAV'], ['hlMelanin'], ['ebdAmber']],
+          overall: [
+            'Amber eyes and silver hair: a golden glow in a cool frame. The warm gold-copper iris is the only strongly warm element, so it becomes the center of attention against the light, cool-leaning hair. [[Amber has a gold-copper tone, probably from a lot of yellowish-red pigment|amberAAV]].',
+            '[[Unlike hazel, amber is one even color across the whole iris|ebdAmber]], which gives the eyes a clean, glowing look. Silver hair is pigment-free by comparison: [[hair color comes from the type and amount of melanin, and gray and white hair have little or no melanin|hlMelanin]]. The warm eye against a cool, light frame is a classic warm–cool pairing.',
+            '[[Amber is far more common in animals – wolves, cats, owls and eagles – which is why it is also called “wolf eyes”|ebdAmber]]. Against silver, it can be a quietly dramatic look.'
+          ],
+          special: [
+            'A warm, even-colored iris and a cool-leaning hair color pair up as a gentle warm–cool contrast in one portrait.',
+            '[[Gray hair can be warm or cool; salt-and-pepper is typically cool, while some gray is warmer|ebdColor]] – a warmer silver sits closer to the amber, a cooler one makes it glow more.',
+            'Amber eyes tend to look their most golden in warm light, which makes a cool, light frame an especially clear backdrop.'
+          ],
+          howto: [
+            'Purple, deep blue and petrol green tend to make amber glow golden; next to silver hair they feel rich and a little theatrical.',
+            'Gold, copper and bronze jewelry echo the eyes; silver and white gold echo the hair – pick the story you want to tell.',
+            '[[Floral, ivory tortoise, red or purple frames are listed for gray hair|ebdColor]]; a warm tortoise frame also echoes amber.',
+            'For photos, warm afternoon light shows the gold; soft daylight keeps the silver clean.',
+            'A moisturizing hair mask and a light gloss are often recommended to keep silver strands smooth and bright.'
+          ],
+          fun: [
+            '[[Amber is a gold-copper color, and the “liquid gold” effect is a rare sight|ebdAmber]] – in a silver frame it is even easier to see.'
+          ],
+          top: [
+            'A golden glow in a cool, light frame.',
+            '[[Amber has a gold-copper tone|amberAAV]].',
+            '[[Amber is one even color across the whole iris, unlike hazel|ebdAmber]].',
+            '[[Silver hair has little or no melanin; its tone can be cool or warm|hlMelanin,ebdColor]].',
+            'Purple, deep blue and petrol tend to make amber glow.'
+          ]
+        }
   });
 })((window.HUELUMA_CONTENT = window.HUELUMA_CONTENT || {}).en = window.HUELUMA_CONTENT.en || {});

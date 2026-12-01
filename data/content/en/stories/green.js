@@ -111,6 +111,37 @@
       fun: [
         '[[In Ireland about 10% of people have red hair; estimates for Scotland range from 6 to 13%|epfl,wpr]].'
       ]
-    }
+    },
+    'green|silver': {
+          card: ['Green eyes: about 2%*', 'Silver hair: little or no melanin', 'Green eyes can change look with the light'],
+          cardSources: [['aavRarest'], ['hlMelanin'], ['aao']],
+          overall: [
+            'Green eyes and silver hair: a fresh, cool contrast with a light touch. The two colors are close in lightness but different in tone – green has life in it, silver has cool calm – so the eyes stay vivid without any effort. [[Green eyes come from a balance of a moderate amount of melanin and light scattering|bond]].',
+            '[[Worldwide, by estimates, only about 2% of people have green eyes, making it the rarest of the “everyday” eye colors|aavRarest]], so in a silver frame this is a distinctive, memorable pair. [[Hair color comes from the type and amount of melanin; gray and white hair have little or no melanin|hlMelanin]], which leaves the hair light and a good backdrop for color.',
+            'Green is the one eye color that often shifts between greener and grayer: [[it can look different depending on the light|aao]]. Against silver, those shifts are easy to see, like a small, constant bit of movement in the portrait.'
+          ],
+          special: [
+            '[[By worldwide estimates, only about 2% of people share green eyes, which makes it a rarely seen, striking color|aavRarest]].',
+            '[[On light eyes, the limbal ring is more visible|limbalPT]]; a green iris with a visible ring stands out clearly in a light frame.',
+            'Green sits between warm and cool, so it bridges a cool silver and a warm skin tone neatly.'
+          ],
+          howto: [
+            'Plum, burgundy and reddish purple are green’s opposites on the color wheel, so they tend to intensify the eyes; next to silver hair they feel rich rather than loud.',
+            '[[One optician guide suggests earthy brown and gold frames for green eyes, with pink or purple as contrast|ebdColor]], and [[purple or red also appears in its list for gray hair|ebdColor]] – purple is a frame color that works for both.',
+            'Soft olive, forest and moss tones echo the eyes; charcoal and navy give the silver a deeper partner.',
+            'For photos, daylight and a natural green backdrop tend to show the iris at its most vivid.',
+            'Gold or rose gold jewelry warms the cool silver; silver keeps it tone-on-tone.'
+          ],
+          fun: [
+            '[[Green is the rarest of the “everyday” eye colors|aavRarest]] – and silver hair is a light frame that shows it off.'
+          ],
+          top: [
+            'Fresh green in a cool silver frame.',
+            '[[About 2% of people have green eyes, worldwide, by estimates|aavRarest]].',
+            '[[Green eyes can look different depending on the light|aao]].',
+            '[[Silver hair has little or no melanin; its tone can be cool or warm|hlMelanin,ebdColor]].',
+            'Plum, burgundy and purple tend to intensify green eyes.'
+          ]
+        }
   });
 })((window.HUELUMA_CONTENT = window.HUELUMA_CONTENT || {}).en = window.HUELUMA_CONTENT.en || {});
