@@ -37,8 +37,16 @@
     howto: [
       'For glasses, try an oval, round or bottom-heavy frame; a rimless style lets your eyes speak completely for themselves.',
       'In hairstyles, waves or layers starting at chin level give a different effect if you want variety; light, side-swept bangs frame the curve of the forehead playfully.',
-      'A soft brow arch harmonizes with the width of the upper face; if you have a beard, a short, fuller beard on the chin gives different proportions if you’d like that.',
-      'If you wear makeup (never required), emphasizing the eyes – liner or mascara – builds on the shape’s natural focal point.',
+      {
+        f: 'A soft brow arch harmonizes with the width of the upper face.',
+        m: 'A soft brow arch harmonizes with the width of the upper face; if you have a beard, a short, fuller beard on the chin gives different proportions if you’d like that.',
+        n: 'A soft brow arch harmonizes with the width of the upper face.'
+      },
+      {
+        f: 'If you wear makeup (never required), emphasizing the eyes – liner or mascara – builds on the shape’s natural focal point.',
+        m: 'Glasses with an interesting frame build on the shape’s natural focal point, the eyes.',
+        n: 'Glasses with an interesting frame build on the shape’s natural focal point, the eyes.'
+      },
       'In photos, a camera held at eye level shows the proportions of the upper face really well.'
     ],
     fun: [

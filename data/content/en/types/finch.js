@@ -1,7 +1,7 @@
 /*
  * Hueluma – beauty type "finch" (English). Loaded only when this type is the result.
  * adv: [group, kind (p=play, s=style, f=fact), text, when?, src?]; tips: [category, text, when?, src?].
- * when.gender: 'f' | 'm' | 'n' | 'fn' (woman or prefer not to say) | 'mn'. {name} = the type name for the chosen gender.
+ * when.gender: 'f' | 'm' | 'n' | 'fn' (woman or prefer not to say) | 'mn'. {name} = the type's animal for woman / man ("Deer"), the neutral name for prefer not to say; "a/an {name}" gets the right article.
  */
 (function (C) {
   'use strict';
@@ -40,6 +40,8 @@
       ['photos', 'p', 'Fields of grain, cozy cafes and warm lamps make fitting backdrops.'],
       ['colors', 's', 'Mustard, honey, olive and cream form the palette.'],
       ['colors', 's', 'A little rust adds depth.'],
+      ['style', 's', 'A honey-toned leather bag or belt adds a warm accent.'],
+      ['colors', 's', 'Soft olive next to mustard keeps the warmth grounded.'],
       ['style', 's', 'Warm golden eyeshadow suits the {name} look.', { gender: 'fn' }],
       ['style', 's', 'A peachy blush adds a sun-warmed touch.', { gender: 'fn' }],
       ['hair', 's', 'A neat, textured cut with volume on top suits an {name}.', { gender: 'mn' }]

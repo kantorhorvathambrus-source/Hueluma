@@ -37,8 +37,16 @@
     howto: [
       'For glasses, try a larger, round or taller frame; thicker temples draw a horizontal line, which gives a different effect if you want variety.',
       'In hairstyles, bangs or a wavy style with fullness at the sides bring a horizontal element into the face; long, straight hair emphasizes the elongated proportions.',
-      'Straighter, more horizontal brows give different proportions; if you have a beard, a short beard that is fuller at the sides also creates a horizontal accent if you’d like that.',
-      'If you wear makeup (never required), blush swept horizontally along the cheekbones gives a different effect than vertical contour.',
+      {
+        f: 'Straighter, more horizontal brows give different proportions.',
+        m: 'Straighter, more horizontal brows give different proportions; if you have a beard, a short beard that is fuller at the sides also creates a horizontal accent if you’d like that.',
+        n: 'Straighter, more horizontal brows give different proportions.'
+      },
+      {
+        f: 'If you wear makeup (never required), blush swept horizontally along the cheekbones gives a different effect than vertical contour.',
+        m: 'Horizontal details – a crew neck, a wide collar, a horizontal stripe – give a different effect than vertical lines.',
+        n: 'Horizontal details – a crew neck, a wide collar, a horizontal stripe – give a different effect than vertical lines.'
+      },
       'In photos, broad, soft light from the front shows the even width beautifully.'
     ],
     fun: [

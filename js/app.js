@@ -715,7 +715,7 @@
       var fc = state.scan.faceClass, files = ['types/' + m.id, 'face/' + fc.top, 'face/eyes'];
       // The second-closest shape is only named when the result is borderline or has "with … features".
       if ((fc.borderline || fc.withSecond) && fc.second) files.push('face/' + fc.second);
-      return LOAD.content(files).then(function () { FACE = CONTENT.face; return m; });
+      return LOAD.content(files).then(function () { return m; });
     }).then(function (m) {
       if (m === 'invalid') { state.scan = null; return null; }
       return BEAUTY.build(profile(), TYPES, COLORS, CONTENT, FACE_CFG);
@@ -724,14 +724,16 @@
 
   function typeOf(built) {
     if (!built || !built.typeId) return null;
-    var id = built.typeId, g = gender();
-    function name(x) { return BEAUTY.typeName(CONTENT, x, g); }
+    var id = built.typeId, g = gender(), I = CONTENT.types.index[id];
+    var myth = g !== 'n' && I.myth ? I.myth[g] : null;
     return {
       id: id,
-      name: name(id),
-      tagline: CONTENT.types.index[id].tagline,
-      summary: CONTENT.types.list[id].summary.replace(/\{name\}/g, name(id)),
-      runnerUp: built.match.showRunnerUp ? name(built.match.runnerUp) : null
+      name: BEAUTY.typeName(CONTENT, id, g),                 // Woman / Man: mythological name; neutral: animal name
+      animal: g !== 'n' ? BEAUTY.typeAnimal(CONTENT, id) : null,   // "The Deer type" line (woman / man only)
+      myth: myth,                                             // { t, src }: who the figure is (sourced)
+      tagline: I.tagline,
+      summary: BEAUTY.fillName(CONTENT.types.list[id].summary, BEAUTY.typeTextName(CONTENT, id, g)),
+      runnerUp: built.match.showRunnerUp ? BEAUTY.typeLabel(CONTENT, built.match.runnerUp, g) : null
     };
   }
 
@@ -824,6 +826,7 @@
       emblemBox.appendChild(EMB.svg(type.id, 'emblem--hero'));
       $('#result-eyebrow').textContent = t('typeEyebrow');
       h1.appendChild(el('span', { class: 'display__line', text: type.name }));
+      if (type.animal) body.appendChild(el('p', { class: 'hero-animal', text: fmt(t('typeAnimalLine'), { animal: type.animal }) }));
       body.appendChild(el('p', { class: 'hero-tagline', text: type.tagline }));
       body.appendChild(el('p', { class: 'hero-summary', text: type.summary }));
       if (type.runnerUp) body.appendChild(el('p', { class: 'hero-runner', text: fmt(t('runnerUp'), { name: type.runnerUp }) }));
@@ -832,6 +835,13 @@
       featurePills().forEach(function (p) { pills.appendChild(el('li', { class: 'fpill', text: p })); });
       body.appendChild(pills);
       if (state.scan.source === 'photo') body.appendChild(el('p', { class: 'badge badge--hero', text: t('photoBadge') }));
+      if (type.myth) {
+        var urls = keysToUrls(type.myth.src);
+        body.appendChild(more([
+          el('p', { class: 'myth__line' }, [t('mythLead') + ' ' + type.myth.t + ' ', citePills(urls)]),
+          el('p', { class: 'sub__note', text: t('mythNote') })
+        ], { label: t('mythTitle'), labelLess: t('mythTitle'), variant: 'small' }));
+      }
       var I = CONTENT.types.intro;
       body.appendChild(more([el('p', { class: 'sub__note', text: I.text })], { label: I.title, labelLess: I.title, variant: 'small' }));
       body.appendChild(personalizePanel());
@@ -974,7 +984,10 @@
     return panel;
   }
 
-  function story() { return (CONTENT.stories || {})[state.eye + '|' + state.hair]; }
+  function story() {
+    var s = (CONTENT.stories || {})[state.eye + '|' + state.hair];
+    return s ? BEAUTY.resolveG(s, gender()) : s;
+  }
 
   function colorSection(kicker) {
     var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
@@ -1201,6 +1214,10 @@
   }
 
   function paintResult(built) {
+    // Pick the Woman / Man / neutral wording of every text (see resolveG in js/beauty.js).
+    var g = gender();
+    DATA = BEAUTY.resolveG(CONTENT.colors, g);
+    FACE = CONTENT.face ? BEAUTY.resolveG(CONTENT.face, g) : null;
     var eye = DATA.eyes[state.eye], hair = DATA.hair[state.hair];
     uid = 0;
     var type = typeOf(built);
@@ -1255,6 +1272,7 @@
         emblem: type.id,
         eyebrow: t('cardEyebrowType'),
         title: [type.name],
+        typeLine: type.animal ? fmt(t('typeAnimalLine'), { animal: type.animal }) : '',
         subtitle: type.tagline,
         profile: [pills[0], pills.slice(1).join('  ·  ')], // categories only – never numbers or scores
         highlights: BEAUTY.topAdvantages(type.id, profile(), TYPES, COLORS, CONTENT).map(function (a) { return a.t; }),

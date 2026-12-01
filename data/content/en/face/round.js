@@ -37,8 +37,16 @@
     howto: [
       'For glasses, try an angular or rectangular frame if you’d like a bit of contrast; if you want to emphasize the softness, a round frame strengthens it.',
       'In hairstyles, more height on top or a side-swept, layered cut gives a different effect if you want variety; soft waves emphasize the roundness.',
-      'Groomed brows with a more defined arch give a lovely outline; if you have a beard, you could try a slightly longer chin area for different proportions.',
-      'If you wear makeup (never required), blush on the apples of the cheeks lifts the freshness of the round curve.',
+      {
+        f: 'Groomed brows with a more defined arch give a lovely outline.',
+        m: 'Groomed brows with a more defined arch give a lovely outline; if you have a beard, you could try a slightly longer chin area for different proportions.',
+        n: 'Groomed brows with a more defined arch give a lovely outline.'
+      },
+      {
+        f: 'If you wear makeup (never required), blush on the apples of the cheeks lifts the freshness of the round curve.',
+        m: 'A V-neck or an open collar adds a vertical line next to the round curve – a different effect, if you’d like it.',
+        n: 'A V-neck or an open collar adds a vertical line next to the round curve – a different effect, if you’d like it.'
+      },
       'In photos, soft light from slightly above draws gentle shadows on the face.'
     ],
     fun: [

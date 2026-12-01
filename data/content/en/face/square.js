@@ -37,8 +37,16 @@
     howto: [
       'For glasses you can try two directions: a round or oval frame gives a softer effect, an angular one emphasizes the strong lines. Both are beautiful, just different.',
       'In hairstyles, soft layers or waves add a playful counterpoint, while a short, clean-lined cut brings out the graphic strength of the face.',
-      'A gently arched brow gives a softer effect, a straighter one a more defined look; if you have a beard, a well-groomed jawline emphasizes the contour.',
-      'If you wear makeup (never required), highlight on top of the cheekbones and the center of the chin gently lifts the features.',
+      {
+        f: 'A gently arched brow gives a softer effect, a straighter one a more defined look.',
+        m: 'A gently arched brow gives a softer effect, a straighter one a more defined look; if you have a beard, a well-groomed jawline emphasizes the contour.',
+        n: 'A gently arched brow gives a softer effect, a straighter one a more defined look.'
+      },
+      {
+        f: 'If you wear makeup (never required), highlight on top of the cheekbones and the center of the chin gently lifts the features.',
+        m: 'Soft fabrics and rounded necklines give a gentler effect next to the strong lines, if you’d like that.',
+        n: 'Soft fabrics and rounded necklines give a gentler effect next to the strong lines, if you’d like that.'
+      },
       'In photos, light from the side draws the jawline especially beautifully.'
     ],
     fun: [

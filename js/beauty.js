@@ -175,22 +175,83 @@
   // face-style row: [text, when?, src?]
   function styleRow(r, c, from) { return { c: c, t: r[0], when: normWhen(r[1]), src: r[2] || null, from: from }; }
 
+  // The displayed name: Woman / Man = a mythological figure, Prefer not to say = the neutral animal name.
   function typeName(content, id, gender) {
     var x = content.types.index[id];
     return x.names[gender] || x.names.n;
   }
+  // The type's animal (the emblem): "Deer".
+  function typeAnimal(content, id) {
+    var x = content.types.index[id];
+    return x.animal || x.names.n;
+  }
+  // What {name} means inside type texts: the animal for Woman / Man (texts describe the type, never the
+  // mythological figure), the neutral animal name for Prefer not to say.
+  function typeTextName(content, id, gender) {
+    var x = content.types.index[id];
+    return gender === 'n' ? x.names.n : typeAnimal(content, id);
+  }
+  // Fills {name} and fixes the article in front of it ("a Deer", "an Owl").
+  function fillName(text, name) {
+    return String(text).replace(/\b([Aa])n? \{name\}/g, function (m, a) {
+      return (/^[AEIOU]/i.test(name) ? a + 'n ' : a + ' ') + name;
+    }).replace(/\{name\}/g, name);
+  }
+  // Short label for lines like "Close runner-up": "Selene (Heron)" or, neutral, "Heron".
+  function typeLabel(content, id, gender) {
+    var name = typeName(content, id, gender), animal = typeAnimal(content, id);
+    return gender === 'n' || name === animal ? name : name + ' (' + animal + ')';
+  }
+
+  /* ---------- gendered wording ----------
+     Any text in the content may be a string (same for everyone) or an object with the keys f / m / n
+     (Woman / Man / Prefer not to say). A missing key hides that item for that gender. resolveG()
+     returns a copy with every such object replaced by the right string; array items that resolve to
+     nothing are dropped. */
+  var GKEYS = { f: 1, m: 1, n: 1 };
+  function isG(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
+    var keys = Object.keys(v);
+    return keys.length > 0 && keys.every(function (k) { return GKEYS[k]; });
+  }
+  function resolveG(v, g) {
+    if (isG(v)) return v[g] == null ? null : v[g];
+    if (Array.isArray(v)) {
+      var out = [];
+      v.forEach(function (x) { var r = resolveG(x, g); if (r != null) out.push(r); });
+      return out;
+    }
+    if (v && typeof v === 'object') {
+      var o = {};
+      Object.keys(v).forEach(function (k) { o[k] = resolveG(v[k], g); });
+      return o;
+    }
+    return v;
+  }
+
+  /* ---------- gender rules for single lines ----------
+     Woman: never beard text. Man: never makeup text. Prefer not to say: makeup / beard text only inside the
+     optional Makeup / Beard groups (never in advantages or other groups). Text is checked as well as the
+     category, so a glasses or hair line that mentions makeup or a beard follows the same rule. */
+  var MAKEUP_TXT = /\b(make-?up|mascara|eye-?liner|liner|eye-?shadows?|eye shadows?|lipsticks?|lip colou?r|lip gloss|blush|bronzer|concealer|highlighter|contouring)\b/i;
+  var BEARD_TXT = /\b(beards?|bearded|stubble|mustaches?|moustaches?|goatees?|facial hair|shav(e|es|ing)|sideburns?|clean-shaven)\b/i;
+  function isMakeup(c, text) { return c === 'makeup' || MAKEUP_TXT.test(text); }
+  function isBeard(c, text) { return c === 'grooming' || BEARD_TXT.test(text); }
 
   /* ---------- advantages ---------- */
   function advantages(typeId, profile, rules, colors, content) {
     var tr = traits(profile, rules, colors);
     var T = content.types, P = T.pools;
-    var name = typeName(content, typeId, profile.gender);
+    var name = typeTextName(content, typeId, profile.gender);
     var out = [], seen = {};
     function add(rows, own) {
       (rows || []).forEach(function (row) {
         var a = advRow(row);
         if (!matches(a.when, tr)) return;
-        var text = a.t.replace(/\{name\}/g, name);
+        var text = fillName(a.t, name);
+        var mk = MAKEUP_TXT.test(text), bd = BEARD_TXT.test(text);
+        if (mk && profile.gender !== 'f') return;      // makeup lines: Woman only (neutral gets them in the optional group)
+        if (bd && profile.gender !== 'm') return;      // beard lines: Man only
         if (seen[text]) return;
         seen[text] = true;
         out.push({ g: a.g, k: a.k, t: text, src: a.src, own: !!own });
@@ -241,9 +302,9 @@
 
     // sources → sections
     if (typeId) {
-      var name = typeName(content, typeId, gender);
+      var name = typeTextName(content, typeId, gender);
       (content.types.list[typeId].tips || []).forEach(function (r) {
-        var l = tipRow(r, 'type'); l.t = l.t.replace(/\{name\}/g, name); push(l, 'typeTips');
+        var l = tipRow(r, 'type'); l.t = fillName(l.t, name); push(l, 'typeTips');
       });
     }
     if (tr.scanned) {
@@ -275,8 +336,13 @@
     var accepted = [], sets = [], dropped = 0;
     lines.forEach(function (l) {
       if (!matches(l.when, tr)) return;
-      if (l.c === 'makeup' && gender === 'm') return;                          // never makeup for Man
-      if ((l.c === 'grooming' || l.section === 'beard') && gender === 'f') return;   // beard tips: Man / prefer not to say
+      var mk = isMakeup(l.c, l.t), bd = isBeard(l.c, l.t) || l.section === 'beard';
+      if (mk && gender === 'm') return;                 // never makeup for Man
+      if (bd && gender === 'f') return;                 // never beard text for Woman
+      if (gender === 'n') {                             // neutral: only inside the optional groups
+        if (mk) l.section = 'makeup';
+        else if (bd) l.section = 'beard';
+      }
       var s = set(l.t), i;
       for (i = 0; i < sets.length; i++) {
         if (jaccard(s, sets[i]) >= 0.8) { dropped++; return; }
@@ -290,9 +356,10 @@
     (content.tips.watchOuts || []).forEach(function (r) {
       var w = tipRow(r, 'watch');
       if (!matches(w.when, tr)) return;
-      if (w.c === 'makeup' && gender === 'm') return;
-      if (w.c === 'grooming' && gender === 'f') return;
-      var sec = WMAP[w.c] || 'more';
+      var mk = isMakeup(w.c, w.t), bd = isBeard(w.c, w.t);
+      if (mk && gender === 'm') return;
+      if (bd && gender === 'f') return;
+      var sec = mk ? 'makeup' : bd ? 'beard' : (WMAP[w.c] || 'more');
       (watch[sec] = watch[sec] || []).push(w);
     });
 
@@ -322,6 +389,7 @@
   var api = {
     match: match, validScan: validScan, traits: traits, matches: matches, advantages: advantages,
     topAdvantages: topAdvantages, build: build, colorInfo: colorInfo, typeName: typeName,
+    typeAnimal: typeAnimal, typeTextName: typeTextName, typeLabel: typeLabel, fillName: fillName, isG: isG, resolveG: resolveG,
     advRow: advRow, tipRow: tipRow, jaccard: jaccard, set: set
   };
   root.HuelumaBeauty = api;

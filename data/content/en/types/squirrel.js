@@ -1,7 +1,7 @@
 /*
  * Hueluma – beauty type "squirrel" (English). Loaded only when this type is the result.
  * adv: [group, kind (p=play, s=style, f=fact), text, when?, src?]; tips: [category, text, when?, src?].
- * when.gender: 'f' | 'm' | 'n' | 'fn' (woman or prefer not to say) | 'mn'. {name} = the type name for the chosen gender.
+ * when.gender: 'f' | 'm' | 'n' | 'fn' (woman or prefer not to say) | 'mn'. {name} = the type's animal for woman / man ("Deer"), the neutral name for prefer not to say; "a/an {name}" gets the right article.
  */
 (function (C) {
   'use strict';

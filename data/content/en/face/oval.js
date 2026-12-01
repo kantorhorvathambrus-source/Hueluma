@@ -37,8 +37,16 @@
     howto: [
       'For glasses, try a slightly angular or geometric frame: if you want structure, it adds a subtle contrast to the soft curves.',
       'Almost any hairstyle is an option – a swept-back, open style shows the full curve of your face, while side-swept bangs give a more playful look.',
-      'Natural, gently arched brows follow the line of the face nicely; if you have a beard, a short, even one keeps the soft contour.',
-      'If you wear makeup (never required), a little blush on the highest point of the cheekbones lifts the widest part of the face.',
+      {
+        f: 'Natural, gently arched brows follow the line of the face nicely.',
+        m: 'Natural, gently arched brows follow the line of the face nicely; if you have a beard, a short, even one keeps the soft contour.',
+        n: 'Natural, gently arched brows follow the line of the face nicely.'
+      },
+      {
+        f: 'If you wear makeup (never required), a little blush on the highest point of the cheekbones lifts the widest part of the face.',
+        m: 'Almost any neckline works with the balanced shape; a slightly open collar keeps it relaxed.',
+        n: 'Almost any neckline works with the balanced shape; a slightly open collar keeps it relaxed.'
+      },
       'In photos, soft light from the front brings out balanced proportions best.'
     ],
     fun: [

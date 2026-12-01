@@ -29,7 +29,11 @@
         'For jewelry, the warm glow of gold and bronze sets a lovely counterpoint to deep tones and warms up the whole look.',
         'For photos, choose really strong natural light: the edge of the iris is easier to see then, and more of your brown shows. In dim light your eyes look darker and more uniform – both are beautiful, just different.',
         'On black hair, a smooth surface gives the cleanest shine band, so a light shine product and well-brushed lengths work well for many people.',
-        'If you wear makeup, a warm bronze or gold eyeshadow gently reveals that your eyes are really brown.'
+        {
+          f: 'If you wear makeup, a warm bronze or gold eyeshadow gently reveals that your eyes are really brown.',
+          m: 'Warm bronze or gold tones near the face gently reveal that your eyes are really brown.',
+          n: 'Warm bronze or gold tones near the face gently reveal that your eyes are really brown.'
+        }
       ],
       fun: [
         '[[Under near-infrared light, even the darkest irises show detailed fiber patterns and texture that the naked eye can’t see|siBlack]] – your eyes are full of hidden patterns too.'
@@ -50,14 +54,18 @@
       special: [
         '[[Brown eyes can sometimes appear black – and the more melanin in the iris, the darker brown it is|aaoEyeColor,aaoBrownCommon]]. Between dark eyes and lighter brown hair, a soft, warm transition appears.',
         '[[A brown iris is colored by a lot of melanin, and its color is even across the whole iris|aao,warbyHazel]] – so your gaze is a clear, calm patch of color in a warm frame.',
-        '[[In studies, faces with a clearly visible limbal ring – the dark ring around the edge of the iris – were judged younger-looking and healthier-looking, and in several cases more attractive too|limbal2011,limbal2024]].'
+        '[[The limbal ring is the dark ring around the edge of the iris|limbal2011,limbal2024]]; when it is clearly visible, it works like a fine outline that sets off the color inside it.'
       ],
       howto: [
         'Brown hair works with almost every color, so you can match your clothes to your eyes. Emerald, deep petrol and burgundy bring life into dark brown for many people.',
         'Try a tone-on-tone play: a caramel or camel coat echoes your hair, a dark chocolate turtleneck echoes your eyes.',
         'After a gloss treatment, light runs along the brown lengths and the whole face looks brighter.',
         'For photos, look for strong natural light: the edge of the iris is easier to see, and the brown of your eyes steps out of the depth.',
-        'If you wear makeup, warm bronze and caramel shades link the tones of eyes and hair; a dark brown pencil defines your gaze.'
+        {
+          f: 'If you wear makeup, warm bronze and caramel shades link the tones of eyes and hair; a dark brown pencil defines your gaze.',
+          m: 'Warm bronze and caramel tones in clothing link the colors of eyes and hair; a dark brown glasses frame defines your gaze.',
+          n: 'Warm bronze and caramel tones in clothing link the colors of eyes and hair; a dark brown glasses frame defines your gaze.'
+        }
       ],
       fun: [
         '[[True black irises don’t exist: what looks black is very dark brown with a very high amount of melanin|siBlack]].',
@@ -79,12 +87,20 @@
       special: [
         '[[Worldwide, by estimates, blonde hair is a minority: brown and black together occur in about 90% of people; the exact share of blonde hair is uncertain|healthlineHair]].',
         'In a light frame, dark, evenly colored eyes become the focal point – the strength of the contrast type appears in its sharpest form in you.',
-        '[[According to research, the difference in lightness between the eyes, the mouth and the surrounding skin is linked to how feminine, youthful and attractive a face appears; makeup typically increases this contrast (studied mainly on female faces)|contrastGettysburg,contrastSwansea]].'
+        {
+          f: '[[Research describes facial contrast: the difference in lightness between the eyes, the mouth and the surrounding skin; makeup typically increases this contrast|contrastGettysburg,contrastSwansea]].',
+          m: '[[Research describes facial contrast: the difference in lightness between the eyes, the mouth and the surrounding skin|contrastGettysburg,contrastSwansea]] – even, soft light keeps it clear in photos.',
+          n: '[[Research describes facial contrast: the difference in lightness between the eyes, the mouth and the surrounding skin|contrastGettysburg,contrastSwansea]] – even, soft light keeps it clear in photos.'
+        }
       ],
       howto: [
         'Let the contrast do the work: in clothing, a deep color (navy, burgundy, emerald) pulls the gaze toward your eyes, while a cream or pastel piece pulls it toward your hair.',
         'Your brows are the bridge: groomed brows a shade darker than your hair connect light hair and deep eyes.',
-        'If you wear makeup, a dark brown pencil and mascara frame your gaze; a warm, golden eyeshadow links eyes and hair.',
+        {
+          f: 'If you wear makeup, a dark brown pencil and mascara frame your gaze; a warm, golden eyeshadow links eyes and hair.',
+          m: 'A dark brown glasses frame defines your gaze; warm, golden accessories link eyes and hair.',
+          n: 'A dark brown glasses frame defines your gaze; warm, golden accessories link eyes and hair.'
+        },
         'For photos, strong natural light is best: your hair glows, and the edge of your iris is easier to see. In dim light your eyes look darker and more graphic.',
         'A drop of hair oil on the lengths can make your blonde hair even more luminous – next to dark eyes, that glow strengthens the contrast too.'
       ],
@@ -114,7 +130,11 @@
         'To steer attention to your eyes, try a cream or light beige piece near your face: for many people this gives a deep gaze a light backdrop.',
         'For jewelry, copper, rose gold and warm gold tie the tones of hair and eyes together.',
         'For photos, strong diffused daylight is best: the red shows clearly, and the edge of your iris is easier to see.',
-        'If you wear makeup, terracotta and bronze shades unify the face; a dark brown pencil defines your gaze.'
+        {
+          f: 'If you wear makeup, terracotta and bronze shades unify the face; a dark brown pencil defines your gaze.',
+          m: 'Terracotta and bronze clothing unifies the look; a dark brown glasses frame defines your gaze.',
+          n: 'Terracotta and bronze clothing unifies the look; a dark brown glasses frame defines your gaze.'
+        }
       ],
       fun: [
         '[[Under near-infrared light, even the darkest irises show detailed fiber patterns and texture that the naked eye can’t see|siBlack]].',

@@ -23,7 +23,11 @@
       howto: [
         'Plum, burgundy and reddish-purple tones are green’s opposites on the color wheel, so they intensify it. A plum sweater or burgundy scarf almost makes green eyes glow for many people.',
         'With black hair, deep jewel tones are gorgeous too: emerald works tone-on-tone, amethyst as a contrast.',
-        'If you wear makeup, plum, aubergine or mauve eyeshadow lights up the green; black mascara strengthens the dark frame.',
+        {
+          f: 'If you wear makeup, plum, aubergine or mauve eyeshadow lights up the green; black mascara strengthens the dark frame.',
+          m: 'Plum, aubergine or mauve clothing lights up the green; a black glasses frame strengthens the dark contrast.',
+          n: 'Plum, aubergine or mauve clothing lights up the green; a black glasses frame strengthens the dark contrast.'
+        },
         'For photos, look for strong natural light: with smaller pupils more of the green iris shows. Try several kinds of light, because your eye color shows a different side in each.',
         'A shine serum on black lengths gives emerald eyes a true velvet frame.'
       ],
@@ -46,14 +50,18 @@
       special: [
         '[[Worldwide, by estimates, about 2% of people have green eyes|aavRarest]] – [[the rarest of the “everyday” eye colors|aavRarest]].',
         'Between a brown frame, darker brows and lashes, the light iris and the limbal ring stand out more – for you, this contrast appears in a warm, earthy key.',
-        '[[In studies, faces with a clearly visible limbal ring – the dark ring around the edge of the iris – were judged younger-looking and healthier-looking, and in several cases more attractive too|limbal2011,limbal2024]].'
+        '[[The limbal ring is the dark ring around the edge of the iris|limbal2011,limbal2024]]; when it is clearly visible, it works like a fine outline that sets off the color inside it.'
       ],
       howto: [
         'Plum, burgundy and reddish-purple are green’s opposites on the color wheel, so they intensify it – and they harmonize with brown hair too. A burgundy coat or plum scarf lifts eyes and hair at once.',
         'Woodland tones – olive, khaki, mustard – give a tone-on-tone effect that strengthens the natural look.',
         'A gloss product on brown lengths brings the same warm glow your green eyes get in sunlight.',
         'For photos, look for strong natural light, ideally outdoors: with smaller pupils more of the green iris shows, and its more vivid shades come out.',
-        'If you wear makeup, mauve and warm brown eyeshadows lift the green softly, plum more boldly.'
+        {
+          f: 'If you wear makeup, mauve and warm brown eyeshadows lift the green softly, plum more boldly.',
+          m: 'Mauve and warm brown tones near the face lift the green softly, plum more boldly.',
+          n: 'Mauve and warm brown tones near the face lift the green softly, plum more boldly.'
+        }
       ],
       fun: ['[[By estimates, a person with brown hair has about 110,000 hairs|healthlineHair]].']
     },
@@ -77,7 +85,11 @@
       howto: [
         'Plum, burgundy and reddish-purple are green’s opposites on the color wheel – a mauve or plum piece lights up green for many people and pairs elegantly with blonde hair.',
         'Soft sage and mint tones give a tone-on-tone effect that strengthens the calm of the harmony.',
-        'If you wear makeup, brown mascara gives a soft frame and black a stronger one; mauve eyeshadow gently lifts the green.',
+        {
+          f: 'If you wear makeup, brown mascara gives a soft frame and black a stronger one; mauve eyeshadow gently lifts the green.',
+          m: 'A brown glasses frame gives a soft setting and a black one a stronger one; a mauve scarf or shirt gently lifts the green.',
+          n: 'A brown glasses frame gives a soft setting and a black one a stronger one; a mauve scarf or shirt gently lifts the green.'
+        },
         'For photos, natural daylight is best: with smaller pupils more of the green iris shows, and your hair reflects the light brilliantly.',
         'Brows a shade darker than your hair outline the face nicely in a light frame.'
       ],
@@ -104,7 +116,11 @@
       howto: [
         'Green is red’s opposite on the color wheel, so emerald, olive and petrol make your hair stand out especially strongly – while echoing the green of your eyes.',
         'To lift your eyes, try plum or burgundy: on the color wheel they are green’s opposites, and they sit warmly with red hair too.',
-        'If you wear makeup, plum or mauve eyeshadow makes the green glow, while terracotta blush ties the warmth of your hair to your face.',
+        {
+          f: 'If you wear makeup, plum or mauve eyeshadow makes the green glow, while terracotta blush ties the warmth of your hair to your face.',
+          m: 'Plum or mauve clothing makes the green glow, while terracotta accessories tie in the warmth of your hair.',
+          n: 'Plum or mauve clothing makes the green glow, while terracotta accessories tie in the warmth of your hair.'
+        },
         'For photos, strong diffused daylight is best: the red shows clearly, and with smaller pupils more of the green iris shows.',
         'For jewelry, copper and warm gold tie the two opposite tones together nicely.'
       ],

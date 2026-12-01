@@ -40,8 +40,16 @@
     howto: [
       'For glasses, try cat-eye or aviator styles: both play with the line of the cheekbones; a rimless or oval frame gives a subtler effect.',
       'In hairstyles, more fullness at the forehead – light bangs or a side part – gives different proportions if you want variety; swept-back hair shows the cheekbones fully.',
-      'Slightly fuller, softly arched brows connect nicely to the cheekbones; if you have a beard, a fuller chin area gives different proportions if you’d like that.',
-      'If you wear makeup (never required), highlight on top of the cheekbones lifts the shape’s most distinctive feature.',
+      {
+        f: 'Slightly fuller, softly arched brows connect nicely to the cheekbones.',
+        m: 'Slightly fuller, softly arched brows connect nicely to the cheekbones; if you have a beard, a fuller chin area gives different proportions if you’d like that.',
+        n: 'Slightly fuller, softly arched brows connect nicely to the cheekbones.'
+      },
+      {
+        f: 'If you wear makeup (never required), highlight on top of the cheekbones lifts the shape’s most distinctive feature.',
+        m: 'A collar or neckline with some width at the jaw gives different proportions, if you’d like that.',
+        n: 'A collar or neckline with some width at the jaw gives different proportions, if you’d like that.'
+      },
       'In photos, light from the side and slightly above draws the cheekbones especially beautifully.'
     ],
     fun: [

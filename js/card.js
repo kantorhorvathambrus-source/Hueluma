@@ -1,7 +1,7 @@
 /*
  * Hueluma – share card (1080 × 1920, 9:16 story format).
  * Layout: wordmark · art (beauty type emblem, or the iris when there is no
- * scan) · eyebrow · type name (or color combination) · tagline · face/eye
+ * scan) · eyebrow · type name (or color combination) · "The Deer type" line · tagline · face/eye
  * pills · three highlight lines · footnote · footer. No numbers or scores.
  * Key content stays roughly between y = 250 and y = 1700, outside the areas
  * that Instagram / TikTok cover with their own UI.
@@ -91,6 +91,16 @@
       y += tt * 0.9;
       if (draw) { ctx.font = 'normal ' + tt + 'px ' + SERIF; ctx.fillStyle = BONE; ctx.fillText(m.title[0], cx, y); }
       y += 22 * s * g;
+      // "The Deer type": the animal the mythological name stands for (woman / man names only)
+      if (m.typeLine) {
+        var ks = Math.round(28 * s);
+        ctx.font = '600 ' + ks + 'px ' + SANS;
+        setSpacing(ctx, 6 * s);
+        y += ks;
+        if (draw) { ctx.fillStyle = BONE; ctx.fillText(m.typeLine.toUpperCase(), cx, y); }
+        setSpacing(ctx, 0);
+        y += 14 * s * g;
+      }
     } else {
       var t1 = fitFont(ctx, m.title[0], SERIF, 'normal', Math.round(108 * s), 940);
       var t2 = fitFont(ctx, m.title[1], SERIF, 'italic', Math.round(108 * s), 940);

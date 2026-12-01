@@ -12,7 +12,7 @@
       {
         type: 'research',
         title: 'Limbal ring',
-        text: 'The limbal ring is the dark ring around the edge of the iris. In studies, faces with a clearly visible limbal ring were judged younger-looking and healthier-looking, and in several cases more attractive too. The ring fades with age, which is why it is seen as a sign of youth and health.',
+        text: 'The limbal ring is the dark ring around the edge of the iris. When it is clearly visible, it works like a fine outline that sets off the color of the iris.',
         sources: [
           'https://cir.nii.ac.jp/crid/1360861714468233856?lang=en',
           'https://link.springer.com/article/10.1007/s40806-024-00413-3'
@@ -27,7 +27,7 @@
       {
         type: 'research',
         title: 'More visible iris',
-        text: 'In a 2024 study with more than 3,000 participants, faces with smaller pupils – and therefore more visible iris – were judged more attractive, for both blue and brown eyes. According to the researchers, this is because the eye then looks brighter.',
+        text: 'Smaller pupils leave more of the iris visible. According to researchers in a 2024 study with more than 3,000 participants, the eye then looks brighter – for both blue and brown eyes.',
         sources: [
           'https://www.psypost.org/surprising-influence-of-pupil-size-on-attractiveness-unveiled-in-new-research'
         ]
@@ -39,7 +39,11 @@
       {
         type: 'research',
         title: 'Facial contrast',
-        text: 'According to research, the difference in lightness between the eyes, the mouth and the surrounding skin is linked to how feminine, youthful and attractive a face appears. Makeup typically increases this contrast. (The studies mainly looked at female faces.)',
+        text: {
+          f: 'Research describes facial contrast: the difference in lightness between the eyes, the mouth and the surrounding skin. Makeup typically increases this contrast.',
+          m: 'Research describes facial contrast: the difference in lightness between the eyes, the mouth and the surrounding skin. Even, soft light keeps it clear in photos.',
+          n: 'Research describes facial contrast: the difference in lightness between the eyes, the mouth and the surrounding skin. Even, soft light keeps it clear in photos.'
+        },
         sources: [
           'https://cupola.gettysburg.edu/psyfac/4',
           'https://cronfa.swansea.ac.uk/Record/cronfa52759/Download/52759__15902__771c21bf08fd47689acc551ccbf2621f.pdf'
@@ -274,7 +278,11 @@
           },
           {
             type: 'info',
-            text: 'Depending on light, clothing and makeup, it can also look blue or green.',
+            text: {
+            f: 'Depending on light, clothing and makeup, it can also look blue or green.',
+            m: 'Depending on light and clothing, it can also look blue or green.',
+            n: 'Depending on light and clothing, it can also look blue or green.'
+          },
             sources: ['https://myvision.org/eye-health/gray-eyes/']
           },
           { type: 'tip', text: 'Graphite, silver and cool blue tones bring out gray eyes.' }

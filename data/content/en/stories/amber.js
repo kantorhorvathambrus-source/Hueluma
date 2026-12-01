@@ -24,7 +24,11 @@
         'Next to purple, deep blue and petrol-green tones, the gold glows brighter. A deep purple sweater or a petrol coat almost sets amber eyes alight for many people.',
         'With black hair, warm metals are gorgeous too: gold earrings or a gold necklace echo the gold of your eyes.',
         'For photos, look for strong natural light: with smaller pupils more of the golden iris shows, and the shine band of black hair draws itself sharply.',
-        'If you wear makeup, an aubergine, deep blue or petrol pencil lights up the gold from the other side of the color wheel.',
+        {
+          f: 'If you wear makeup, an aubergine, deep blue or petrol pencil lights up the gold from the other side of the color wheel.',
+          m: 'An aubergine, deep blue or petrol scarf, shirt or glasses frame lights up the gold from the other side of the color wheel.',
+          n: 'An aubergine, deep blue or petrol scarf, shirt or glasses frame lights up the gold from the other side of the color wheel.'
+        },
         'Before photos, a drop of shine serum on the ends helps the black frame gleam around golden eyes.',
         'Your brows frame the amber: groomed into a natural shape, they make your gaze look even clearer.'
       ],
@@ -54,7 +58,11 @@
         'For a tone-on-tone look, try mustard, caramel or camel: a coat or scarf like that lifts eyes and hair at once.',
         'A gloss treatment or shine mist looks especially beautiful on chestnut lengths.',
         'Shoot outdoors on a sunny day, in open shade: in strong, diffused light the pupil is smaller and more of the golden iris shows.',
-        'If you wear makeup, bronze and gold eyeshadows bring out the gold of your eyes, while an aubergine pencil gives them a deep frame.',
+        {
+          f: 'If you wear makeup, bronze and gold eyeshadows bring out the gold of your eyes, while an aubergine pencil gives them a deep frame.',
+          m: 'Bronze and gold accessories bring out the gold of your eyes, while an aubergine knit or scarf gives them a deep frame.',
+          n: 'Bronze and gold accessories bring out the gold of your eyes, while an aubergine knit or scarf gives them a deep frame.'
+        },
         'To put the gold of your eyes center stage, a plain, dark petrol or purple top works best – a loud print can pull attention away.'
       ],
       fun: [
@@ -78,12 +86,16 @@
         '[[Worldwide, by estimates, about 5% of people have amber eyes|amberAAV]], and [[worldwide, by estimates, blonde hair is a minority too: brown and black together occur in about 90% of people; the exact share of blonde hair is uncertain|healthlineHair]].',
         '[[The “liquid gold” effect is a rare sight|ebdAmber]].',
         'Eyes and hair belong to the same golden tone family, so the overall look is sunny, warm and unified.',
-        '[[In studies, faces with a clearly visible limbal ring – the dark ring around the edge of the iris – were judged younger-looking and healthier-looking, and in several cases more attractive too|limbal2011,limbal2024]] – in a light frame, the edge of a golden iris is drawn beautifully.'
+        '[[The limbal ring is the dark ring around the edge of the iris|limbal2011,limbal2024]]; when it is clearly visible, it works like a fine outline that sets off the color inside it – in a light frame, the edge of a golden iris is drawn beautifully.'
       ],
       howto: [
         'Next to purple, deep blue and petrol-green tones, the gold glows brighter – with blonde hair, a deep blue or purple piece is especially elegant.',
         'Cream and sand give a calm, tone-on-tone effect; a gold piece of jewelry links the light of your eyes and hair.',
-        'If you wear makeup, brown mascara gives a soft frame; an aubergine pencil lifts the gold of your eyes.',
+        {
+          f: 'If you wear makeup, brown mascara gives a soft frame; an aubergine pencil lifts the gold of your eyes.',
+          m: 'A soft brown glasses frame keeps the look gentle; an aubergine top or scarf lifts the gold of your eyes.',
+          n: 'A soft brown glasses frame keeps the look gentle; an aubergine top or scarf lifts the gold of your eyes.'
+        },
         'For photos, strong daylight is best: with smaller pupils more of the golden iris shows, and your hair reflects the light brilliantly.',
         'Brows a shade darker than your hair outline your gaze in a light frame.'
       ],
@@ -113,7 +125,11 @@
         'Green is red’s opposite on the color wheel, so emerald, olive and petrol make your hair stand out especially strongly – and petrol green makes the gold in your eyes glow too.',
         'Next to purple and deep blue tones, the gold glows brighter: an aubergine piece lifts both eyes and hair for many people.',
         'For photos, strong diffused daylight is best: the red shows clearly, and with smaller pupils more of the golden iris shows.',
-        'If you wear makeup, bronze and copper eyeshadows link the tones of hair and eyes; a petrol pencil adds a surprising glow.',
+        {
+          f: 'If you wear makeup, bronze and copper eyeshadows link the tones of hair and eyes; a petrol pencil adds a surprising glow.',
+          m: 'Bronze and copper accessories link the tones of hair and eyes; a petrol-blue piece adds a surprising glow.',
+          n: 'Bronze and copper accessories link the tones of hair and eyes; a petrol-blue piece adds a surprising glow.'
+        },
         'For jewelry, copper and warm gold are the best choice: they echo both of your colors.',
         'If you go for a single-color outfit, a dark forest green or aubergine backdrop lets the colors of your hair and eyes read more clearly.'
       ],

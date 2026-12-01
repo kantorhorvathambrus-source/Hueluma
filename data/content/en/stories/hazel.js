@@ -28,7 +28,11 @@
         'To bring out the green, try purple and plum tones; for the warm gold, try bronze, copper and camel. It is worth trying both and seeing which side of yourself you like more.',
         'With black hair, a camel coat or a bronze silk scarf brings out the gold of your eyes especially elegantly.',
         'For photos, play with light: outdoors in natural light the green comes forward, next to a warm indoor lamp the gold and brown do. Strong light also gives smaller pupils, so more of the colors show.',
-        'If you wear makeup, aubergine or mauve eyeshadow lifts the green strands, gold and bronze the warm patches.',
+        {
+          f: 'If you wear makeup, aubergine or mauve eyeshadow lifts the green strands, gold and bronze the warm patches.',
+          m: 'Aubergine or mauve clothing lifts the green strands, gold and bronze accessories the warm patches.',
+          n: 'Aubergine or mauve clothing lifts the green strands, gold and bronze accessories the warm patches.'
+        },
         'Mosaic eyes deserve a gleaming frame: brush the black lengths smooth – a light shine product adds a lot for many people.'
       ],
       fun: [
@@ -51,14 +55,18 @@
         '[[Worldwide, by estimates, about 5% of people have hazel eyes – right on the borderline of rare|hazelSI]].',
         '[[Because of its many colors, two hazel eyes rarely look the same|hazelSI,hazelAAV]].',
         'The warm gold and copper tones in your eyes and hair echo each other, so the overall look is unified, warm and very natural.',
-        '[[In studies, faces with a clearly visible limbal ring – the dark ring around the edge of the iris – were judged younger-looking and healthier-looking, and in several cases more attractive too|limbal2011,limbal2024]]; that thin ring holds the many colors of a hazel iris together.'
+        '[[The limbal ring is the dark ring around the edge of the iris|limbal2011,limbal2024]]; when it is clearly visible, it works like a fine outline that sets off the color inside it; that thin ring holds the many colors of a hazel iris together.'
       ],
       howto: [
         'To lift the golden side, try bronze, copper and camel – with brown hair they give a rich tone-on-tone effect.',
         'To bring the green strands forward, a purple or plum sweater makes a surprising difference for many people.',
         'A shine treatment looks especially lovely on warm brown lengths, and a glossy frame also intensifies the gold in your eyes.',
         'For photos, try two settings: outside in natural light your eyes look greener, inside under a warm lamp more golden. Strong light gives smaller pupils, so more of the colors show.',
-        'If you wear makeup, gold and warm bronze eyeshadows link the tones of eyes and hair.'
+        {
+          f: 'If you wear makeup, gold and warm bronze eyeshadows link the tones of eyes and hair.',
+          m: 'Gold and warm bronze accessories link the tones of eyes and hair.',
+          n: 'Gold and warm bronze accessories link the tones of eyes and hair.'
+        }
       ],
       fun: ['[[By estimates, a person with brown hair has about 110,000 hairs|healthlineHair]].']
     },
@@ -82,7 +90,11 @@
       howto: [
         'For the golden side, try bronze, copper and camel; for the green strands, purple and plum. Both directions work with blonde hair.',
         'Cream, sand and warm beige give a tone-on-tone effect that strengthens the calm of the harmony – and a more vivid piece of jewelry or scarf creates a focal point.',
-        'If you wear makeup, gold eyeshadow brings out the light your eyes and hair share; brown mascara gives a soft frame.',
+        {
+          f: 'If you wear makeup, gold eyeshadow brings out the light your eyes and hair share; brown mascara gives a soft frame.',
+          m: 'Gold jewelry brings out the light your eyes and hair share; a brown glasses frame gives a soft setting.',
+          n: 'Gold jewelry brings out the light your eyes and hair share; a brown glasses frame gives a soft setting.'
+        },
         'For photos, warm light near sunset makes your hair glow, while strong daylight gives smaller pupils, so the green and gold strands of your eyes show.',
         'Brows a shade darker than your hair outline your gaze nicely in a light frame.'
       ],
@@ -110,7 +122,11 @@
         'Green is red’s opposite on the color wheel, so emerald, olive and petrol make your hair stand out especially strongly – while bringing out the green strands of your eyes.',
         'For the gold in your eyes, bronze, copper and camel work well; with red hair they give a warm, unified look.',
         'For photos, strong diffused daylight is best: the red shows clearly, and the green often comes forward in your eyes. In warm indoor light the gold and brown take over.',
-        'If you wear makeup, aubergine eyeshadow lifts the green, bronze the gold; terracotta blush ties the warmth of your hair to your face.',
+        {
+          f: 'If you wear makeup, aubergine eyeshadow lifts the green, bronze the gold; terracotta blush ties the warmth of your hair to your face.',
+          m: 'Aubergine clothing lifts the green, bronze the gold; terracotta accessories tie in the warmth of your hair.',
+          n: 'Aubergine clothing lifts the green, bronze the gold; terracotta accessories tie in the warmth of your hair.'
+        },
         'For jewelry, copper and warm gold are the best choice: they echo the tones of both your colors.'
       ],
       fun: [

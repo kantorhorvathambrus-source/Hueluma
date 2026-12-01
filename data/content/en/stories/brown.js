@@ -9,7 +9,7 @@
   Object.assign(C.stories, {
     'brown|black': {
       card: [
-        'More visible iris: judged more attractive in research',
+        'Smaller pupils show more iris and look brighter',
         'On dark hair, contrast creates the shine',
         'Originally, all humans had brown eyes'
       ],
@@ -20,16 +20,20 @@
         'Together, they feel like a carefully lit, dark-toned portrait, with your skin as the bright center.'
       ],
       special: [
-        '[[In a 2024 study with more than 3,000 participants, faces with smaller pupils – and therefore more visible iris – were judged more attractive, for both blue and brown eyes; according to the researchers, this is because the eye then looks brighter|irisPsypost]]. With your brown eyes, anything that lets more of the iris color show is working for you.',
+        '[[Smaller pupils leave more of the iris visible, and according to researchers in a 2024 study with more than 3,000 participants, the eye then looks brighter – for both blue and brown eyes|irisPsypost]]. With your brown eyes, anything that lets more of the iris color show is working for you.',
         'Hair, brows and eyes all come from one tone family, so your look is clean and unified – there is nothing that scatters attention.',
-        '[[In studies, faces with a clearly visible limbal ring – the dark ring around the edge of the iris – were judged younger-looking and healthier-looking, and in several cases more attractive too|limbal2011,limbal2024]]. The edge of a warm brown iris gets a fine, dark outline from it.'
+        '[[The limbal ring is the dark ring around the edge of the iris|limbal2011,limbal2024]]; when it is clearly visible, it works like a fine outline that sets off the color inside it. The edge of a warm brown iris gets a fine, dark outline from it.'
       ],
       howto: [
         'In clothing, saturated colors are your best friends: try cobalt blue, emerald or burgundy. For many people, brown eyes look warmer and more vivid next to them.',
         'For jewelry, warm metals – gold, bronze – echo the brown of your eyes beautifully. If you wear just one piece, keep it close to your face.',
         'For photos, look for strong natural light: your pupils are smaller then, so more of your eye color shows. Turn toward the window and let the light fall into your eyes.',
         'With your hair, the shine band is worth watching: it draws more cleanly on smooth, brushed sections. A light smoothing or shine product makes a visible difference for many people.',
-        'If you wear makeup, a bronze pencil along the lash line gently frames the iris.'
+        {
+          f: 'If you wear makeup, a bronze pencil along the lash line gently frames the iris.',
+          m: 'A bronze or warm brown glasses frame gently echoes the color of the iris.',
+          n: 'A bronze or warm brown glasses frame gently echoes the color of the iris.'
+        }
       ],
       fun: [
         '[[Originally, all humans had brown eyes – blue eyes only appeared 6,000–10,000 years ago|sciencedaily2008]]. It is a lovely thought that your color carries such a long story.'
@@ -38,7 +42,7 @@
     'brown|brown': {
       card: [
         'Shine-boosting care shows much more on brown hair',
-        'More visible iris: judged more attractive in research',
+        'Smaller pupils show more iris and look brighter',
         'About 110,000 hairs, by estimates'
       ],
       cardSources: [['scc62n05p9'], ['irisPsypost'], ['healthlineHair']],
@@ -50,14 +54,18 @@
       special: [
         'Your eyes and hair come from the same warm color world, so your look is unified, calm and elegant without forcing anything.',
         '[[According to cosmetic science research, how shiny we perceive hair to be depends mainly on the contrast between the shine band and the hair around it; on dark and brown hair, this contrast is what mainly creates the look of shine|scc62n05p8,scc60n03p8]]. The light in your brown hair draws itself clearly and deeply.',
-        '[[In a 2024 study with more than 3,000 participants, faces with smaller pupils – and therefore more visible iris – were judged more attractive, for both blue and brown eyes|irisPsypost]] – the warmth of your brown eyes unfolds most beautifully in strong light.'
+        '[[Smaller pupils leave more of the iris visible, and according to researchers in a 2024 study with more than 3,000 participants, the eye then looks brighter – for both blue and brown eyes|irisPsypost]] – the warmth of your brown eyes unfolds most beautifully in strong light.'
       ],
       howto: [
         'You can match your clothing colors to your eyes: brown hair works with almost everything. Cobalt blue, emerald or purple bring life into warm brown for many people.',
         'Instead of an all-brown outfit, try one vivid accent – an emerald scarf or a burgundy knit – to lift your tones.',
         'Care shows on brown hair, so a shine treatment or glossing product can be an especially rewarding choice. Brush the lengths smooth so the shine band stays in one piece.',
         'For photos, look for strong natural light in the morning or afternoon: your pupils are smaller then, so more of the warm brown of your eyes shows.',
-        'If you wear makeup, warm bronze and caramel shades link eyes and hair; a touch of gold in the inner corner makes the gaze glow.'
+        {
+          f: 'If you wear makeup, warm bronze and caramel shades link eyes and hair; a touch of gold in the inner corner makes the gaze glow.',
+          m: 'Warm bronze and caramel tones in a knit or scarf link eyes and hair; a touch of gold jewelry near the face adds a glow.',
+          n: 'Warm bronze and caramel tones in a knit or scarf link eyes and hair; a touch of gold jewelry near the face adds a glow.'
+        }
       ],
       fun: [
         '[[By estimates, a person with brown hair has about 110,000 hairs|healthlineHair]], and every one of them catches the same warm tone.',
@@ -79,11 +87,19 @@
       special: [
         '[[Worldwide, by estimates, blonde hair is a minority: brown and black together occur in about 90% of people; the exact share of blonde hair is uncertain|healthlineHair]]. Paired with your brown eyes, it makes an especially clear, expressive contrast.',
         'In a light frame, dark eyes become the focal point – the main strength of the contrast type, working for you from the opposite direction.',
-        '[[According to research, the difference in lightness between the eyes, the mouth and the surrounding skin is linked to how feminine, youthful and attractive a face appears; makeup typically increases this contrast (studied mainly on female faces)|contrastGettysburg,contrastSwansea]].'
+        {
+          f: '[[Research describes facial contrast: the difference in lightness between the eyes, the mouth and the surrounding skin; makeup typically increases this contrast|contrastGettysburg,contrastSwansea]].',
+          m: '[[Research describes facial contrast: the difference in lightness between the eyes, the mouth and the surrounding skin|contrastGettysburg,contrastSwansea]] – even, soft light keeps it clear in photos.',
+          n: '[[Research describes facial contrast: the difference in lightness between the eyes, the mouth and the surrounding skin|contrastGettysburg,contrastSwansea]] – even, soft light keeps it clear in photos.'
+        }
       ],
       howto: [
         'You can play the contrast with clothing too: deep, saturated colors – cobalt, emerald, burgundy – pull the gaze toward your eyes, while soft pastels boost the light in your hair.',
-        'If you wear makeup, a brown or charcoal pencil and a darker mascara draw your eyes clearly inside the light frame.',
+        {
+          f: 'If you wear makeup, a brown or charcoal pencil and a darker mascara draw your eyes clearly inside the light frame.',
+          m: 'A brown or charcoal glasses frame draws your eyes clearly inside the light frame of your hair.',
+          n: 'A brown or charcoal glasses frame draws your eyes clearly inside the light frame of your hair.'
+        },
         'Your brow tone matters a lot: groomed brows a shade darker than your hair build a bridge between light hair and dark eyes.',
         'For photos, soft golden evening light makes your hair glow, while strong daylight gives smaller pupils, so more of your brown iris shows. Try both.',
         'Light shows best on a smooth surface of blonde hair, so a light shine product and well-brushed lengths work well for many people.'
@@ -107,14 +123,18 @@
       special: [
         '[[By worldwide estimates, about 1 in every 50–100 people has red hair, which makes it an instantly striking, memorable look|epfl]].',
         'Warm eyes and warm hair amplify each other: the depth of the brown anchors the red glow, so the whole picture is rich but never loud.',
-        '[[In a 2024 study with more than 3,000 participants, faces with smaller pupils – and therefore more visible iris – were judged more attractive, for both blue and brown eyes|irisPsypost]] – in strong light your brown eyes join in the glow too.'
+        '[[Smaller pupils leave more of the iris visible, and according to researchers in a 2024 study with more than 3,000 participants, the eye then looks brighter – for both blue and brown eyes|irisPsypost]] – in strong light your brown eyes join in the glow too.'
       ],
       howto: [
         'Green is red’s opposite on the color wheel, so emerald, olive and petrol tones make your hair stand out especially strongly – and they look gorgeous next to brown eyes as well.',
         'If you want your eyes in the spotlight too, try one deep cobalt piece: for many people this cool counterpoint makes brown look more vivid.',
         'For jewelry, copper and rose gold tie the warm tones of hair and eyes together nicely.',
         'For photos, strong diffused daylight works best: the red of your hair shows clearly, and your pupils are smaller, so more of your brown iris shows too.',
-        'If you wear makeup, terracotta, bronze and warm peach shades unify the face; a brown pencil gently defines your gaze.'
+        {
+          f: 'If you wear makeup, terracotta, bronze and warm peach shades unify the face; a brown pencil gently defines your gaze.',
+          m: 'Terracotta, bronze and warm peach clothing unifies the look; a brown glasses frame gently defines your gaze.',
+          n: 'Terracotta, bronze and warm peach clothing unifies the look; a brown glasses frame gently defines your gaze.'
+        }
       ],
       fun: [
         '[[In Ireland about 10% of people have red hair; estimates for Scotland range from 6 to 13%|epfl,wpr]] – there your hair color is a much more familiar sight.',

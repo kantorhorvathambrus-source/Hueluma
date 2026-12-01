@@ -19,7 +19,7 @@ window.HUELUMA_CONFIG = {
   // file uses ?v=<assetVersion>, so long cache headers (_headers) are safe: change this value
   // AND the ?v= in index.html (tools/check-version.js checks they match) whenever a file in
   // /js, /css, /data or /vendor changes.
-  assetVersion: '2026-12-01.1',
+  assetVersion: '2026-12-01.2',
 
   // Size of the one-time face-scan download (wasm gzip 4.1 MB + model 3.8 MB + scripts), shown to the visitor.
   scanDownloadMB: 8

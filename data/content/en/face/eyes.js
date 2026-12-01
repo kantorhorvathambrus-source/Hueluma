@@ -41,10 +41,18 @@
         summary: 'Based on the measurement, your eyes are mostly almond-shaped.',
         text: [
           'Almond eyes are a fine, elegant curve: [[the eyes taper gently at the corners, and looking straight ahead, no white shows above or below the iris|f_ipsy]]. [[The iris touches both the upper and the lower lid|f_loreal]], which gives your gaze a gathered, focused look.',
-          '[[In one makeup artist’s view, it is one of the most versatile eye shapes|f_ipsy]] – it gets along with many styles, from natural to bold.'
+          {
+            f: '[[In one makeup artist’s view, it is one of the most versatile eye shapes|f_ipsy]] – it gets along with many styles, from natural to bold.',
+            m: '[[In one beauty expert’s view, it is one of the most versatile eye shapes|f_ipsy]] – it gets along with many styles, from natural to bold.',
+            n: '[[In one beauty expert’s view, it is one of the most versatile eye shapes|f_ipsy]] – it gets along with many styles, from natural to bold.'
+          }
         ],
         tips: [
-          '[[A winged eyeliner suits it naturally|f_tilburyUK]] – if you wear makeup, a subtle wing follows the eye’s own curve. Without makeup, groomed, gently arched brows frame it nicely.'
+          {
+            f: '[[A winged eyeliner suits it naturally|f_tilburyUK]] – if you wear makeup, a subtle wing follows the eye’s own curve. Without makeup, groomed, gently arched brows frame it nicely.',
+            m: 'Groomed, gently arched brows frame almond eyes nicely and follow their natural curve.',
+            n: 'Groomed, gently arched brows frame almond eyes nicely and follow their natural curve.'
+          }
         ],
         styles: [
           ['glasses', 'Almond eyes sit comfortably in most frame styles: choose by face shape and taste.'],
@@ -108,7 +116,11 @@
           'That makes your gaze wide and expressive – your eye color shows on a large, clear surface.'
         ],
         tips: [
-          '[[If you want a longer effect, liner extended outward gives it; for the open, round effect, emphasize the middle of the lashes|f_newbeauty,f_aolEyeMakeup]]. Without makeup, a narrower glasses frame also gives different proportions if you’d like to try it.'
+          {
+            f: '[[If you want a longer effect, liner extended outward gives it; for the open, round effect, emphasize the middle of the lashes|f_newbeauty,f_aolEyeMakeup]]. Without makeup, a narrower glasses frame also gives different proportions if you’d like to try it.',
+            m: 'A narrower glasses frame gives different proportions if you’d like to try it.',
+            n: 'A narrower glasses frame gives different proportions if you’d like to try it.'
+          }
         ],
         styles: [
           ['glasses', 'Frames with a little angle contrast nicely with round eyes.'],
@@ -188,7 +200,11 @@
           sources: ['https://health.howstuffworks.com/human-body/systems/eye/6-eye-shapes.htm']
         },
         text: '[[The outer corner rises above an imaginary horizontal line|f_hsw]], which gives your gaze a subtle, rising curve.',
-        tip: '[[A winged liner brings it out well|f_aolEyeGuide]] – if you wear makeup; without it, a gently arched brow follows the same direction.',
+        tip: {
+          f: '[[A winged liner brings it out well|f_aolEyeGuide]] – if you wear makeup; without it, a gently arched brow follows the same direction.',
+          m: 'A gently arched brow follows the same upward direction.',
+          n: 'A gently arched brow follows the same upward direction.'
+        },
         styles: [
           ['brows', 'Brow tails that follow lifted outer corners frame the eyes.'],
           ['glasses', 'Cat-eye or softly upswept frames follow the lift.'],
@@ -224,7 +240,11 @@
           sources: ['https://www.allaboutvision.com/eye-care/cosmetic/how-to-determine-eye-shape']
         },
         text: '[[The outer corner sits lower than the inner corner|f_aavEyeShape]], which gives your gaze a soft, calm curve.',
-        tip: '[[Lashes placed at the outer corner give a lifting effect, if you’d like that|f_aavEyeShape]]; if you don’t wear makeup, grooming the outer end of the brows also gives a different effect.',
+        tip: {
+          f: '[[Lashes placed at the outer corner give a lifting effect, if you’d like that|f_aavEyeShape]]; if you don’t wear makeup, grooming the outer end of the brows also gives a different effect.',
+          m: 'Grooming the outer end of the brows gives a different effect, if you’d like that.',
+          n: 'Grooming the outer end of the brows gives a different effect, if you’d like that.'
+        },
         styles: [
           ['brows', 'A soft angled arch adds lift above a lowered outer corner.'],
           ['glasses', 'Frames with a slight lift at the outer edge add a fresh, open effect.'],
@@ -272,7 +292,11 @@
         name: 'Close-set',
         adj: 'close-set',
         text: 'Based on the measurement, your eyes sit rather close together – which gives a gathered, focused gaze. [[How the eyes are placed (close- or wide-set) is a separate feature alongside eye shape|f_masterclassEye,f_tilburyUK]].',
-        tip: 'The distance between the eyes decides where emphasis works best: emphasis toward the outer corners (brows, liner) or glasses with a slim bridge give different proportions if you’d like to try.',
+        tip: {
+          f: 'The distance between the eyes decides where emphasis works best: emphasis toward the outer corners (brows, liner) or glasses with a slim bridge give different proportions if you’d like to try.',
+          m: 'The distance between the eyes decides where emphasis works best: emphasis toward the outer corners (brows) or glasses with a slim bridge give different proportions if you’d like to try.',
+          n: 'The distance between the eyes decides where emphasis works best: emphasis toward the outer corners (brows) or glasses with a slim bridge give different proportions if you’d like to try.'
+        },
         styles: [
           ['glasses', 'Thin or clear bridges keep close-set eyes open.'],
           ['hair', 'Hair swept back from the temples opens up close-set eyes.'],
@@ -291,7 +315,11 @@
         name: 'Average spacing',
         adj: 'average spacing',
         text: 'Based on the measurement, your eyes sit at an average distance from each other – a balanced base any style can build on. [[How the eyes are placed (close- or wide-set) is a separate feature alongside eye shape|f_masterclassEye,f_tilburyUK]].',
-        tip: 'The distance between the eyes decides where emphasis works best – for you, brows, liner and the bridge of your glasses are all free choices.',
+        tip: {
+          f: 'The distance between the eyes decides where emphasis works best – for you, brows, liner and the bridge of your glasses are all free choices.',
+          m: 'The distance between the eyes decides where emphasis works best – for you, brows and the bridge of your glasses are both free choices.',
+          n: 'The distance between the eyes decides where emphasis works best – for you, brows and the bridge of your glasses are both free choices.'
+        },
         styles: [
           ['glasses', 'Average spacing leaves every bridge style open: go by taste.'],
           ['brows', 'Any brow start works with average spacing.'],
