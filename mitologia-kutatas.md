@@ -5,8 +5,9 @@ A 24 szépségtípus női és férfi neve egy-egy mitológiai alak. A „Prefer 
 ## Szabályok
 
 - A típus az alakról **kapta a nevét** – soha nem állítjuk, hogy a látogató hasonlít rá, olyan, mint ő, vagy közös tulajdonsága van vele.
-- Csak görög, római, északi (skandináv), kelta vagy egyiptomi mitológia. Nem használunk ma széles körben gyakorolt vallásból származó alakot (pl. hindu istenségeket).
-- Nem használunk olyan alakot, akinek **fő története** szexuális erőszak vagy bántalmazás, vagy aki főleg valami negatívról ismert.
+- Görög, római, északi (skandináv), kelta vagy egyiptomi mitológia (egy kivétel a felhasználó kérésére: Herne, angol népmonda). Nem használunk ma széles körben gyakorolt vallásból származó alakot (pl. hindu istenségeket).
+- Egy alakot **nem** zárunk ki azért, mert a mítoszaiban erőszak vagy bántalmazás is szerepel (2026-12-01, a felhasználó döntése). A mítosz-sor ezeket a részleteket nem említi.
+- Ha az állattal való kapcsolat nincs forrásolva, a mítosz-sor **csak azt mondja, ki az alak**, és a kapcsolat címkéje **[hangulat]**.
 - Mind a 48 név egyedi, csak ASCII betűk (a betűtípus és a megosztókártya miatt).
 - Az oldalon egy rövid mítosz-sor jelenik meg a „Read more” mögött, forrás-linkkel. Csak azt mondja, ki az alak, és mi a kapcsolata az állattal vagy a típus hangulatával.
 
@@ -25,7 +26,7 @@ A 24 szépségtípus női és férfi neve egy-egy mitológiai alak. A „Prefer 
 | Típus (id) | Nő | Férfi |
 |---|---|---|
 | Deer (deer) | Artemis | Cernunnos |
-| Lion (lion) | Cybele | Heracles |
+| Lion (lion) | Sekhmet | Heracles |
 | Tiger (tiger) | Ariadne | Dionysus |
 | Panther (panther) | Nyx | Erebus |
 | Snow Leopard (snowleopard) | Skadi | Ullr |
@@ -35,34 +36,31 @@ A 24 szépségtípus női és férfi neve egy-egy mitológiai alak. A „Prefer 
 | Swan (swan) | Fionnuala | Apollo |
 | Heron (heron) | Selene | Mani |
 | Falcon (falcon) | Freyja | Horus |
-| Eagle (eagle) | Sunna | Odin |
-| Owl (owl) | Athena | Thoth |
+| Eagle (eagle) | Brynhild | Zeus |
+| Owl (owl) | Athena | Morpheus |
 | Songbird (songbird) | Calliope | Orpheus |
-| Hummingbird (hummingbird) | Iris | Heimdall |
+| Hummingbird (hummingbird) | Iris | Zephyrus |
 | Butterfly (butterfly) | Psyche | Eros |
 | Dolphin (dolphin) | Amphitrite | Poseidon |
-| Red Deer (reddeer) | Hestia | Faunus |
+| Red Deer (reddeer) | Hestia | Herne |
 | Flamingo (flamingo) | Eos | Helios |
 | Finch (finch) | Sif | Baldr |
 | Dove (dove) | Aphrodite | Adonis |
 | Tern (tern) | Thetis | Njord |
-| Squirrel (squirrel) | Flora | Silvanus |
+| Squirrel (squirrel) | Flora | Pan |
 | Oryx (oryx) | Hathor | Ra |
 
-## Cserék a javasolt listához képest (8)
+## Cserék a javasolt listához képest
+
+**Végleges állapot (2026-12-01):** a felhasználó elvetette az erőszakos / bántalmazó mítoszok miatti kizárást, és visszakérte az eredeti alakokat: **Sekhmet** (Lion, nő), **Brynhild** (Eagle, nő), **Zeus** (Eagle, férfi), **Morpheus** (Owl, férfi), **Zephyrus** (Hummingbird, férfi), **Herne** (Red Deer, férfi), **Pan** (Squirrel, férfi).
+
+Ami az első körből megmaradt csere:
 
 | Javasolt | Helyette | Miért |
 |---|---|---|
-| Sekhmet (Lion, nő) | **Cybele** | A Britannica fő szócikke szerint Sekhmet „a háború istennője és Re ellenségeinek elpusztítója”; legismertebb mítosza az emberiség megbüntetése. Ez „főleg negatívról ismert” alak. Cybele kocsiját oroszlánok húzzák [erős]. |
-| Brynhild (Eagle, nő) | **Sunna** | Nem találtam forrást Brynhild és a sas kapcsolatára, és a legismertebb (Nibelungenlied) változatban a nászéjszakán erővel legyűrik – ez a szabály szerint kizáró. Sunna az északi Nap; a Sas típus hangulata „golden” [hangulat]. |
-| Zeus (Eagle, férfi) | **Odin** | Zeus sasa elválaszthatatlan Ganymédész elrablásától, és Zeus sok elrablási mítoszáról ismert. Odin a Próza-Eddában sas alakjában repül haza Asgardba [közepes]. |
-| Morpheus (Owl, férfi) | **Thoth** | Egyik forrás sem köti Morpheust a baglyokhoz. A bagoly a bölcsesség jelképe (Britannica, Athena baglya); Thoth az írás és a bölcsesség egyiptomi istene [hangulat]. |
-| Zephyrus (Hummingbird, férfi) | **Heimdall** | Zephyrus legismertebb mítoszai közé tartozik Chloris elrablása és Hyakinthos megölése. Heimdall a Bifröst, a szivárványhíd őre – a „jewel-toned”, színes típushoz és Iris (szivárvány) párjaként illik [közepes]. |
-| Flidais (Red Deer, nő) | **Hestia** | A szarvas-kapcsolat a tudományos források szerint egy valószínűtlen középkori népetimológián alapul; csak Wikipédia és népszerű oldalak írják. Hestia a tűzhely és a tűz görög istennője; a Gímszarvas típus hangulata „warm” [hangulat]. |
-| Herne (Red Deer, férfi) | **Faunus** | Herne angol népmonda (nem az öt hagyomány egyike); a Britannica szerint fantom vadász, aki „fákat és marhákat sújt”. Faunus a vidék, a mezők és a nyájak római istene, később erdei isten [közepes]. |
-| Pan (Squirrel, férfi) | **Silvanus** | Pan legismertebb mítoszai közé tartozik a nimfák (pl. Syrinx) üldözése. Silvanus az erdő és a vidék római istene – a mókus erdei állat [közepes]. |
+| Flidais (Red Deer, nő) | **Hestia** | A szarvas-kapcsolat a tudományos források szerint egy valószínűtlen középkori népetimológián alapul; csak Wikipédia és népszerű oldalak írják – forrás hiánya miatt, nem a mítosz tartalma miatt. Hestia a tűzhely és a tűz görög istennője; a Gímszarvas típus hangulata „warm” [hangulat]. |
 
-Megtartott, de érdemes tudni: **Thetis** – Peleus erővel szerezte feleségül (alakváltozás közben lefogta), de fő története Akhilleusz anyjaként és a Néreiszek vezetőjeként ismert, ezért maradt. **Atalanta** – a vesztes kérők kivégzése része a futóverseny-mítosznak, de főleg gyors vadászként ismert. **Thor**, **Apollo**, **Poseidon**, **Eos** – fő szerepük isteni (mennydörgés, zene, tenger, hajnal); vannak sötét mellékmítoszaik, de nem ez a fő történetük.
+Korábbi, visszavont cserék (csak nyilvántartásként): Cybele, Sunna, Odin, Thoth, Heimdall, Faunus, Silvanus.
 
 ---
 
@@ -75,8 +73,8 @@ Megtartott, de érdemes tudni: **Thetis** – Peleus erővel szerezte feleségü
   Források: https://www.britannica.com/topic/Cernunnos · https://www.worldhistory.org/Cernunnos/
 
 ### Lion
-- **Cybele** (frígiai–római) – az „Istenek Anyja”; trónon vagy két oroszlán húzta kocsiban ábrázolják. [erős]
-  Források: https://www.britannica.com/topic/Great-Mother-of-the-Gods · https://www.theoi.com/Phrygios/Kybele.html · https://www.worldhistory.org/Cybele/
+- **Sekhmet** (egyiptomi) – a háború istennője, aki a betegséghez és a gyógyításhoz is kötődik; nőstényoroszlánként vagy oroszlánfejű nőként ábrázolják. [erős]
+  Források: https://www.britannica.com/topic/Sekhmet
 - **Heracles** (görög) – hős; első munkája a nemeai oroszlán legyőzése volt, bőrét köpenyként viselte. [erős]
   Források: https://www.theoi.com/Ther/LeonNemeios.html · https://www.britannica.com/topic/Heracles
 
@@ -135,17 +133,15 @@ Megtartott, de érdemes tudni: **Thetis** – Peleus erővel szerezte feleségü
   Források: https://www.britannica.com/topic/Horus
 
 ### Eagle
-- **Sunna** (északi) – a Nap megszemélyesítője, aki a Nap szekerét hajtja (a Britannica Sól néven írja). Kapcsolat: „golden” hangulat [hangulat]. [közepes]
-  Források: https://www.worldhistory.org/article/1836/ten-norse-mythology-facts-you-need-to-know/ · https://kids.britannica.com/students/article/Sol-and-Mani/313604
-- **Odin** (északi) – a főisten; a Próza-Edda szerint a költészet mézsörével sas alakjában repült vissza Asgardba. [közepes]
-  Források: https://www.worldhistory.org/article/1307/norse-alcohol--the-mead-of-poetry/ · https://www.worldhistory.org/odin/
-
+- **Brynhild** (északi) – Valkűr, a Völsunga saga hősnője; Odin büntetéséből tűzgyűrűben aludt, amíg Sigurd fel nem ébresztette. Kapcsolat a sashoz: nem találtam forrást – a mítosz-sor csak azt mondja, ki ő [hangulat]. [közepes]
+  Források: https://kids.britannica.com/students/article/Brynhild/310415 · https://www.britannica.com/topic/Brunhild-Norse-mythology
+- **Zeus** (görög) – az istenek királya, az ég istene; a sas a szent madara (az Aetos Dios az ő hírnöke). [erős]
+  Források: https://www.theoi.com/Olympios/Zeus.html · https://www.britannica.com/topic/Zeus · https://www.theoi.com/Ther/AetosDios.html
 ### Owl
 - **Athena** (görög) – a bölcsesség istennője; a bagoly a madara. [erős]
   Források: https://www.theoi.com/Olympios/Athena.html · https://www.britannica.com/topic/How-were-animal-symbols-such-as-Athenas-owl-and-the-Christian-lamb-used-in-religious-traditions
-- **Thoth** (egyiptomi) – az írás és a bölcsesség istene. Kapcsolat: a bagoly mint a bölcsesség jelképe; a Bagoly típus „bookish” hangulata [hangulat]. [erős]
-  Források: https://www.worldhistory.org/Thoth/
-
+- **Morpheus** (görög) – az álmok istene, az Oneiroszok vezetője, aki emberi alakban jelenik meg az alvóknak. Kapcsolat a bagolyhoz: nincs forrás [hangulat]. [erős]
+  Források: https://www.theoi.com/Daimon/OneirosMorpheus.html
 ### Songbird
 - **Calliope** (görög) – a kilenc Múzsa legelső, később az epikus költészet pártfogója; neve „szép hangú”. Kapcsolat: ének. [erős]
   Források: https://www.britannica.com/topic/Calliope-Greek-Muse · https://www.worldhistory.org/Calliope/
@@ -155,9 +151,8 @@ Megtartott, de érdemes tudni: **Thetis** – Peleus erővel szerezte feleségü
 ### Hummingbird
 - **Iris** (görög) – a szivárvány istennője, az istenek aranyszárnyú hírnöke. Kapcsolat: élénk, színes („jewel-toned”). [erős]
   Források: https://www.theoi.com/Pontios/Iris.html · https://www.worldhistory.org/Iris/
-- **Heimdall** (északi) – az istenek őre, aki a Bifröstöt, a szivárványhidat őrzi. Kapcsolat: szivárvány, színek. [erős]
-  Források: https://www.britannica.com/topic/Heimdall · https://www.britannica.com/topic/Bifrost
-
+- **Zephyrus** (görög) – a nyugati szél istene. Kapcsolat a kolibrihez: nincs forrás [hangulat]. [erős]
+  Források: https://www.theoi.com/Titan/AnemosZephyros.html · https://www.worldhistory.org/Zephyrus/
 ### Butterfly
 - **Psyche** (görög) – a lélek istennője; a görög psyché szó a lelket és a pillangót is jelenti. [erős]
   Források: https://www.britannica.com/topic/Psyche-classical-mythology · https://www.theoi.com/Ouranios/Psykhe.html
@@ -173,9 +168,8 @@ Megtartott, de érdemes tudni: **Thetis** – Peleus erővel szerezte feleségü
 ### Red Deer
 - **Hestia** (görög) – a tűzhely és a rajta égő tűz istennője. Kapcsolat: „warm” hangulat [hangulat]. [erős]
   Források: https://www.theoi.com/Ouranios/Hestia.html · https://www.britannica.com/topic/Vesta-Roman-goddess
-- **Faunus** (római) – a vidék, a mezők és a nyájak istene, később erdei isten; a Britannica „az állatok istenének” is nevezi. [közepes]
-  Források: https://www.britannica.com/topic/Faunus · https://www.britannica.com/topic/Silvanus-Roman-god
-
+- **Herne** (angol népmonda) – „Herne the Hunter”, szarvat viselő fantom vadász, aki a monda szerint a Windsor Great Parkban kísért; Shakespeare is említi. Kapcsolat: szarv / vadászat; a Britannica „horns”-t ír, nem kifejezetten agancsot. [közepes]
+  Források: https://www.britannica.com/topic/Herne-the-Hunter
 ### Flamingo
 - **Eos** (görög) – a „rózsás ujjú” hajnal istennője. Kapcsolat: rózsaszín, meleg árnyalatok. [erős]
   Források: https://www.theoi.com/Titan/Eos.html · https://www.britannica.com/topic/Eos-Greek-and-Roman-mythology
@@ -203,9 +197,8 @@ Megtartott, de érdemes tudni: **Thetis** – Peleus erővel szerezte feleségü
 ### Squirrel
 - **Flora** (római) – a virágok és a tavasz istennője. Kapcsolat: élénk, meleg, tavaszi hangulat [hangulat]. [erős]
   Források: https://www.britannica.com/topic/major-figures-in-Roman-mythology · https://www.theoi.com/Nymphe/NympheKhloris.html
-- **Silvanus** (római) – az erdő és a vidék istene. Kapcsolat: erdő (a mókus élőhelye). [erős]
-  Források: https://www.britannica.com/topic/Silvanus-Roman-god · https://www.worldhistory.org/image/3243/statue-of-silvanus/
-
+- **Pan** (görög) – a pásztorok, a vadászok és a vadon istene. Kapcsolat a mókushoz: nincs forrás (a vadon, erdő hangulata) [hangulat]. [erős]
+  Források: https://www.theoi.com/Georgikos/Pan.html
 ### Oryx
 - **Hathor** (egyiptomi) – égistennő, napkoronggal a tehénszarvai között; egyik mellékneve „Az Arany”. Kapcsolat: szarvak, fény („luminous”) [hangulat]. [közepes]
   Források: https://www.worldhistory.org/Hathor/ · https://www.worldhistory.org/article/1075/music--dance-in-ancient-egypt/

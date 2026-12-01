@@ -1,6 +1,6 @@
 # Hueluma
 
-A static prototype that finds your **beauty type**: a playful style archetype with an animal emblem (24 types). Women and men see a name from Greek, Roman, Norse, Celtic or Egyptian myth (e.g. **Artemis** / **Cernunnos** for the Deer type); "Prefer not to say" sees the neutral animal name.
+A static prototype that finds your **beauty type**: a playful style archetype with an animal emblem (24 types). Women and men see a name from Greek, Roman, Norse, Celtic or Egyptian myth, plus one English legend (Herne) (e.g. **Artemis** / **Cernunnos** for the Deer type); "Prefer not to say" sees the neutral animal name.
 
 1. **You & your colors.** The visitor chooses Woman / Man / Prefer not to say, an eye color and a hair color (black, brown, blonde, red or silver / gray), and optionally a hair texture (Straight / Wavy / Curly / Coily / Skip).
 2. **Face & eyes (optional).** A face scan in the browser estimates the face shape and the eye profile (almond/round, corner tilt, spacing).

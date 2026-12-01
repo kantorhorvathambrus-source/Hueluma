@@ -96,7 +96,7 @@
         var ks = Math.round(28 * s);
         ctx.font = '600 ' + ks + 'px ' + SANS;
         setSpacing(ctx, 6 * s);
-        y += ks;
+        y += ks + 12 * s;   // room for descenders of the name (y, p, g)
         if (draw) { ctx.fillStyle = BONE; ctx.fillText(m.typeLine.toUpperCase(), cx, y); }
         setSpacing(ctx, 0);
         y += 14 * s * g;

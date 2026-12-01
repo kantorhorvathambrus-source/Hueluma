@@ -33,11 +33,11 @@
       }
     },
     lion: {
-      names: { f: 'Cybele', m: 'Heracles', n: 'Leo' },
+      names: { f: 'Sekhmet', m: 'Heracles', n: 'Leo' },
       animal: 'Lion',
       tagline: 'Golden glow, steady presence.',
       myth: {
-        f: { t: 'Cybele, the Phrygian Mother of the Gods, often shown in a chariot drawn by lions.', src: ['my5', 'my6'] },
+        f: { t: 'Sekhmet, Egyptian goddess shown as a lioness or as a woman with the head of a lioness.', src: ['my83'] },
         m: { t: 'Heracles, Greek hero whose first labour was the Nemean lion; he wore its skin as a cloak.', src: ['my7', 'my8'] }
       }
     },
@@ -123,21 +123,21 @@
       }
     },
     eagle: {
-      names: { f: 'Sunna', m: 'Odin', n: 'Sea Eagle' },
+      names: { f: 'Brynhild', m: 'Zeus', n: 'Sea Eagle' },
       animal: 'Eagle',
       tagline: 'Bold, classic, golden.',
       myth: {
-        f: { t: 'Sunna, the Norse sun, who drove the chariot of the sun across the sky.', src: ['my40', 'my35'] },
-        m: { t: 'Odin, chief of the Norse gods; in the Prose Edda he flies home to Asgard in the shape of an eagle.', src: ['my41', 'my42'] }
+        f: { t: 'Brynhild, a Valkyrie of Norse legend and a heroine of the Volsunga saga.', src: ['my84', 'my85'] },
+        m: { t: 'Zeus, king of the Greek gods; the eagle was his sacred bird.', src: ['my86', 'my87'] }
       }
     },
     owl: {
-      names: { f: 'Athena', m: 'Thoth', n: 'Owl' },
+      names: { f: 'Athena', m: 'Morpheus', n: 'Owl' },
       animal: 'Owl',
       tagline: 'Expressive, memorable, made for frames.',
       myth: {
         f: { t: 'Athena, Greek goddess of wisdom; the owl was her bird.', src: ['my43', 'my44'] },
-        m: { t: 'Thoth, Egyptian god of writing and wisdom.', src: ['my45'] }
+        m: { t: 'Morpheus, Greek god of dreams, who appears to sleepers in human form.', src: ['my88'] }
       }
     },
     songbird: {
@@ -150,12 +150,12 @@
       }
     },
     hummingbird: {
-      names: { f: 'Iris', m: 'Heimdall', n: 'Sunbird' },
+      names: { f: 'Iris', m: 'Zephyrus', n: 'Sunbird' },
       animal: 'Hummingbird',
       tagline: 'Vivid, lively, jewel-toned.',
       myth: {
         f: { t: 'Iris, Greek goddess of the rainbow and golden-winged messenger of the gods.', src: ['my49', 'my50'] },
-        m: { t: 'Heimdall, Norse watchman who guarded Bifrost, the rainbow bridge.', src: ['my51', 'my52'] }
+        m: { t: 'Zephyrus, Greek god of the west wind.', src: ['my89', 'my90'] }
       }
     },
     butterfly: {
@@ -177,12 +177,12 @@
       }
     },
     reddeer: {
-      names: { f: 'Hestia', m: 'Faunus', n: 'Red Deer' },
+      names: { f: 'Hestia', m: 'Herne', n: 'Red Deer' },
       animal: 'Red Deer',
       tagline: 'Noble, warm, timeless.',
       myth: {
         f: { t: 'Hestia, Greek goddess of the hearth and the fire burning on it.', src: ['my60'] },
-        m: { t: 'Faunus, Roman god of the countryside, fields and herds, later a god of the woods.', src: ['my61'] }
+        m: { t: 'Herne the Hunter, a horned phantom huntsman of English legend, said to haunt Windsor Great Park.', src: ['my91'] }
       }
     },
     flamingo: {
@@ -222,12 +222,12 @@
       }
     },
     squirrel: {
-      names: { f: 'Flora', m: 'Silvanus', n: 'Squirrel' },
+      names: { f: 'Flora', m: 'Pan', n: 'Squirrel' },
       animal: 'Squirrel',
       tagline: 'Bright-eyed, warm and lively.',
       myth: {
         f: { t: 'Flora, Roman goddess of flowers and spring.', src: ['my76', 'my77'] },
-        m: { t: 'Silvanus, Roman god of woodland and the countryside.', src: ['my78'] }
+        m: { t: 'Pan, Greek god of shepherds, hunters and the wild.', src: ['my92'] }
       }
     },
     oryx: {

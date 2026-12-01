@@ -57,7 +57,7 @@ From `colorAttrs` in `data/types.js` and `comboTypeMap` in `data/colors.js`. War
 | # | id | Woman / Man / Neutral (animal) | Face shapes | Eye shape | Tilt | Spacing | Colors it prefers | Wins at its target? |
 |---|---|---|---|---|---|---|---|---|
 | 1 | deer | Artemis / Cernunnos / Deer (Deer) | heart, diamond | round | down | wide | eyeTone dark, hairTone dark, contrast harmony | heart: yes, all 35 pairs; diamond: yes, all 35 pairs |
-| 2 | lion | Cybele / Heracles / Leo (Lion) | square | almond | straight | average | eyeTone medium, hairTone light, warmth warm | square: yes, all 35 pairs |
+| 2 | lion | Sekhmet / Heracles / Leo (Lion) | square | almond | straight | average | eyeTone medium, hairTone light, warmth warm | square: yes, all 35 pairs |
 | 3 | tiger | Ariadne / Dionysus / Bengal (Tiger) | square | almond | up | average | eyeTone medium, hairTone red, warmth warm | square: yes, all 35 pairs |
 | 4 | panther | Nyx / Erebus / Puma (Panther) | square, long | almond | down | close | eyeTone dark, hairTone dark, contrast harmony | square: yes, all 35 pairs; long: yes, all 35 pairs |
 | 5 | snowleopard | Skadi / Ullr / Clouded Leopard (Snow Leopard) | diamond | almond | up | average | eyeTone light, warmth cool | diamond: yes, all 35 pairs |
@@ -67,18 +67,18 @@ From `colorAttrs` in `data/types.js` and `comboTypeMap` in `data/colors.js`. War
 | 9 | swan | Fionnuala / Apollo / Swan (Swan) | oval | almond | up | average | eyeTone light, warmth cool | oval: yes, all 35 pairs |
 | 10 | heron | Selene / Mani / Heron (Heron) | long | almond | straight | close | eyeTone light, warmth cool | long: yes, all 35 pairs |
 | 11 | falcon | Freyja / Horus / Kestrel (Falcon) | diamond | almond | up | close | hairTone dark, contrast contrast | diamond: yes, all 35 pairs |
-| 12 | eagle | Sunna / Odin / Sea Eagle (Eagle) | long | almond | straight | average | eyeTone medium, hairTone light, warmth warm | long: yes, all 35 pairs |
-| 13 | owl | Athena / Thoth / Owl (Owl) | round, square | round | straight | wide | eyeTone medium | round: yes, all 35 pairs; square: yes, all 35 pairs |
+| 12 | eagle | Brynhild / Zeus / Sea Eagle (Eagle) | long | almond | straight | average | eyeTone medium, hairTone light, warmth warm | long: yes, all 35 pairs |
+| 13 | owl | Athena / Morpheus / Owl (Owl) | round, square | round | straight | wide | eyeTone medium | round: yes, all 35 pairs; square: yes, all 35 pairs |
 | 14 | songbird | Calliope / Orpheus / Songbird (Songbird) | heart | round | straight | average | hairTone light, contrast harmony | heart: yes, all 35 pairs |
-| 15 | hummingbird | Iris / Heimdall / Sunbird (Hummingbird) | round | round | up | close | eyeTone light, contrast contrast | round: yes, all 35 pairs |
+| 15 | hummingbird | Iris / Zephyrus / Sunbird (Hummingbird) | round | round | up | close | eyeTone light, contrast contrast | round: yes, all 35 pairs |
 | 16 | butterfly | Psyche / Eros / Firefly (Butterfly) | round | almond | up | average | eyeTone light, hairTone light | round: yes, all 35 pairs |
 | 17 | dolphin | Amphitrite / Poseidon / Narwhal (Dolphin) | oval | round | straight | wide | eyeTone light, hairTone dark, contrast contrast | oval: yes, all 35 pairs |
-| 18 | reddeer | Hestia / Faunus / Red Deer (Red Deer) | long | almond | down | average | eyeTone dark, hairTone dark, warmth warm | long: yes, all 35 pairs |
+| 18 | reddeer | Hestia / Herne / Red Deer (Red Deer) | long | almond | down | average | eyeTone dark, hairTone dark, warmth warm | long: yes, all 35 pairs |
 | 19 | flamingo | Eos / Helios / Ibis (Flamingo) | long | round | up | average | hairTone red, warmth warm | long: yes, all 35 pairs |
 | 20 | finch | Sif / Baldr / Finch (Finch) | round | almond | down | close | eyeTone medium, hairTone light, warmth warm | round: yes, all 35 pairs |
 | 21 | dove | Aphrodite / Adonis / Dove (Dove) | heart | almond | straight | close | eyeTone light, hairTone silver, warmth cool | heart: yes, all 35 pairs |
 | 22 | tern | Thetis / Njord / Tern (Tern) | oval | almond | down | average | eyeTone light, hairTone silver, warmth cool | oval: yes, all 35 pairs |
-| 23 | squirrel | Flora / Silvanus / Squirrel (Squirrel) | heart, oval | round | up | wide | eyeTone medium, hairTone red, warmth warm | heart: yes, all 35 pairs; oval: yes, all 35 pairs |
+| 23 | squirrel | Flora / Pan / Squirrel (Squirrel) | heart, oval | round | up | wide | eyeTone medium, hairTone red, warmth warm | heart: yes, all 35 pairs; oval: yes, all 35 pairs |
 | 24 | oryx | Hathor / Ra / Oryx (Oryx) | oval, heart | almond | up | close | eyeTone dark, hairTone silver, contrast contrast | oval: yes, all 35 pairs; heart: yes, all 35 pairs |
 
 ## How often each type wins
